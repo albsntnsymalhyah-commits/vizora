@@ -776,6 +776,25 @@ function splitCombinedSlideText(value){
  }
  return out.length>=2?out:[];
 }
+function splitSlidesFromUserBrief(prompt){
+ const lines=String(prompt||"").replace(/\r/g,"").split("\n");
+ const slides=[];let current=null;let started=false;
+ for(const rawLine of lines){
+  const line=rawLine.trim();
+  const match=line.match(/^(?:slide|الشريحة)\s*(\d{1,2})\s*[:：.)\-–—]\s*(.*)$/i);
+  if(match){
+   started=true;
+   if(current)slides.push(current);
+   current={title:(match[2]||"").trim(),body:""};
+   continue;
+  }
+  if(!started)continue;
+  if(/^(?:DESIGN REQUIREMENTS|IMPORTANT|IMPORTANT NOTES|قواعد التصميم|متطلبات التصميم)\s*:?$/i.test(line))break;
+  if(current && line)current.body+=(current.body?"\n":"")+rawLine.trim();
+ }
+ if(current)slides.push(current);
+ return slides.filter(x=>x.title||x.body);
+}
 function normalizeGeneratedSlides(presentation,result){
  let list=presentation.slides||result.slides||[];
  if(!Array.isArray(list))list=[];
@@ -809,38 +828,48 @@ const language=$("languageSelect").value;
 // Pick a fresh zoom map automatically for every new presentation.
 const autoLayout=LAYOUTS[Math.floor(Math.random()*LAYOUTS.length)][0];
 $("createLayout").value=autoLayout;
-// Keep the user's prompt as instructions for the AI, never as slide content.
-const aiPrompt = [
-"VIZORA PRESENTATION GENERATION RULES (MUST FOLLOW):",
-"The user's text below is a REQUEST / BRIEF for generating a presentation. It is NOT slide content.",
-"NEVER copy, paste, quote, summarize, or display the raw prompt, its instructions, formatting rules, or phrases such as 'Create a presentation' on any slide.",
-"First identify the actual presentation topic and create a short, natural presentation title from that topic.",
-"Slide 1 MUST be a clean COVER slide: title of the topic only, plus at most one short subtitle. Do not put the user's prompt, instructions, outline, or a paragraph on the cover.",
-"All remaining slides must contain the actual educational/business content requested, organized into meaningful sections with concise slide titles and useful content.",
-"Treat design directions as visual instructions only; do not turn them into slide text.",
-"Return ONLY valid JSON (no Markdown fences and no explanation) in exactly this structure: {\"title\":\"Presentation title\",\"subtitle\":\"Short subtitle\",\"slides\":[{\"title\":\"Slide title\",\"body\":\"Slide content\",\"section\":\"Section name\",\"design\":{},\"objects\":[]}] }.",
-"Create a SEPARATE object in the slides array for EVERY slide. Never put the whole presentation, outline, or multiple slide sections inside one slide body.",
-"If the user specifies 10 slides, return exactly 10 slide objects. If no number is specified, create 8 to 12 slides.",
-"PRESENTATION LANGUAGE: "+language,
-"USER'S PRESENTATION REQUEST (instructions only; do not display verbatim):",
-prompt,
-"REFERENCE FILE CONTENT (use as source material, not as prompt text):",
-fileText || "No files uploaded."
-].join("\n\n");
-const response=await fetch(AI_FUNCTION,{
-method:"POST",
-headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"apikey":SUPABASE_KEY},
-body:JSON.stringify({
-prompt:aiPrompt,language,style:$("styleSelect").value,
-layout:autoLayout,detail:$("detailSelect").value,fileText,filesText:fileText,userId:currentUser.id
-})
-});
-const raw=await response.text();let result;
-try{result=JSON.parse(raw);}catch{throw new Error("AI server returned an invalid response.");}
-if(!response.ok)throw new Error(result.error||result.message||"AI server error: "+response.status);
-const presentation=result.presentation||result.result||result.data||result;
-let generatedSlides=normalizeGeneratedSlides(presentation,result);
-if(!Array.isArray(generatedSlides)||!generatedSlides.length)throw new Error("The AI did not return separate slides. Please try again with a clearer topic or contact support.");
+// Generate in small batches so long presentations are not cut off by a single JSON response.
+const explicitOutline=splitSlidesFromUserBrief(prompt);
+const countMatch=prompt.match(/\b(\d{1,2})\s*[- ]?\s*(?:slides?|slid(?:e|es)|شرائح|شريحة)\b/i)||prompt.match(/\b(?:slides?|شرائح)\s*[:=]?\s*(\d{1,2})\b/i);
+const requestedCount=explicitOutline.length>=2?explicitOutline.length:(countMatch?Math.max(2,Math.min(40,Number(countMatch[1]))):10);
+const batchSize=4;
+let generatedSlides=[];
+let presentationTitle="";
+for(let offset=0;offset<requestedCount;offset+=batchSize){
+ const batchOutline=explicitOutline.length>=2?explicitOutline.slice(offset,Math.min(offset+batchSize,requestedCount)):[];
+ const batchCount=Math.min(batchSize,requestedCount-offset);
+ const batchPrompt=[
+  "VIZORA PRESENTATION GENERATION RULES:",
+  "The user prompt is a brief, never slide text. Do not copy prompt instructions onto slides.",
+  "Return ONLY valid JSON, no markdown, in this exact shape: {\"title\":\"Presentation title\",\"slides\":[{\"title\":\"Slide title\",\"body\":\"Slide content\",\"section\":\"Section\",\"design\":{},\"objects\":[]}] }.",
+  `This is batch ${Math.floor(offset/batchSize)+1}. Generate EXACTLY ${batchCount} separate slide objects for global slide numbers ${offset+1} through ${offset+batchCount} of ${requestedCount}. Do not generate other slide numbers.`,
+  "Never put multiple slides in one body. Keep each body concise and useful. Use simple language.",
+  offset===0?"Global slide 1 is a cover: title only, no paragraph and no prompt text.":"Do not create a cover slide in this batch; continue the presentation content.",
+  "PRESENTATION LANGUAGE: "+language,
+  "USER'S ORIGINAL BRIEF (instructions only):\n"+prompt,
+  batchOutline.length?"EXACT CONTENT FOR THIS BATCH; make one slide per item:\n"+batchOutline.map((x,i)=>`Slide ${offset+i+1}: ${x.title}\n${x.body}`).join("\n\n"):"Create the appropriate consecutive sections for this part of the presentation. Maintain a logical flow across the full presentation.",
+  "REFERENCE FILE CONTENT (source material only):\n"+(fileText||"No files uploaded.")
+ ].join("\n\n");
+ notify(`Creating slides ${offset+1}–${offset+batchCount} of ${requestedCount}...`);
+ const response=await fetch(AI_FUNCTION,{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"apikey":SUPABASE_KEY},
+  body:JSON.stringify({prompt:batchPrompt,language,style:$("styleSelect").value,layout:autoLayout,detail:$("detailSelect").value,fileText,filesText:fileText,userId:currentUser.id})
+ });
+ const raw=await response.text();let result;
+ try{result=JSON.parse(raw);}catch{throw new Error(`AI returned invalid JSON while creating slides ${offset+1}–${offset+batchCount}.`);}
+ if(!response.ok)throw new Error(result.error||result.message||"AI server error: "+response.status);
+ const presentation=result.presentation||result.result||result.data||result;
+ let batchSlides=normalizeGeneratedSlides(presentation,result);
+ if((!Array.isArray(batchSlides)||batchSlides.length===0)&&batchOutline.length)batchSlides=batchOutline;
+ if(!Array.isArray(batchSlides)||batchSlides.length===0)throw new Error(`The AI did not return slides ${offset+1}–${offset+batchCount}. Please try again.`);
+ // Keep only the requested count from this batch; never silently cap the whole deck at six.
+ batchSlides=batchSlides.slice(0,batchCount);
+ if(!presentationTitle&&presentation.title) presentationTitle=String(presentation.title);
+ generatedSlides.push(...batchSlides);
+}
+if(generatedSlides.length!==requestedCount)throw new Error(`Only ${generatedSlides.length} of ${requestedCount} slides were generated. Please retry.`);
+const presentation={title:presentationTitle||extractTopicTitle(prompt),subtitle:""};
 const topicTitle=extractTopicTitle(prompt);
 let finalTitle=String(presentation.title||presentation.name||topicTitle).trim();
 if(isPromptLeak(finalTitle,prompt)||finalTitle.length>90)finalTitle=topicTitle;
