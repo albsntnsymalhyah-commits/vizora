@@ -4,10 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d1c">
-<title>VIZORA — AI Presentation Studio</title>
+<title>VIZORA | AI Presentation Studio</title>
+<meta name="description" content="VIZORA is an AI presentation studio that turns your ideas into professional, engaging presentations with creative designs, zoom layouts, and easy editing.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://albsntnsymalhyah-commits.github.io/vizora/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VIZORA">
+<meta property="og:title" content="VIZORA | AI Presentation Studio">
+<meta property="og:description" content="Turn your ideas into professional presentations with VIZORA AI Presentation Studio.">
+<meta property="og:url" content="https://albsntnsymalhyah-commits.github.io/vizora/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VIZORA | AI Presentation Studio">
+<meta name="twitter:description" content="Create professional AI-powered presentations with VIZORA.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <style>
 :root{
@@ -136,6 +150,16 @@ display:none;position:fixed;inset:0;z-index:500;
 background:radial-gradient(circle at 50% 50%,#202e58,#070b17 75%);overflow:hidden
 }
 .present-screen.active{display:block}
+.present-screen:before,.present-screen:after{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:0;filter:blur(65px);opacity:.38;animation:vizoraDrift 18s ease-in-out infinite alternate}
+.present-screen:before{background:radial-gradient(ellipse at 18% 28%,#5b49db 0,transparent 34%),radial-gradient(ellipse at 78% 70%,#087f9c 0,transparent 32%)}
+.present-screen:after{background:radial-gradient(ellipse at 72% 18%,#a14c9c 0,transparent 28%);animation-duration:24s;animation-direction:alternate-reverse}
+@keyframes vizoraDrift{0%{transform:translate3d(-3%,1%,0) scale(.95) rotate(0)}100%{transform:translate3d(4%,-3%,0) scale(1.13) rotate(8deg)}}
+.present-card{background:linear-gradient(135deg,rgba(10,17,39,.92),rgba(17,26,53,.88));backdrop-filter:blur(18px)}
+.slide-preview{background-size:cover;background-position:center;position:relative;overflow:hidden}
+.slide-preview:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,rgba(5,10,25,.72),rgba(5,10,25,.24));z-index:0}
+.slide-preview>*{position:relative;z-index:1}
+.slide-preview .media-layer{position:absolute;inset:0;z-index:5}
+
 .present-top{
 position:absolute;top:20px;left:25px;right:25px;display:flex;
 justify-content:space-between;align-items:center;z-index:1000
@@ -150,8 +174,8 @@ width:min(1050px,90vw);max-height:76vh;overflow:auto;padding:clamp(25px,5vw,60px
 border-radius:25px;background:rgba(12,18,38,.97);
 border:1px solid rgba(150,160,255,.4);box-shadow:0 25px 100px #0009;z-index:100
 }
-.present-card h1{font-size:clamp(27px,4vw,46px);line-height:1.2}
-.present-card .body{white-space:pre-wrap;font-size:clamp(17px,2vw,24px);line-height:1.8;color:#e1e8ff}
+.present-card h1{font-size:clamp(27px,4vw,46px);line-height:1.2;overflow-wrap:anywhere}
+.present-card .body{white-space:pre-wrap;font-size:clamp(17px,2vw,24px);line-height:1.65;color:#e1e8ff;overflow-wrap:anywhere}
 .present-footer{
 position:absolute;bottom:20px;left:25px;right:25px;display:flex;
 justify-content:space-between;align-items:center;z-index:1000;color:#aab5d0;font-size:13px
@@ -175,6 +199,22 @@ box-shadow:0 10px 30px #0006
 }
 .media-object.selected{border-color:#a99aff}
 .media-object img,.media-object video{display:block;width:100%;height:100%;object-fit:contain}
+
+/* AI EDIT CHAT */
+.ai-edit-chat{margin-top:20px;border:1px solid rgba(150,170,255,.2);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#101a31,#0b1327)}
+.ai-chat-head{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);background:rgba(128,105,255,.08)}
+.ai-chat-head h3{margin:0;font-size:16px}.ai-chat-head p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+.ai-chat-messages{padding:16px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.ai-chat-empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 8px}
+.ai-chat-msg{max-width:88%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.55;font-size:13px}
+.ai-chat-msg.user{align-self:flex-end;background:linear-gradient(120deg,#6655d9,#3979bd);color:#fff;border-bottom-right-radius:4px}
+.ai-chat-msg.assistant{align-self:flex-start;background:#1b2946;border:1px solid var(--border);color:#e8edff;border-bottom-left-radius:4px}
+.ai-chat-msg.status{align-self:center;background:transparent;color:#a99aff;font-size:12px;padding:4px}
+.ai-chat-compose{padding:13px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:flex-end}
+.ai-chat-compose textarea{flex:1;min-width:0;min-height:48px;max-height:130px;resize:vertical;background:#080f20;border:1px solid var(--border);border-radius:13px;color:#fff;padding:13px;line-height:1.5;outline:none}
+.ai-chat-compose textarea:focus{border-color:#8b78ff}.ai-chat-compose .btn{min-height:46px;white-space:nowrap}
+@media(max-width:600px){.ai-chat-compose{flex-direction:column;align-items:stretch}.ai-chat-compose .btn{width:100%}.ai-chat-msg{max-width:96%}}
+
 .media-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .toast{
 position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
@@ -258,8 +298,8 @@ background:#273657;color:white;transition:.25s;pointer-events:none
 <div><label>Network Layout</label><select class="field" id="createLayout"></select></div>
 <div><label>Content Detail</label><select class="field" id="detailSelect"><option value="detailed">Detailed</option><option value="balanced">Balanced</option><option value="simple">Simple</option></select></div>
 </div>
-<label>Upload Documents (PDF, TXT, MD, CSV)</label>
-<input class="field" id="presentationFiles" type="file" multiple accept=".pdf,.txt,.md,.csv,.json">
+<label>Upload Documents (PDF, DOCX, PPTX, TXT, MD, CSV)</label>
+<input class="field" id="presentationFiles" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md,.csv,.json">
 <p class="muted" style="font-size:12px">Your uploaded documents will be used as presentation references.</p>
 <button class="btn" id="generateBtn" onclick="generateAIPresentation()">✦ Generate Presentation</button>
 </div></section>
@@ -275,7 +315,7 @@ background:#273657;color:white;transition:.25s;pointer-events:none
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button class="btn secondary small" onclick="saveProject()">Save</button>
 <button class="btn small" onclick="openPresentation()">▶ Present</button>
-<button class="btn secondary small" onclick="exportPowerPoint()">PowerPoint</button>
+<button class="btn secondary small" onclick="exportPowerPoint()">PowerPoint</button><button class="btn secondary small" onclick="exportPDF()">PDF</button><button class="btn secondary small" onclick="exportHTML()">HTML</button>
 </div></div>
 <div class="editor-layout">
 <div class="card">
@@ -299,7 +339,21 @@ background:#273657;color:white;transition:.25s;pointer-events:none
 <button class="btn small" onclick="addSlide()">Add Slide</button>
 <button class="btn secondary small" onclick="duplicateSlide()">Duplicate</button>
 <button class="btn danger small" onclick="deleteSlide()">Delete</button>
-</div></div></div></div></section>
+</div></div></div>
+<div class="ai-edit-chat" id="aiEditChat">
+  <div class="ai-chat-head">
+    <div><h3>✦ VIZORA AI Editor</h3><p>اكتب التعديل اللي عايزه، والذكاء الاصطناعي هيطبقه على البرزنتيشن.</p></div>
+    <span class="muted" style="font-size:11px">AI CHAT</span>
+  </div>
+  <div class="ai-chat-messages" id="aiEditMessages" aria-live="polite">
+    <div class="ai-chat-empty" id="aiChatEmpty">مثال: غيّر الخلفيات لخلفيات سينمائية، كبّر الصور، اختصر الكلام، أو أضف سلايد عن الأمن السيبراني.</div>
+  </div>
+  <form class="ai-chat-compose" id="aiEditForm" onsubmit="sendAIEdit(event)">
+    <textarea id="aiEditInput" placeholder="اكتب التعديل المطلوب هنا... مثال: خلي كل سلايد بخلفية احترافية مختلفة" aria-label="اكتب التعديل المطلوب"></textarea>
+    <button class="btn" id="aiEditSend" type="submit">إرسال التعديل ↑</button>
+  </form>
+</div>
+</section>
 
 <section class="page" id="page-network">
 <div class="topbar"><div><h1>Zoom Network</h1><p class="muted">Choose from 35+ presentation layouts.</p></div><button class="btn" onclick="openPresentation()">▶ Start Presentation</button></div>
@@ -520,7 +574,7 @@ $("slideTitleInput").value=slide.title||"";$("slideBodyInput").value=slide.body|
 function renderPreview(){
 const slide=getCurrentSlide();if(!slide)return;
 $("slidePreview").innerHTML=`<h2>${escapeHTML(slide.title)}</h2><p>${escapeHTML(slide.body)}</p><div class="media-layer" id="editorMediaLayer"></div>`;
-renderMediaLayer("editorMediaLayer",slide,true);
+applySlideBackdrop($("slidePreview"),slide);renderMediaLayer("editorMediaLayer",slide,true);
 }
 
 /* LOCAL MEDIA STORAGE: IndexedDB */
@@ -644,10 +698,44 @@ const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer
 let text="";
 for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),content=await page.getTextContent();text+="\nPage "+i+":\n"+content.items.map(x=>x.str||"").join(" ");}
 extracted.push("\n\n--- PDF FILE: "+file.name+" ---\n"+text);
+}else if(ext==="docx"){
+if(!window.mammoth)throw new Error("DOCX reader unavailable.");
+const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+extracted.push("\n\n--- DOCX FILE: "+file.name+" ---\n"+result.value);
+}else if(ext==="pptx"){
+if(!window.JSZip)throw new Error("PPTX reader unavailable.");
+const zip=await JSZip.loadAsync(await file.arrayBuffer());
+const names=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/slide(\d+)/)[1])-parseInt(b.match(/slide(\d+)/)[1]));
+let pptText="";for(const name of names){const xml=await zip.file(name).async("text");const doc=new DOMParser().parseFromString(xml,"application/xml");pptText+="\n"+[...doc.getElementsByTagName("a:t")].map(n=>n.textContent).join(" ");}
+extracted.push("\n\n--- PPTX FILE: "+file.name+" ---\n"+pptText);
 }else notify("Unsupported file skipped: "+file.name);
 }catch(e){console.error(e);extracted.push("\nCould not read file: "+file.name);}
 }
 return extracted.join("\n");
+}
+
+/* VISUAL DESIGN ENGINE: real photographic backdrops + animated overlays */
+const VIZORA_BACKDROPS={
+ technology:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+ business:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85",
+ science:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85",
+ nature:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85",
+ education:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85",
+ space:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=85",
+ default:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85"
+};
+function enrichSlideDesign(slide,index){
+ const d={...(slide.design||{})};
+ if(!d.backgroundImage&&!d.background_image&&!d.image){
+  const text=((slide.title||"")+" "+(slide.body||"")).toLowerCase();
+  const key=/ai|computer|technology|digital|cyber|internet|software|data/.test(text)?"technology":/business|company|market|finance|management|econom/.test(text)?"business":/science|biology|chemistry|physics|research/.test(text)?"science":/nature|climate|environment|forest|water/.test(text)?"nature":/space|planet|universe|solar|galaxy/.test(text)?"space":/school|education|student|learning|university/.test(text)?"education":"default";
+  d.backgroundImage=VIZORA_BACKDROPS[key];
+ }
+ d.motion=d.motion||"slow-pan";d.overlay=d.overlay||"dark-gradient";return d;
+}
+function applySlideBackdrop(element,slide){
+ if(!element||!slide)return;const d=slide.design||{};const image=d.backgroundImage||d.background_image||d.image;
+ if(image){element.style.backgroundImage=`linear-gradient(110deg,rgba(4,9,24,.78),rgba(4,9,24,.35)),url("${String(image).replaceAll("\"","%22")}")`;element.style.backgroundSize="cover";element.style.backgroundPosition="center";}
 }
 
 /* AI GENERATION */
@@ -661,12 +749,32 @@ const fileText=await extractUploadedFiles($("presentationFiles").files);
 const {data:sessionData,error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;
 const token=sessionData.session?.access_token;if(!token)throw new Error("Please sign in again.");
 notify("AI is creating your presentation...");
+const language=$("languageSelect").value;
+// Pick a fresh zoom map automatically for every new presentation.
+const autoLayout=LAYOUTS[Math.floor(Math.random()*LAYOUTS.length)][0];
+$("createLayout").value=autoLayout;
+// Keep the user's prompt as instructions for the AI, never as slide content.
+const aiPrompt = [
+"VIZORA PRESENTATION GENERATION RULES (MUST FOLLOW):",
+"The user's text below is a REQUEST / BRIEF for generating a presentation. It is NOT slide content.",
+"NEVER copy, paste, quote, summarize, or display the raw prompt, its instructions, formatting rules, or phrases such as 'Create a presentation' on any slide.",
+"First identify the actual presentation topic and create a short, natural presentation title from that topic.",
+"Slide 1 MUST be a clean COVER slide: title of the topic only, plus at most one short subtitle. Do not put the user's prompt, instructions, outline, or a paragraph on the cover.",
+"All remaining slides must contain the actual educational/business content requested, organized into meaningful sections with concise slide titles and useful content.",
+"Treat design directions as visual instructions only; do not turn them into slide text.",
+"Return valid structured presentation JSON using the expected schema, with a title and slides array.",
+"PRESENTATION LANGUAGE: "+language,
+"USER'S PRESENTATION REQUEST (instructions only; do not display verbatim):",
+prompt,
+"REFERENCE FILE CONTENT (use as source material, not as prompt text):",
+fileText || "No files uploaded."
+].join("\n\n");
 const response=await fetch(AI_FUNCTION,{
 method:"POST",
 headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"apikey":SUPABASE_KEY},
 body:JSON.stringify({
-prompt,language:$("languageSelect").value,style:$("styleSelect").value,
-layout:$("createLayout").value,detail:$("detailSelect").value,fileText,filesText:fileText,userId:currentUser.id
+prompt:aiPrompt,language,style:$("styleSelect").value,
+layout:autoLayout,detail:$("detailSelect").value,fileText,filesText:fileText,userId:currentUser.id
 })
 });
 const raw=await response.text();let result;
@@ -677,17 +785,90 @@ const generatedSlides=presentation.slides||result.slides||[];
 if(!Array.isArray(generatedSlides)||!generatedSlides.length)throw new Error("No slides were returned by the AI.");
 const project=await createProject({
 title:presentation.title||presentation.name||"AI Generated Presentation",
-description:prompt,style:$("styleSelect").value,layout:$("createLayout").value,language:$("languageSelect").value
+description:presentation.subtitle||presentation.description||"AI-generated presentation",style:$("styleSelect").value,layout:autoLayout,language:$("languageSelect").value
 });
 const rows=generatedSlides.map((s,i)=>({
 project_id:project.id,title:s.title||s.heading||"Section "+(i+1),
 body:s.body||s.content||s.text||"",position:i,section:s.section||"",
-network:s.network||{},design:s.design||{},objects:Array.isArray(s.objects)?s.objects:[]
+network:s.network||{},design:enrichSlideDesign(s,i),objects:Array.isArray(s.objects)?s.objects:[]
 }));
 const {error}=await db.from("slides").insert(rows);if(error)throw error;
 notify("Presentation created successfully!");await loadProjects();await openProject(project.id);
 }catch(error){console.error(error);notify(error.message||"Generation failed.");}
 finally{button.disabled=false;button.textContent="✦ Generate Presentation";}
+}
+
+
+/* AI CHAT: EDIT THE OPEN PRESENTATION */
+function addAIChatMessage(message,role="assistant"){
+ const box=$("aiEditMessages");const empty=$("aiChatEmpty");if(empty)empty.remove();
+ const item=document.createElement("div");item.className="ai-chat-msg "+role;item.textContent=message;
+ box.appendChild(item);box.scrollTop=box.scrollHeight;return item;
+}
+async function sendAIEdit(event){
+ if(event)event.preventDefault();
+ const input=$("aiEditInput"),button=$("aiEditSend");
+ const instruction=input.value.trim();
+ if(!instruction)return;
+ if(!currentUser||!currentProject||!slides.length)return notify("افتح برزنتيشن الأول علشان تقدر تعدله.");
+ input.value="";addAIChatMessage(instruction,"user");
+ button.disabled=true;button.textContent="جاري التعديل...";
+ const status=addAIChatMessage("VIZORA AI بيحلل البرزنتيشن وبيطبق التعديل...","status");
+ try{
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;
+  const token=sessionData.session?.access_token;if(!token)throw new Error("Please sign in again.");
+  const existingSlides=slides.map((slide,index)=>({
+   number:index+1,title:slide.title||"",body:slide.body||"",section:slide.section||"",
+   design:slide.design||{},network:slide.network||{},objects:Array.isArray(slide.objects)?slide.objects:[]
+  }));
+  const editPrompt=[
+   "You are editing an EXISTING presentation in VIZORA. Do not create an unrelated presentation.",
+   "Apply the user's requested changes to the supplied presentation.",
+   "Preserve its topic, language, slide order, and all content not affected by the request.",
+   "Return the COMPLETE updated presentation, including every slide, not only the changed parts.",
+   "Keep slide count unchanged unless the user explicitly asks to add or remove slides.",
+   "For visual requests, provide detailed per-slide design/background instructions in each slide's design field; never use plain empty backgrounds.",
+   "Return the same JSON presentation structure used by the presentation generator.",
+   "\nUSER REQUEST:\n"+instruction
+  ].join("\n");
+  const response=await fetch(AI_FUNCTION,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"apikey":SUPABASE_KEY},
+   body:JSON.stringify({
+    prompt:editPrompt,language:currentProject.presentation_settings?.language||"English",
+    style:currentProject.style||"professional",layout:currentProject.network_layout||"radial",
+    detail:"balanced",fileText:"EXISTING PRESENTATION JSON:\n"+JSON.stringify({title:currentProject.title,slides:existingSlides}),
+    filesText:"",userId:currentUser.id,mode:"edit",action:"edit-presentation",
+    existingPresentation:{title:currentProject.title,slides:existingSlides},instruction
+   })
+  });
+  const raw=await response.text();let result;
+  try{result=JSON.parse(raw);}catch{throw new Error("AI server returned an invalid response.");}
+  if(!response.ok)throw new Error(result.error||result.message||"AI server error: "+response.status);
+  const presentation=result.presentation||result.result||result.data||result;
+  const updatedSlides=presentation.slides||result.slides||[];
+  if(!Array.isArray(updatedSlides)||!updatedSlides.length)throw new Error("AI did not return updated slides.");
+  const previous=slides.slice();
+  slides=updatedSlides.map((item,index)=>{
+   const old=previous[index]||{};
+   return {
+    ...old,...item,id:old.id||makeId(),
+    title:item.title||item.heading||old.title||"Section "+(index+1),
+    body:item.body||item.content||item.text||old.body||"",
+    position:index,section:item.section??old.section??"",
+    network:item.network||old.network||{},design:item.design||old.design||{},
+    objects:Array.isArray(item.objects)&&item.objects.length?item.objects:(old.objects||[])
+   };
+  });
+  if(presentation.title&&presentation.title!==currentProject.title){
+   currentProject.title=presentation.title;$("editorProjectTitle").textContent=presentation.title;
+   await db.from("projects").update({title:presentation.title}).eq("id",currentProject.id);
+  }
+  currentSlideIndex=Math.min(currentSlideIndex,slides.length-1);selectedMediaId=null;
+  renderEditor();await saveProject();
+  status.remove();addAIChatMessage("تم تطبيق التعديل على البرزنتيشن وحفظه. تقدر تطلب تعديل تاني.","assistant");
+ }catch(error){console.error(error);status.remove();addAIChatMessage("مقدرتش أطبق التعديل: "+(error.message||"Unknown error"),"assistant");}
+ finally{button.disabled=false;button.textContent="إرسال التعديل ↑";}
 }
 
 /* 35 LAYOUT ENGINE */
@@ -802,8 +983,25 @@ card.innerHTML=`<div style="color:#a99aff;font-size:13px;font-weight:900;letter-
 <h1>${escapeHTML(slide.title)}</h1><div class="body">${escapeHTML(slide.body)}</div>
 <div id="presentMediaLayer" class="media-layer" style="position:relative;min-height:20px;margin-top:20px"></div>
 <div style="margin-top:30px;border-top:1px solid #ffffff22;padding-top:18px;color:#9eafff;font-size:12px">VIZORA PRESENTATION</div>`;
-renderPresentationMedia(slide);
+applySlideBackdrop(card,slide);card.style.backgroundSize="cover";card.style.backgroundPosition="center";renderPresentationMedia(slide).then(()=>autoFitPresentationCard());
 presentIndex=index;$("presentHint").textContent="Press → for next section";updatePresentationCounter();
+}
+function autoFitPresentationCard(){
+const card=$("zoomFocusCard");
+if(!card||card.style.display==="none")return;
+const heading=card.querySelector("h1"),body=card.querySelector(".body");
+if(!heading||!body)return;
+heading.style.fontSize="clamp(27px,4vw,46px)";
+body.style.fontSize="clamp(17px,2vw,24px)";
+let titleSize=parseFloat(getComputedStyle(heading).fontSize);
+let bodySize=parseFloat(getComputedStyle(body).fontSize);
+let steps=0;
+while(card.scrollHeight>card.clientHeight+2 && steps<40){
+ if(bodySize>13){bodySize=Math.max(13,bodySize-1);body.style.fontSize=bodySize+"px";}
+ else if(titleSize>21){titleSize=Math.max(21,titleSize-1);heading.style.fontSize=titleSize+"px";}
+ else break;
+ steps++;
+}
 }
 async function renderPresentationMedia(slide){
 const layer=$("presentMediaLayer");if(!layer)return;
@@ -871,6 +1069,31 @@ s.addText("VIZORA • "+(index+1)+" / "+slides.length,{x:8.5,y:7.05,w:4,h:.2,fon
 const safeName=String(currentProject.title||"VIZORA").replace(/[\\/:*?"<>|]/g,"").trim().replace(/\s+/g,"-");
 await pptx.writeFile({fileName:(safeName||"VIZORA")+".pptx"});notify("PowerPoint exported successfully!");
 }catch(error){console.error(error);notify("PowerPoint export failed: "+error.message);}
+}
+
+/* PDF + SELF-CONTAINED HTML EXPORTS */
+async function exportPDF(){
+ if(!currentProject||!slides.length)return notify("Open a presentation first.");
+ if(!window.jspdf?.jsPDF)return notify("PDF library is not available.");
+ try{const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:"landscape",unit:"pt",format:"a4"});
+  for(let i=0;i<slides.length;i++){if(i)pdf.addPage();const sl=slides[i];
+   pdf.setFillColor(12,19,42);pdf.rect(0,0,842,595,"F");
+   pdf.setTextColor(169,154,255);pdf.setFontSize(11);pdf.text(`VIZORA  •  SECTION ${i+1}`,48,48);
+   pdf.setTextColor(255,255,255);pdf.setFont("helvetica","bold");pdf.setFontSize(29);const title=pdf.splitTextToSize(sl.title||"Untitled",740);pdf.text(title,48,105);
+   pdf.setFont("helvetica","normal");pdf.setFontSize(17);pdf.setTextColor(226,233,250);const body=pdf.splitTextToSize(sl.body||"",735);pdf.text(body,50,155,{maxWidth:735});
+   let y=390;for(const obj of sl.objects||[]){if(obj.type!=="image"||!obj.storageKey)continue;const blob=await getMedia(obj.storageKey);if(!blob)continue;const data=await blobToDataURL(blob);const fmt=blob.type.includes("png")?"PNG":"JPEG";try{pdf.addImage(data,fmt,50,y,180,105);y+=112;}catch(e){}if(y>545)break;}
+  }
+  const name=(currentProject.title||"VIZORA").replace(/[^a-z0-9-_ ]/gi,"").trim().replace(/\s+/g,"-")||"VIZORA";pdf.save(name+".pdf");notify("PDF exported successfully!");
+ }catch(e){console.error(e);notify("PDF export failed: "+e.message);}
+}
+async function exportHTML(){
+ if(!currentProject||!slides.length)return notify("Open a presentation first.");
+ try{const safe=(v)=>String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let cards="";for(let i=0;i<slides.length;i++){const sl=slides[i];let media="";for(const o of sl.objects||[]){if(!o.storageKey)continue;const b=await getMedia(o.storageKey);if(!b)continue;const data=await blobToDataURL(b);media+=o.type==="video"?`<video controls src="${data}"></video>`:`<img src="${data}" alt="${safe(o.name)}">`;}
+ const bg=(sl.design||{}).backgroundImage||(sl.design||{}).background_image||"";cards+=`<article style="background-image:linear-gradient(110deg,#071126dd,#07112699)${bg?`,url('${bg}')`:""}"><small>SECTION ${i+1} / ${slides.length}</small><h1>${safe(sl.title)}</h1><p>${safe(sl.body).replace(/\n/g,"<br>")}</p><div class="media">${media}</div></article>`;}
+ const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safe(currentProject.title)}</title><style>*{box-sizing:border-box}body{margin:0;background:#070d1c;color:#fff;font:18px Arial;scroll-snap-type:y mandatory}article{min-height:100vh;padding:9vh 9vw;display:flex;flex-direction:column;justify-content:center;background-size:cover;background-position:center;scroll-snap-align:start;border-bottom:1px solid #ffffff22}small{color:#b7aaff;letter-spacing:3px}h1{font-size:clamp(36px,6vw,76px);max-width:1000px}p{font-size:clamp(18px,2vw,27px);line-height:1.6;white-space:normal;max-width:1000px}.media{display:flex;gap:16px;flex-wrap:wrap}.media img,.media video{max-width:min(42vw,480px);max-height:32vh;object-fit:contain;border-radius:16px}</style></head><body>${cards}</body></html>`;
+ const blob=new Blob([html],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=((currentProject.title||"VIZORA").replace(/[^a-z0-9-_ ]/gi,"").trim().replace(/\s+/g,"-")||"VIZORA")+".html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);notify("HTML presentation exported!");
+ }catch(e){console.error(e);notify("HTML export failed: "+e.message);}
 }
 
 /* KEYBOARD */
