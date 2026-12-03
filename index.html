@@ -738,6 +738,23 @@ function applySlideBackdrop(element,slide){
  if(image){element.style.backgroundImage=`linear-gradient(110deg,rgba(4,9,24,.78),rgba(4,9,24,.35)),url("${String(image).replaceAll("\"","%22")}")`;element.style.backgroundSize="cover";element.style.backgroundPosition="center";}
 }
 
+function extractTopicTitle(raw){
+ let t=String(raw||"").replace(/\s+/g," ").trim();
+ t=t.replace(/^(please\s+)?(create|make|generate|build|prepare|design)\s+(me\s+)?(a\s+|an\s+)?(\d+[- ]?slide\s+)?(professional\s+|creative\s+|simple\s+)?(presentation|powerpoint|ppt)\s+(about|on|for|of)\s+/i,"");
+ t=t.replace(/^(about|on|topic:)\s+/i,"").replace(/[.!?].*$/," ").trim();
+ t=t.split(/\b(include|with|using|make sure|write|add|put|use)\b/i)[0].trim();
+ if(!t)t="My Presentation";
+ return t.length>1?t.charAt(0).toUpperCase()+t.slice(1):t.toUpperCase();
+}
+function isPromptLeak(value,rawPrompt){
+ const v=String(value||"").trim().toLowerCase();
+ const p=String(rawPrompt||"").trim().toLowerCase();
+ if(!v)return false;
+ return (p.length>18&&v.includes(p.slice(0,Math.min(55,p.length)))) ||
+ /^(please\s+)?(create|make|generate|build|prepare|design)\s+(a\s+|an\s+)?(\d+[- ]?slide\s+)?(presentation|powerpoint|ppt)\b/i.test(v) ||
+ /user'?s presentation request|presentation generation rules|do not display|instructions only|reference file content/i.test(v);
+}
+
 /* AI GENERATION */
 async function generateAIPresentation(){
 const prompt=$("presentationPrompt").value.trim();if(!prompt)return notify("Enter a presentation topic first.");
@@ -783,8 +800,19 @@ if(!response.ok)throw new Error(result.error||result.message||"AI server error: 
 const presentation=result.presentation||result.result||result.data||result;
 const generatedSlides=presentation.slides||result.slides||[];
 if(!Array.isArray(generatedSlides)||!generatedSlides.length)throw new Error("No slides were returned by the AI.");
+const topicTitle=extractTopicTitle(prompt);
+let finalTitle=String(presentation.title||presentation.name||topicTitle).trim();
+if(isPromptLeak(finalTitle,prompt)||finalTitle.length>90)finalTitle=topicTitle;
+// The cover is deliberately title-only: never place the original request on slide 1.
+generatedSlides[0]={...generatedSlides[0],title:finalTitle,body:""};
+for(let i=1;i<generatedSlides.length;i++){
+ const sl=generatedSlides[i]||{};
+ if(isPromptLeak(String(sl.title||""),prompt))sl.title="Section "+(i+1);
+ if(isPromptLeak(String(sl.body||sl.content||sl.text||""),prompt))sl.body="";
+ generatedSlides[i]=sl;
+}
 const project=await createProject({
-title:presentation.title||presentation.name||"AI Generated Presentation",
+title:finalTitle,
 description:presentation.subtitle||presentation.description||"AI-generated presentation",style:$("styleSelect").value,layout:autoLayout,language:$("languageSelect").value
 });
 const rows=generatedSlides.map((s,i)=>({
