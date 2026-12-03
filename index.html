@@ -755,6 +755,45 @@ function isPromptLeak(value,rawPrompt){
  /user'?s presentation request|presentation generation rules|do not display|instructions only|reference file content/i.test(v);
 }
 
+// Some AI responses incorrectly put the entire outline into one slide.
+// Recover numbered slide sections on the client before saving to Supabase.
+function splitCombinedSlideText(value){
+ const text=String(value||"").replace(/\r/g,"").trim();
+ if(!text)return [];
+ const re=/^\s*(?:slide|الشريحة)\s*(\d{1,2})\s*[:：.)\-–—]?\s*(.*?)\s*$/gim;
+ const matches=[...text.matchAll(re)];
+ if(matches.length<2)return [];
+ const out=[];
+ for(let i=0;i<matches.length;i++){
+  const start=matches[i].index+matches[i][0].length;
+  const end=i+1<matches.length?matches[i+1].index:text.length;
+  let heading=(matches[i][2]||"").trim();
+  let chunk=text.slice(start,end).trim();
+  // If the heading was placed on the next line, use its first line as title.
+  if(!heading){const lines=chunk.split("\n").map(x=>x.trim()).filter(Boolean);heading=(lines.shift()||"").replace(/^[-#*\s]+/,"");chunk=lines.join("\n");}
+  // Avoid saving a slide marker without any useful content.
+  if(heading||chunk)out.push({title:heading||("Section "+(i+1)),body:chunk});
+ }
+ return out.length>=2?out:[];
+}
+function normalizeGeneratedSlides(presentation,result){
+ let list=presentation.slides||result.slides||[];
+ if(!Array.isArray(list))list=[];
+ if(list.length===1){
+  const only=list[0]||{};
+  const combined=[only.body,only.content,only.text,only.description].filter(Boolean).join("\n\n");
+  const recovered=splitCombinedSlideText(combined);
+  if(recovered.length>=2)list=recovered;
+ }
+ // Also handle APIs that return the complete slide outline as plain text.
+ if(!list.length){
+  const plain=presentation.content||presentation.text||result.content||result.text||"";
+  const recovered=splitCombinedSlideText(plain);
+  if(recovered.length)list=recovered;
+ }
+ return list;
+}
+
 /* AI GENERATION */
 async function generateAIPresentation(){
 const prompt=$("presentationPrompt").value.trim();if(!prompt)return notify("Enter a presentation topic first.");
@@ -779,7 +818,9 @@ const aiPrompt = [
 "Slide 1 MUST be a clean COVER slide: title of the topic only, plus at most one short subtitle. Do not put the user's prompt, instructions, outline, or a paragraph on the cover.",
 "All remaining slides must contain the actual educational/business content requested, organized into meaningful sections with concise slide titles and useful content.",
 "Treat design directions as visual instructions only; do not turn them into slide text.",
-"Return valid structured presentation JSON using the expected schema, with a title and slides array.",
+"Return ONLY valid JSON (no Markdown fences and no explanation) in exactly this structure: {\"title\":\"Presentation title\",\"subtitle\":\"Short subtitle\",\"slides\":[{\"title\":\"Slide title\",\"body\":\"Slide content\",\"section\":\"Section name\",\"design\":{},\"objects\":[]}] }.",
+"Create a SEPARATE object in the slides array for EVERY slide. Never put the whole presentation, outline, or multiple slide sections inside one slide body.",
+"If the user specifies 10 slides, return exactly 10 slide objects. If no number is specified, create 8 to 12 slides.",
 "PRESENTATION LANGUAGE: "+language,
 "USER'S PRESENTATION REQUEST (instructions only; do not display verbatim):",
 prompt,
@@ -798,8 +839,8 @@ const raw=await response.text();let result;
 try{result=JSON.parse(raw);}catch{throw new Error("AI server returned an invalid response.");}
 if(!response.ok)throw new Error(result.error||result.message||"AI server error: "+response.status);
 const presentation=result.presentation||result.result||result.data||result;
-const generatedSlides=presentation.slides||result.slides||[];
-if(!Array.isArray(generatedSlides)||!generatedSlides.length)throw new Error("No slides were returned by the AI.");
+let generatedSlides=normalizeGeneratedSlides(presentation,result);
+if(!Array.isArray(generatedSlides)||!generatedSlides.length)throw new Error("The AI did not return separate slides. Please try again with a clearer topic or contact support.");
 const topicTitle=extractTopicTitle(prompt);
 let finalTitle=String(presentation.title||presentation.name||topicTitle).trim();
 if(isPromptLeak(finalTitle,prompt)||finalTitle.length>90)finalTitle=topicTitle;
