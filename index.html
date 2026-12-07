@@ -978,6 +978,8 @@ let pendingFileText='';
 const SUPABASE_URL='https://kmrklsltwpfiblmpkrli.supabase.co';
 const EDGE_FUNCTION_NAME='generate-presentation';
 const PUBLIC_KEY_STORAGE='vizora_supabase_public_key';
+// Supabase publishable key: safe to expose in browser; protect data with RLS.
+const SUPABASE_PUBLIC_KEY='sb_publishable_d5PCXIzB6lClryDcApBPrg_xo90GiBO';
 
 /* HELPERS */
 
@@ -1101,8 +1103,9 @@ async function readApiResponse(response){
 }
 
 function getPublicKey(){
- // The connection key is stored locally; no key field is shown in the interface.
- return localStorage.getItem(PUBLIC_KEY_STORAGE)||'';
+ // Prefer a locally overridden public key; otherwise use the configured project key.
+ const saved=localStorage.getItem(PUBLIC_KEY_STORAGE);
+ return saved || SUPABASE_PUBLIC_KEY;
 }
 
 function makeVisualURL(query,index=0){
