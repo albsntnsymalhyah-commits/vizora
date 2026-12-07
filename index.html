@@ -867,8 +867,8 @@ header{
  <div class="home-header">
   <div class="logo">VIZORA<span>.</span></div>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-   <button class="btn" type="button" onclick="connectSupabase()">Connect Supabase</button>
    <button class="btn" type="button" onclick="openRecent()">Recent Projects</button>
+   <button class="btn primary" type="button" onclick="createBlankProject()">Open Blank Editor →</button>
   </div>
  </div>
 
@@ -891,10 +891,7 @@ header{
      <button class="btn" onclick="document.getElementById('sourceUpload').click()">＋ Upload PDF / DOCX / PPTX / TXT</button>
      <span id="fileName" class="status">No source file</span>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-     <button class="btn" type="button" onclick="createProject()">Open Blank Editor</button>
-     <button id="generateButton" class="btn primary" type="button" onclick="generatePresentation()">✦ Generate with AI →</button>
-    </div>
+    <button id="generateButton" class="btn primary" onclick="generatePresentation()">✦ Generate with AI →</button>
    </div>
    <div id="aiProgress" class="ai-progress" role="status" aria-live="polite"></div>
    <p class="hint" style="margin:12px 0 0">Describe exactly what you need. VIZORA will choose a suitable slide count from your prompt and uploaded material. Never enter your Groq secret key here.</p>
@@ -993,6 +990,22 @@ function getElement(id){
 
 /* PROJECT */
 
+function createBlankProject(){
+ frames=[];
+ frameCounter=0;
+ projectId=uid();
+ $('projectName').value='Untitled Presentation';
+ $('home').style.display='none';
+ $('app').style.display='flex';
+ const first=addFrame();
+ first.title='Welcome to VIZORA';
+ first.desc='Your workspace is ready. Add a title, write your ideas, and build your presentation.';
+ renderAll();
+ selectItem(first.id);
+ centerFrame(first);
+ setStatus('New project');
+}
+
 function createProject(){
  const topic=$('prompt').value.trim();
  frames=[];
@@ -1064,29 +1077,6 @@ async function readApiResponse(response){
 function getPublicKey(){
  // The connection key is stored locally; no key field is shown in the interface.
  return localStorage.getItem(PUBLIC_KEY_STORAGE)||'';
-}
-
-// Supabase anon/publishable key is public client configuration, not an AI secret.
-// Never paste a service_role, Groq, or OpenRouter secret key here.
-function connectSupabase(){
- const current=getPublicKey();
- const value=window.prompt(
-  'Paste your Supabase anon/public or publishable key. Do NOT paste service_role, Groq, or OpenRouter secrets.',
-  current
- );
- if(value===null)return;
- const key=value.trim();
- if(!key){
-  localStorage.removeItem(PUBLIC_KEY_STORAGE);
-  alert('Supabase public key cleared from this browser.');
-  return;
- }
- if(key.length<20 || /\s/.test(key)){
-  alert('That key does not look valid. Copy the anon/public or publishable key from Supabase Project Settings → API.');
-  return;
- }
- localStorage.setItem(PUBLIC_KEY_STORAGE,key);
- alert('Supabase public key saved in this browser. You can now generate presentations.');
 }
 
 function makeVisualURL(query,index=0){
@@ -1316,7 +1306,9 @@ function arrangePreservingPositions(){
 }
 
 function goHome(){
+ $('app').style.display='flex';
  $('home').style.display='flex';
+ $('present').style.display='none';
  renderSavedProjects();
 }
 
@@ -1357,6 +1349,7 @@ function openProject(id){
  frameCounter=frames.length;
  $('projectName').value=data.name||'Untitled Presentation';
  $('home').style.display='none';
+ $('app').style.display='flex';
 
  renderAll();
 
@@ -2277,17 +2270,11 @@ function closeModal(){
 }
 
 function init(){
- // Start on the home screen; the editor is opened by Generate or Open Blank Editor.
- $('home').style.display='flex';
  $('app').style.display='flex';
+ $('home').style.display='flex';
  renderSavedProjects();
  applyCamera();
 }
-
-// Catch unexpected startup/runtime errors and expose them in the browser console.
-window.addEventListener('error',event=>{
- console.error('VIZORA runtime error:',event.message,event.filename,event.lineno);
-});
 
 init();
 </script>
