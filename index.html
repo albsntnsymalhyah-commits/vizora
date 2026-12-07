@@ -498,450 +498,190 @@ header{
  resize:vertical;
  font-size:16px;
 }
- /* HOME — CONTINUED */
 
-.home-features{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:16px;
- max-width:1100px;
- width:90%;
- margin:25px auto 60px;
-}
-
-.feature{
- background:#111b30;
- border:1px solid var(--border);
- padding:22px;
- border-radius:14px;
-}
-
-.feature-icon{
- font-size:27px;
- margin-bottom:15px;
-}
-
-.feature h3{
- margin:0 0 10px;
- font-size:16px;
-}
-
-.feature p{
- color:var(--muted);
- font-size:13px;
- line-height:1.7;
-}
-
-.home-footer{
- padding:25px;
- text-align:center;
- color:#64718b;
- font-size:12px;
- border-top:1px solid var(--border);
-}
-
-/* PROJECTS PAGE */
-
-#projectsPage{
- position:fixed;
- inset:0;
- z-index:90;
- background:#080c18;
- display:none;
- overflow:auto;
-}
-
-.projects-header{
- height:75px;
- padding:0 5%;
+.create-options{
  display:flex;
- align-items:center;
+ flex-wrap:wrap;
  justify-content:space-between;
- border-bottom:1px solid var(--border);
-}
-
-.projects-container{
- max-width:1100px;
- margin:45px auto;
- width:90%;
-}
-
-.projects-grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
- gap:18px;
- margin-top:25px;
-}
-
-.project-card{
- background:#111b30;
- border:1px solid var(--border);
- border-radius:14px;
- overflow:hidden;
- transition:.2s;
-}
-
-.project-card:hover{
- transform:translateY(-4px);
- border-color:var(--cyan);
-}
-
-.project-cover{
- height:130px;
- background:linear-gradient(135deg,#1b3d75,#513a87);
- display:flex;
  align-items:center;
- justify-content:center;
- font-size:35px;
+ gap:12px;
+ border-top:1px solid var(--border);
+ padding-top:15px;
 }
 
-.project-info{
- padding:15px;
+.ai-controls{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:10px;
+ margin:14px 0;
 }
-
-.project-info h3{
- margin:0 0 8px;
- font-size:15px;
-}
-
-.project-info p{
+.ai-controls label{
+ display:block;
  color:var(--muted);
  font-size:11px;
+ margin-bottom:6px;
+}
+.ai-controls input,.ai-controls select{
+ width:100%;
+ min-width:0;
+ background:#151f35;
+ border:1px solid var(--border);
+ color:white;
+ border-radius:8px;
+ padding:10px;
+ outline:none;
+}
+.ai-controls input:focus,.ai-controls select:focus{border-color:var(--cyan)}
+.ai-progress{
+ display:none;
+ margin-top:12px;
+ color:#8feaf0;
+ font-size:13px;
+ line-height:1.6;
 }
 
-.project-actions{
- display:flex;
- gap:7px;
- margin-top:13px;
+.saved-section{
+ max-width:1100px;
+ width:90%;
+ margin:0 auto 70px;
 }
 
-.project-actions button{
- flex:1;
- font-size:11px;
- padding:8px;
+.saved-section h2{font-size:21px}
+
+.saved-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ gap:15px;
 }
 
-/* MODALS */
+.saved-card{
+ background:#121d33;
+ border:1px solid var(--border);
+ padding:18px;
+ border-radius:13px;
+ cursor:pointer;
+}
+
+.saved-card:hover{border-color:var(--cyan)}
+
+.saved-card small{color:var(--muted)}
+
+.empty{
+ color:#77849d;
+ font-size:14px;
+}
+
+/* MODAL */
 
 .modal{
  position:fixed;
  inset:0;
+ z-index:150;
+ display:none;
+ align-items:center;
+ justify-content:center;
  background:#000b;
+}
+
+.modal-box{
+ width:min(450px,90%);
+ padding:25px;
+ background:#121c32;
+ border:1px solid var(--border);
+ border-radius:15px;
+}
+
+.modal-box input{
+ width:100%;
+ padding:12px;
+ background:#1a2843;
+ border:1px solid var(--border);
+ color:white;
+ border-radius:8px;
+ margin:12px 0;
+}
+
+/* PRESENTATION */
+
+#present{
+ position:fixed;
+ inset:0;
+ background:#080c18;
  z-index:200;
  display:none;
  align-items:center;
  justify-content:center;
- padding:20px;
-}
-
-.modal-box{
- width:min(500px,100%);
- background:#111b30;
- border:1px solid var(--border);
- border-radius:16px;
- padding:25px;
- box-shadow:0 25px 80px #0009;
-}
-
-.modal-box h2{
- margin-top:0;
-}
-
-.modal-box p{
- color:var(--muted);
- font-size:13px;
- line-height:1.7;
-}
-
-.modal-actions{
- display:flex;
- justify-content:flex-end;
- gap:10px;
- margin-top:20px;
-}
-
-/* GENERATION OVERLAY */
-
-#loadingOverlay{
- position:fixed;
- inset:0;
- background:#050a16ee;
- z-index:300;
- display:none;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- text-align:center;
-}
-
-.loader{
- width:55px;
- height:55px;
- border:4px solid #263451;
- border-top-color:var(--cyan);
- border-radius:50%;
- animation:spin 1s linear infinite;
-}
-
-@keyframes spin{
- to{transform:rotate(360deg)}
-}
-
-.loading-title{
- font-size:20px;
- font-weight:800;
- margin-top:22px;
-}
-
-.loading-message{
- color:var(--muted);
- font-size:13px;
- margin-top:10px;
- max-width:350px;
- line-height:1.7;
-}
-
-.progress-track{
- width:min(330px,80vw);
- height:6px;
- background:#25314b;
- border-radius:20px;
- overflow:hidden;
- margin-top:25px;
-}
-
-.progress-bar{
- height:100%;
- width:0%;
- background:linear-gradient(90deg,#4263ff,#25d9e8);
- transition:width .3s;
-}
-
-/* TOAST */
-
-#toast{
- position:fixed;
- bottom:25px;
- left:50%;
- transform:translateX(-50%) translateY(100px);
- background:#1b2b49;
- color:white;
- padding:13px 20px;
- border:1px solid #ffffff20;
- border-radius:10px;
- z-index:500;
- font-size:13px;
- transition:.3s;
- box-shadow:0 10px 35px #0007;
-}
-
-#toast.show{
- transform:translateX(-50%) translateY(0);
-}
-
-/* PRESENTATION MODE */
-
-#presentationMode{
- position:fixed;
- inset:0;
- background:#050914;
- z-index:400;
- display:none;
- align-items:center;
- justify-content:center;
- overflow:hidden;
-}
-
-.present-stage{
- position:relative;
- width:min(100vw,177.78vh);
- height:min(100vh,56.25vw);
- background:#101a35;
- overflow:hidden;
 }
 
 #present-frame{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- background:#111d38;
+ width:min(95vw,calc(95vh * 1.7778));
+ aspect-ratio:16/9;
+ position:relative;
  overflow:hidden;
-}
-
-#present-frame .present-copy{
- position:absolute;
- inset:0;
- display:flex;
- flex-direction:column;
- justify-content:center;
- padding:8%;
- color:white;
-}
-
-#present-frame .present-copy h1{
- font-size:clamp(25px,4vw,58px);
- line-height:1.12;
- margin:0 0 22px;
- max-width:90%;
-}
-
-#present-frame .present-description{
- font-size:clamp(15px,1.8vw,25px);
- line-height:1.55;
- color:#e0e9fa;
- max-width:92%;
- white-space:pre-line;
-}
-
-.present-tag{
- color:#40dce8;
- font-size:clamp(10px,1vw,15px);
- letter-spacing:4px;
- margin-bottom:20px;
- font-weight:bold;
-}
-
-.present-number{
- position:absolute;
- bottom:25px;
- right:35px;
- color:#ffffff88;
- font-size:13px;
+ background:#132344;
+ box-shadow:0 20px 100px #000;
 }
 
 .present-controls{
- position:absolute;
+ position:fixed;
  bottom:20px;
  left:50%;
  transform:translateX(-50%);
  display:flex;
- align-items:center;
- gap:12px;
- padding:9px 15px;
- background:#111b30dd;
- border:1px solid var(--border);
+ gap:10px;
+ z-index:500;
+ pointer-events:auto;
+ background:#111a2ddd;
+ padding:10px;
  border-radius:12px;
- z-index:20;
- backdrop-filter:blur(15px);
 }
 
 .present-controls button{
+ cursor:pointer;
+ pointer-events:auto;
+ color:white;
+ background:#253454;
  border:0;
- background:transparent;
- color:white;
- padding:9px 13px;
  border-radius:7px;
-}
-
-.present-controls button:hover{
- background:#ffffff18;
-}
-
-.present-counter{
- color:#b8c6df;
- font-size:12px;
- min-width:55px;
- text-align:center;
-}
-
-.close-present{
- position:absolute;
- top:20px;
- right:22px;
- z-index:25;
- background:#111b30cc;
- color:white;
- border:1px solid var(--border);
  padding:10px 15px;
- border-radius:9px;
 }
 
-.present-help{
- position:absolute;
- top:23px;
- left:25px;
- color:#ffffff88;
- font-size:11px;
- z-index:20;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1000px){
- .right-panel{width:230px}
- .slide-navigator{width:135px;flex-basis:135px}
- .frame{width:700px;height:394px}
- .frame-content{padding:40px}
- .frame h1{font-size:38px}
- .frame p{font-size:17px}
-}
-
-@media(max-width:700px){
- header{padding:0 10px;height:58px}
- .logo{font-size:18px}
- .project-name{display:none}
- .sidebar{width:48px}
- .tool{width:38px;height:38px;font-size:16px}
- .slide-navigator{width:100px;flex-basis:100px}
- .right-panel{display:none}
- .bottom{left:55px;bottom:10px}
+@media(max-width:800px){
+ .right-panel{width:210px}
+ .sidebar{width:55px}
+ .slide-navigator{width:145px;flex-basis:145px}
+ .frame{width:600px;height:337px}
+ .frame h1{font-size:35px}
+ .frame p{font-size:16px}
+ .frame-content{padding:35px}
  .help{display:none}
- .home-features{grid-template-columns:1fr}
- .hero{margin-top:45px}
- .hero h1{letter-spacing:-1px}
- .frame{width:500px;height:281px}
- .frame-content{padding:25px}
- .frame h1{font-size:27px}
- .frame p{font-size:14px}
 }
 
-@media(max-width:430px){
- .slide-navigator{width:82px;flex-basis:82px}
- .slide-thumb-preview{height:45px}
- .slide-thumb-title{font-size:8px}
- .frame{width:400px;height:225px}
- .frame-content{padding:18px}
- .frame h1{font-size:23px}
- .frame p{font-size:12px}
+@media(max-width:550px){
+ .right-panel{display:none}
+ .slide-navigator{width:112px;flex-basis:112px}
+ .slide-thumb-preview{height:48px}
+ .project-name{width:100px}
+ header{padding:0 8px}
+ .header-left,.header-right{gap:5px}
+ .status{display:none}
 }
-
-/* EDITOR UTILITIES */
-
-.hidden{display:none!important}
-
-button:disabled{
- opacity:.45;
- cursor:not-allowed;
-}
-
-input[type="range"]{
- accent-color:var(--cyan);
-}
-
-::selection{
- background:#4263ff88;
- color:white;
-}
-
 </style>
 </head>
 
 <body>
-
 <div id="app">
 
 <header>
  <div class="header-left">
-  <div class="logo">VIZ<span>ORA</span></div>
-  <input class="project-name" id="projectName" value="Untitled Presentation" aria-label="Project name">
+  <div class="logo">VIZORA<span>.</span></div>
+  <input id="projectName" class="project-name" value="Untitled Presentation">
  </div>
 
  <div class="header-right">
-  <span class="status" id="saveStatus">All changes saved</span>
-  <button class="btn" onclick="goHome()">Home</button>
+  <span id="saveStatus" class="status">Ready</span>
   <button class="btn" onclick="saveProject()">Save</button>
-  <button class="btn primary" onclick="startPresentation()">▶ Present</button>
+  <button class="btn primary" onclick="startPresentation()">Present ▶</button>
  </div>
 </header>
 
@@ -949,1504 +689,1607 @@ input[type="range"]{
 
  <aside class="sidebar">
   <button class="tool active" title="Select" onclick="setTool('select',this)">↖</button>
-  <button class="tool" title="Text" onclick="addTextElement()">T</button>
-  <button class="tool" title="Image" onclick="document.getElementById('imageUpload').click()">▧</button>
-  <button class="tool" title="Zoom In" onclick="zoomCanvas(1.2)">＋</button>
-  <button class="tool" title="Zoom Out" onclick="zoomCanvas(.8)">－</button>
-  <button class="tool" title="Fit" onclick="fitCanvas()">⌗</button>
-  <button class="tool" title="Projects" onclick="showProjects()">▤</button>
+  <button class="tool" title="Add Frame" onclick="addFrame()">▣</button>
+  <button class="tool" title="Add Text" onclick="addText()">T</button>
+  <button class="tool" title="Add Shape" onclick="addShape()">◇</button>
+  <button class="tool" title="Add Image" onclick="document.getElementById('imageUpload').click()">▧</button>
+  <button class="tool" title="Upload Background" onclick="document.getElementById('bgUpload').click()">▤</button>
+  <button class="tool" title="Delete Selected" onclick="deleteSelected()">⌫</button>
+  <button class="tool" title="Home" onclick="goHome()">⌂</button>
  </aside>
 
- <aside class="slide-navigator">
-  <div class="slide-nav-head">
-   <strong>SLIDES</strong>
-   <button onclick="addBlankSlide()" title="Add slide">+</button>
-  </div>
-
+ <aside class="slide-navigator" aria-label="Presentation slides">
+  <div class="slide-nav-head"><strong>SLIDES</strong><button type="button" title="Add slide" onclick="addFrame()">+</button></div>
   <div id="slideList"></div>
-
-  <div class="slide-nav-foot">
-   Drag slides to reorder
-  </div>
+  <div class="slide-nav-foot">Drag slides to reorder · Click to select</div>
  </aside>
 
- <main class="canvas-area" id="canvasArea">
+ <main class="canvas-area" id="canvas">
   <div id="world"></div>
 
   <div class="bottom">
-   <button onclick="zoomCanvas(.8)">−</button>
-   <span class="zoom-level" id="zoomLabel">100%</span>
-   <button onclick="zoomCanvas(1.2)">+</button>
+   <button onclick="zoom(-0.15)">−</button>
+   <span class="zoom-level" id="zoomLevel">100%</span>
+   <button onclick="zoom(0.15)">+</button>
    <button onclick="fitCanvas()">Fit</button>
+   <button onclick="resetCamera()">Reset</button>
   </div>
 
-  <div class="help">
-   Drag to move canvas · Select a slide to edit
-  </div>
+  <div class="help">Drag to move camera · Scroll to zoom · Select elements to edit</div>
  </main>
 
  <aside class="right-panel">
-  <div class="panel-title">SLIDE SETTINGS</div>
+  <div class="panel-title">PROPERTIES</div>
 
-  <div class="group">
-   <label>Slide title</label>
-   <input id="editTitle" placeholder="Enter slide title" oninput="updateSelectedSlide()">
+  <div id="emptyProperties">
+   <p class="hint">Select a frame or element to edit its properties.</p>
   </div>
 
-  <div class="group">
-   <label>Slide explanation</label>
-   <textarea id="editDescription" placeholder="Write your explanation..." oninput="updateSelectedSlide()"></textarea>
+  <div id="frameProperties" style="display:none">
+   <div class="group">
+    <label>Slide Title</label>
+    <input id="editTitle" oninput="updateFrame()">
+   </div>
+
+   <div class="group">
+    <label>Description</label>
+    <textarea id="editDesc" oninput="updateFrame()"></textarea>
+   </div>
+
+   <div class="group">
+    <label>Zoom / Frame Shape</label>
+    <select id="editShape" onchange="updateFrameShape()">
+     <optgroup label="Classic Zoom Shapes">
+      <option value="prezi-rounded">Rounded Frame</option><option value="prezi-steps">Staircase / Steps</option><option value="prezi-wide">Wide Frame</option><option value="prezi-circle">Circle Zoom</option><option value="prezi-oval">Oval Zoom</option><option value="prezi-hex">Hexagon Zoom</option><option value="prezi-diamond">Diamond Zoom</option><option value="prezi-tilt">Tilted Frame</option><option value="prezi-card">Card Frame</option>
+     </optgroup>
+     <optgroup label="50 Additional Zoom Shapes">
+      <option value="zoom-01">01. Octagon</option>
+      <option value="zoom-02">02. Pentagon</option>
+      <option value="zoom-03">03. Triangle</option>
+      <option value="zoom-04">04. Trapezoid</option>
+      <option value="zoom-05">05. Parallelogram</option>
+      <option value="zoom-06">06. Beveled Rectangle</option>
+      <option value="zoom-07">07. Cut Corners</option>
+      <option value="zoom-08">08. Ticket Frame</option>
+      <option value="zoom-09">09. Chevron Frame</option>
+      <option value="zoom-10">10. Arrow Frame</option>
+      <option value="zoom-11">11. Left Point</option>
+      <option value="zoom-12">12. Right Point</option>
+      <option value="zoom-13">13. Top Point</option>
+      <option value="zoom-14">14. Bottom Point</option>
+      <option value="zoom-15">15. Cross Frame</option>
+      <option value="zoom-16">16. Plus Frame</option>
+      <option value="zoom-17">17. Star Frame</option>
+      <option value="zoom-18">18. Four-Point Star</option>
+      <option value="zoom-19">19. Six-Point Star</option>
+      <option value="zoom-20">20. Eight-Point Star</option>
+      <option value="zoom-21">21. Heart Frame</option>
+      <option value="zoom-22">22. Shield Frame</option>
+      <option value="zoom-23">23. Crest Frame</option>
+      <option value="zoom-24">24. Tag Frame</option>
+      <option value="zoom-25">25. Ribbon Frame</option>
+      <option value="zoom-26">26. Wave Frame</option>
+      <option value="zoom-27">27. Soft Wave</option>
+      <option value="zoom-28">28. Cloud Frame</option>
+      <option value="zoom-29">29. Burst Frame</option>
+      <option value="zoom-30">30. Sun Frame</option>
+      <option value="zoom-31">31. Arch Frame</option>
+      <option value="zoom-32">32. Dome Frame</option>
+      <option value="zoom-33">33. Capsule Frame</option>
+      <option value="zoom-34">34. Pill Frame</option>
+      <option value="zoom-35">35. Slanted Left</option>
+      <option value="zoom-36">36. Slanted Right</option>
+      <option value="zoom-37">37. Double Slant</option>
+      <option value="zoom-38">38. Notched Frame</option>
+      <option value="zoom-39">39. Corner Brackets</option>
+      <option value="zoom-40">40. Inset Corners</option>
+      <option value="zoom-41">41. Hexagon Tall</option>
+      <option value="zoom-42">42. Hexagon Wide</option>
+      <option value="zoom-43">43. Diamond Tall</option>
+      <option value="zoom-44">44. Diamond Wide</option>
+      <option value="zoom-45">45. Kite Frame</option>
+      <option value="zoom-46">46. Gem Frame</option>
+      <option value="zoom-47">47. Leaf Frame</option>
+      <option value="zoom-48">48. Petal Frame</option>
+      <option value="zoom-49">49. Rounded Hexagon</option>
+      <option value="zoom-50">50. Asymmetric Frame</option>
+     </optgroup>
+    </select>
+   </div>
+   <div class="group">
+    <label>Background Color</label>
+    <input type="color" id="editBg" value="#142443" oninput="updateFrame()">
+   </div>
+
+   <div class="group">
+    <label>Title Color</label>
+    <input type="color" id="editTitleColor" value="#ffffff" oninput="updateFrame()">
+   </div>
+
+   <div class="group">
+    <label>Background Image</label>
+    <button class="btn action-btn" onclick="document.getElementById('bgUpload').click()">Upload Image</button>
+   </div>
+
+   <button class="btn action-btn" onclick="centerSelected()">Focus on Frame</button>
+   <button class="btn action-btn" onclick="deleteSelected()">Delete Frame</button>
   </div>
 
-  <div class="group">
-   <label>Image search / visual description</label>
-   <input id="editVisual" placeholder="Describe the background image" oninput="updateSelectedSlide()">
-  </div>
+  <div id="elementProperties" style="display:none">
+   <div class="group">
+    <label>Text Content</label>
+    <textarea id="elementText" oninput="updateElement()"></textarea>
+   </div>
 
-  <div class="group">
-   <label>Background image URL</label>
-   <input id="editImage" placeholder="https://..." oninput="updateSelectedSlide()">
-  </div>
+   <div class="group">
+    <label>Text Color</label>
+    <input type="color" id="elementColor" oninput="updateElement()">
+   </div>
 
-  <div class="group">
-   <label>Slide layout</label>
-   <select id="editShape" onchange="updateSelectedSlide()">
-    <option value="normal">Normal</option>
-    <option value="prezi-circle">Circle</option>
-    <option value="prezi-hex">Hexagon</option>
-    <option value="prezi-diamond">Diamond</option>
-    <option value="prezi-oval">Oval</option>
-    <option value="prezi-steps">Staircase</option>
-    <option value="prezi-rounded">Rounded</option>
-   </select>
-  </div>
+   <div class="group">
+    <label>Font Size</label>
+    <input type="number" id="elementSize" min="8" max="150" oninput="updateElement()">
+   </div>
 
-  <div class="group">
-   <label>Text size</label>
-   <input id="editFontSize" type="range" min="14" max="54" value="48" oninput="updateSelectedSlide()">
+   <button class="btn action-btn" onclick="deleteSelected()">Delete Element</button>
   </div>
 
   <div class="divider"></div>
-
-  <div class="panel-title">AI EDITOR</div>
-
+  <div class="panel-title">AI PRESENTATION EDITOR</div>
   <div class="group">
-   <label>Describe the changes you want</label>
-   <textarea id="aiEditPrompt" placeholder="Example: Make the explanation clearer, add examples, or improve the design..."></textarea>
+   <label for="aiEditInstruction">Describe what you want to change</label>
+   <textarea id="aiEditInstruction" rows="5" placeholder="Example: Make slide 3 simpler, add an example to slide 5, change the visual style to cinematic..."></textarea>
+   <p class="hint">The AI receives your current presentation and your instruction. It should preserve content you did not ask to change.</p>
+   <button id="applyAIEdit" class="btn primary" style="width:100%" onclick="applyAIEdit()">✦ Apply AI Changes</button>
+   <div id="aiEditStatus" class="status" style="margin-top:8px"></div>
   </div>
 
-  <button class="btn primary action-btn" onclick="applyAIEdit()">✦ Apply AI Edit</button>
+  <div class="divider"></div>
+  <div class="panel-title">QUICK ACTIONS</div>
+  <button class="btn action-btn" onclick="addFrame()">＋ New Frame</button>
+  <button class="btn action-btn" onclick="addText()">＋ Add Text</button>
+  <button class="btn action-btn" onclick="addShape()">＋ Add Shape</button>
 
   <div class="divider"></div>
-
-  <button class="btn action-btn" onclick="duplicateSlide()">Duplicate slide</button>
-  <button class="btn action-btn" onclick="deleteSlide()">Delete slide</button>
-  <button class="btn action-btn" onclick="addBlankSlide()">Add new slide</button>
-
-  <div class="divider"></div>
-
-  <div class="hint">
-   Tip: Select any slide from the left panel to edit its title, explanation, image, and layout.
-  </div>
+  <p class="hint">
+   VIZORA STUDIO<br>
+   Phase 1 — Canvas Engine<br><br>
+   Projects are saved locally in your browser.
+  </p>
  </aside>
 
 </div>
 </div>
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 
-<section id="home">
+<div id="home">
  <div class="home-header">
-  <div class="logo">VIZ<span>ORA</span></div>
-  <button class="btn" onclick="showProjects()">My Projects</button>
+  <div class="logo">VIZORA<span>.</span></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+   <button class="btn" type="button" onclick="connectSupabase()">Connect Supabase</button>
+   <button class="btn" type="button" onclick="openRecent()">Recent Projects</button>
+  </div>
  </div>
 
- <div class="hero">
-  <div class="gradient" style="font-weight:800;letter-spacing:3px;font-size:12px">
-   AI PRESENTATION STUDIO
-  </div>
-
-  <h1>Ideas become<br><span class="gradient">experiences.</span></h1>
-
-  <p>
-   Create cinematic, interactive presentations with AI.
-   Turn your ideas into beautiful visual journeys using
-   Prezi-inspired zoom transitions and intelligent layouts.
-  </p>
+ <section class="hero">
+  <div class="gradient" style="font-weight:bold;letter-spacing:4px">THE FUTURE OF PRESENTATIONS</div>
+  <h1>Ideas deserve<br><span class="gradient">a bigger stage.</span></h1>
+  <p>Create visual presentations, explore ideas through an infinite canvas, and bring your stories to life with VIZORA Studio.</p>
 
   <div class="create-box">
-   <textarea id="mainPrompt" placeholder="Describe the presentation you want to create..."></textarea>
+   <textarea id="prompt" placeholder="Describe the presentation you want VIZORA AI to create..."></textarea>
 
-   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:15px">
-    <div style="display:flex;gap:10px;align-items:center">
-     <select id="languageSelect" class="btn">
-      <option value="English">English</option>
-      <option value="Arabic">Arabic</option>
-     </select>
-
-     <select id="styleSelect" class="btn">
-      <option value="professional">Professional</option>
-      <option value="cinematic">Cinematic</option>
-      <option value="modern">Modern</option>
-      <option value="academic">Academic</option>
-      <option value="creative">Creative</option>
-      <option value="futuristic">Futuristic</option>
-     </select>
-    </div>
-
-    <button class="btn primary" onclick="generatePresentation()">
-     ✦ Generate Presentation
-    </button>
+   <div class="ai-controls">
+    <div><label for="language">LANGUAGE</label><select id="language"><option>English</option><option>Arabic</option></select></div>
+    <div><label for="level">LANGUAGE LEVEL</label><select id="level"><option>Simple</option><option>Intermediate</option><option>Advanced</option></select></div>
+    <div><label for="style">DESIGN STYLE</label><select id="style"><option>Modern Professional</option><option>Cinematic</option><option>Minimal</option><option>Creative Colorful</option><option>Academic</option><option>Dark Technology</option></select></div>
    </div>
+
+   <div class="create-options">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+     <button class="btn" onclick="document.getElementById('sourceUpload').click()">＋ Upload PDF / DOCX / PPTX / TXT</button>
+     <span id="fileName" class="status">No source file</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button class="btn" type="button" onclick="createProject()">Open Blank Editor</button>
+     <button id="generateButton" class="btn primary" type="button" onclick="generatePresentation()">✦ Generate with AI →</button>
+    </div>
+   </div>
+   <div id="aiProgress" class="ai-progress" role="status" aria-live="polite"></div>
+   <p class="hint" style="margin:12px 0 0">Describe exactly what you need. VIZORA will choose a suitable slide count from your prompt and uploaded material. Never enter your Groq secret key here.</p>
   </div>
- </div>
 
- <div class="home-features">
-  <div class="feature">
-   <div class="feature-icon">✦</div>
-   <h3>AI Generation</h3>
-   <p>Turn a topic or idea into organized presentation slides.</p>
+  <p style="font-size:12px;color:#71809e">VIZORA STUDIO · AI PRESENTATION GENERATOR · INFINITE CANVAS</p>
+ </section>
+
+ <section class="saved-section">
+  <h2>Your Projects</h2>
+  <div class="saved-grid" id="savedGrid">
+   <p class="empty">No saved projects yet.</p>
   </div>
+ </section>
+</div>
 
-  <div class="feature">
-   <div class="feature-icon">◎</div>
-   <h3>Zoom Experience</h3>
-   <p>Explore your ideas through cinematic zoom transitions.</p>
-  </div>
+<input type="file" id="imageUpload" accept="image/*" hidden>
+<input type="file" id="bgUpload" accept="image/*" hidden>
+<input type="file" id="sourceUpload" accept=".pdf,.docx,.pptx,.txt,.md" hidden>
 
-  <div class="feature">
-   <div class="feature-icon">▧</div>
-   <h3>Visual Storytelling</h3>
-   <p>Use topic-related images and animated backgrounds.</p>
-  </div>
- </div>
+<!-- MODAL -->
 
- <div class="home-footer">
-  VIZORA AI Presentation Studio
- </div>
-</section>
-
-<!-- PROJECTS PAGE -->
-
-<section id="projectsPage">
- <div class="projects-header">
-  <div class="logo">VIZ<span>ORA</span></div>
-  <button class="btn" onclick="closeProjects()">Back to Editor</button>
- </div>
-
- <div class="projects-container">
-  <h1>My Projects</h1>
-  <p style="color:var(--muted)">Your saved presentations.</p>
-  <div class="projects-grid" id="projectsGrid"></div>
- </div>
-</section>
-
-<!-- LOADING -->
-
-<div id="loadingOverlay">
- <div class="loader"></div>
- <div class="loading-title">Creating your presentation</div>
- <div class="loading-message" id="loadingMessage">Preparing your ideas...</div>
- <div class="progress-track">
-  <div class="progress-bar" id="progressBar"></div>
+<div class="modal" id="welcomeModal">
+ <div class="modal-box">
+  <h2>Welcome to VIZORA</h2>
+  <p class="hint">Your workspace is ready. Start by adding your first frame.</p>
+  <button class="btn primary" onclick="closeModal()">Let's Start</button>
  </div>
 </div>
 
-<!-- TOAST -->
+<!-- PRESENTATION -->
 
-<div id="toast"></div>
-
-<!-- IMAGE UPLOAD -->
-
-<input type="file" id="imageUpload" accept="image/*" class="hidden" onchange="uploadSlideImage(event)">
-
-<!-- PRESENTATION MODE -->
-
-<div id="presentationMode">
- <div class="present-stage">
-  <div id="present-frame"></div>
- </div>
-
- <div class="present-help">
-  Use ← → keys to navigate
- </div>
-
- <button class="close-present" onclick="stopPresentation()">✕ Exit</button>
-
+<div id="present">
+ <div id="present-frame"></div>
  <div class="present-controls">
-  <button onclick="previousPresentationSlide()">←</button>
-  <span class="present-counter" id="presentCounter">1 / 1</span>
-  <button onclick="nextPresentationSlide()">→</button>
-  <button onclick="toggleFullscreen()">⛶</button>
+  <button onclick="previousSlide()">←</button>
+  <span id="presentCount" style="padding:10px">1 / 1</span>
+  <button onclick="nextSlide()">→</button>
+  <button onclick="exitPresentation()">✕</button>
  </div>
 </div>
+
 <script>
-/* =========================================
-   VIZORA — APPLICATION CORE
-========================================= */
+/* STATE */
 
-/* SUPABASE CONFIGURATION */
-
-const SUPABASE_URL =
- "https://kmrklsltwpfiblmpkrli.supabase.co";
-
-const SUPABASE_FUNCTION =
- SUPABASE_URL + "/functions/v1/generate-presentation";
-
-/*
-  لا تضع مفاتيح AI هنا.
-  مفاتيح Groq وOpenRouter تظل داخل Supabase Secrets.
-*/
-
-const SUPABASE_ANON_KEY =
- "PUT_YOUR_SUPABASE_ANON_KEY_HERE";
-
-/* APP STATE */
-
-let slides = [];
-let selectedSlideIndex = 0;
-let canvasZoom = 0.65;
-let canvasX = 0;
-let canvasY = 0;
-let currentTool = "select";
-let presentationIndex = 0;
-let draggedSlideIndex = null;
-let usedImageUrls = new Set();
-
-let projectId = null;
-let isGenerating = false;
+let frames=[];
+let selected=null;
+let camera={x:100,y:80,scale:.65};
+let tool='select';
+let frameCounter=0;
+let presentIndex=0;
+let projectId=null;
+let drag=null;
+let movingCamera=false;
+let cameraStart=null;
+let pendingFile=null;
+let pendingFileText='';
+const SUPABASE_URL='https://kmrklsltwpfiblmpkrli.supabase.co';
+const EDGE_FUNCTION_NAME='generate-presentation';
+const PUBLIC_KEY_STORAGE='vizora_supabase_public_key';
 
 /* HELPERS */
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-function escapeHTML(value=""){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
+function uid(){
+ return 'v'+Date.now()+Math.random().toString(36).slice(2,7);
 }
 
-function showToast(message){
- const toast=$("toast");
- toast.textContent=message;
- toast.classList.add("show");
- clearTimeout(showToast.timer);
- showToast.timer=setTimeout(()=>{
-  toast.classList.remove("show");
- },3000);
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
-function setLoading(show,message="Preparing your presentation...",progress=0){
- $("loadingOverlay").style.display=show?"flex":"none";
- $("loadingMessage").textContent=message;
- $("progressBar").style.width=progress+"%";
+function escapeAttr(str){
+ return escapeHTML(str);
 }
 
-function setSaveStatus(message){
- $("saveStatus").textContent=message;
+function setStatus(text){
+ $('saveStatus').textContent=text;
 }
 
-/* API REQUEST */
+function getFrame(id){
+ return frames.find(f=>f.id===id);
+}
 
-async function callPresentationAPI(payload){
- const response=await fetch(SUPABASE_FUNCTION,{
-  method:"POST",
-  headers:{
-   "Content-Type":"application/json",
-   "apikey":SUPABASE_ANON_KEY,
-   "Authorization":"Bearer "+SUPABASE_ANON_KEY
-  },
+function getElement(id){
+ for(const f of frames){
+  const el=f.elements.find(e=>e.id===id);
+  if(el)return {frame:f,element:el};
+ }
+ return null;
+}
+
+/* PROJECT */
+
+function createProject(){
+ const topic=$('prompt').value.trim();
+ frames=[];
+ frameCounter=0;
+ projectId=uid();
+ const name=topic?topic.slice(0,35):'Untitled Presentation';
+ $('projectName').value=name;
+ $('home').style.display='none';
+ const first=addFrame();
+ first.title=topic?name:'Welcome to VIZORA';
+ first.desc=topic?'Your presentation is ready for editing.':'Create stunning presentations with a freeform visual workspace.';
+ const second=addFrame();
+ second.title='Your Ideas, Your Canvas';
+ second.desc='Add content, images and visual elements to tell your story.';
+ renderAll();
+ selectItem(first.id);
+ centerFrame(first);
+ setStatus('New project');
+}
+
+function setAIProgress(message,show=true){
+ const box=$('aiProgress');
+ if(!box)return;
+ box.textContent=message;
+ box.style.display=show?'block':'none';
+}
+
+function formatApiError(value, depth=0){
+ // Never allow JavaScript's default "[object Object]" to reach the UI.
+ if(value===null||value===undefined)return 'Unknown server error';
+ if(depth>5){try{return JSON.stringify(value);}catch(_){return 'Unrecognized nested error';}}
+ if(typeof value==='string'){
+  const text=value.trim();
+  if(!text)return 'Unknown server error';
+  // Some proxies/functions return a JSON object encoded as a string.
+  if((text.startsWith('{')&&text.endsWith('}'))||(text.startsWith('[')&&text.endsWith(']'))){
+   try{return formatApiError(JSON.parse(text),depth+1);}catch(_){}
+  }
+  return text;
+ }
+ if(typeof value==='number'||typeof value==='boolean')return String(value);
+ if(value instanceof Error)return value.message||value.name||'Unknown JavaScript error';
+ if(Array.isArray(value))return value.map(item=>formatApiError(item,depth+1)).filter(Boolean).join('\n');
+ if(typeof value==='object'){
+  const parts=[];
+  const add=(label,item)=>{if(item!==undefined&&item!==null&&item!=='')parts.push((label?label+': ':'')+formatApiError(item,depth+1));};
+  add('Message',value.message);
+  add('Error',value.error);
+  add('Details',value.details);
+  add('Hint',value.hint);
+  add('Code',value.code);
+  add('Status',value.status);
+  add('Primary provider',value.primary);
+  add('Fallback provider',value.fallback);
+  add('Next step',value.action);
+  if(parts.length)return [...new Set(parts)].join('\n\n');
+  try{return JSON.stringify(value,null,2);}catch(_){return Object.prototype.toString.call(value);}
+ }
+ return String(value);
+}
+
+async function readApiResponse(response){
+ const raw=await response.text();
+ if(!raw)return {data:{},raw:''};
+ try{return {data:JSON.parse(raw),raw};}
+ catch(_){return {data:null,raw};}
+}
+
+function getPublicKey(){
+ // The connection key is stored locally; no key field is shown in the interface.
+ return localStorage.getItem(PUBLIC_KEY_STORAGE)||'';
+}
+
+// Supabase anon/publishable key is public client configuration, not an AI secret.
+// Never paste a service_role, Groq, or OpenRouter secret key here.
+function connectSupabase(){
+ const current=getPublicKey();
+ const value=window.prompt(
+  'Paste your Supabase anon/public or publishable key. Do NOT paste service_role, Groq, or OpenRouter secrets.',
+  current
+ );
+ if(value===null)return;
+ const key=value.trim();
+ if(!key){
+  localStorage.removeItem(PUBLIC_KEY_STORAGE);
+  alert('Supabase public key cleared from this browser.');
+  return;
+ }
+ if(key.length<20 || /\s/.test(key)){
+  alert('That key does not look valid. Copy the anon/public or publishable key from Supabase Project Settings → API.');
+  return;
+ }
+ localStorage.setItem(PUBLIC_KEY_STORAGE,key);
+ alert('Supabase public key saved in this browser. You can now generate presentations.');
+}
+
+function makeVisualURL(query,index=0){
+ // Reliable curated Unsplash photos as a fallback when an image API is blocked.
+ const q=String(query||'').toLowerCase();
+ const sets=[
+  {words:['computer','technology','digital','software','program','internet','ai','artificial','data','cyber'],ids:['photo-1516321318423-f06f85e504b3','photo-1498050108023-c5249f4df085','photo-1550745165-9bc0b252726f','photo-1519389950473-47ba0277781c']},
+  {words:['student','school','education','learn','university','class','teacher','study'],ids:['photo-1522202176988-66273c2fd55f','photo-1503676260728-1c00da094a0b','photo-1427504494785-3a9ca7044f45']},
+  {words:['business','market','finance','company','econom','money','work','management'],ids:['photo-1497366754035-f200968a6e72','photo-1521737711867-e3b97375f902','photo-1556761175-b413da4baf72']},
+  {words:['science','biology','chemistry','physics','medical','health','space','research'],ids:['photo-1532094349884-543bc11b234d','photo-1530210124550-912dc1381cb8','photo-1517976487492-5750f3195933']},
+  {words:['nature','environment','climate','animal','plant','water','earth'],ids:['photo-1500530855697-b586d89ba3ee','photo-1470071459604-3b5ec3a7fe05','photo-1441974231531-c6227db76b6e']}
+ ];
+ let pool=sets.find(set=>set.words.some(word=>q.includes(word)))?.ids||['photo-1516321318423-f06f85e504b3','photo-1522202176988-66273c2fd55f','photo-1497366754035-f200968a6e72','photo-1532094349884-543bc11b234d'];
+ const id=pool[Math.abs(index)%pool.length];
+ return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=1600&q=85';
+}
+
+function addImageFallback(img,query,index=0){
+ if(!img)return;
+ img.dataset.fallback=makeVisualURL(query,index);
+ img.onerror=function(){
+  if(this.dataset.fallback && this.src!==this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback;}
+  else{this.style.display='none';}
+ };
+}
+
+async function findRelevantImage(query,index=0){
+ const q=String(query||'').trim().slice(0,110)||'technology education';
+ const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*';
+ try{
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),7000);
+  const r=await fetch(endpoint,{headers:{'Accept':'application/json'},signal:controller.signal});
+  clearTimeout(timer);
+  if(!r.ok)throw new Error('Image search unavailable');
+  const data=await r.json();
+  const pages=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url);
+  if(!pages.length)throw new Error('No matching image');
+  const page=pages[index%pages.length];
+  return page.imageinfo[0].thumburl||page.imageinfo[0].url;
+ }catch(err){
+  console.warn('Relevant image lookup failed; using reliable image fallback.',err);
+  return makeVisualURL(q,index);
+ }
+}
+
+async function callVizoraAI(payload,key){
+ const response=await fetch(SUPABASE_URL+'/functions/v1/'+EDGE_FUNCTION_NAME,{
+  method:'POST',
+  headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},
   body:JSON.stringify(payload)
  });
-
- const raw=await response.text();
-
- let data;
-
- try{
-  data=JSON.parse(raw);
- }catch(error){
-  throw new Error(
-   "The AI server returned an invalid response: "+
-   raw.slice(0,250)
-  );
+ const {data,raw}=await readApiResponse(response);
+ if(!data){
+  const preview=String(raw||'').trim().slice(0,1000);
+  throw new Error('Supabase returned a non-JSON response (HTTP '+response.status+'). '+preview);
  }
-
- if(!response.ok || data.success===false){
-  throw new Error(
-   data.error ||
-   data.message ||
-   "AI request failed with status "+response.status
-  );
+ if(!response.ok||data.success===false){
+  throw new Error(formatApiError(data.details??data.error??data.message??('HTTP '+response.status)));
  }
-
  return data;
 }
 
-/* TEXT HELPERS */
-
-function normalizeText(value){
- if(Array.isArray(value)){
-  return value.map(item=>{
-   if(typeof item==="string")return item;
-   return item.text||item.content||"";
-  }).join("\n");
- }
-
- if(typeof value==="object" && value!==null){
-  return value.text||value.content||JSON.stringify(value);
- }
-
- return String(value||"");
-}
-
-function normalizeSlide(slide,index){
+function convertAISlideToFrame(slide,index,topic,theme={}){
+ const points=Array.isArray(slide.keyPoints)?slide.keyPoints:(Array.isArray(slide.bullets)?slide.bullets:[]);
+ const rawBody=slide.body??slide.content??slide.text??slide.description??'';
+ const content=Array.isArray(rawBody)?rawBody.map(point=>'• '+String(point)).join('\n'):String(rawBody||'');
+ const description=[slide.subtitle||'',content,...points.map(point=>'• '+String(point))].filter(Boolean).join('\n\n');
  return {
-  id:slide.id||("slide_"+Date.now()+"_"+index),
-  title:normalizeText(slide.title||slide.heading||"Untitled Slide"),
-  description:normalizeText(
-   slide.description||
-   slide.content||
-   slide.body||
-   slide.explanation||
-   ""
-  ),
-  visualDescription:normalizeText(
-   slide.visualDescription||
-   slide.imageSearchQuery||
-   slide.image_query||
-   slide.title||
-   ""
-  ),
-  imageSearchQuery:normalizeText(
-   slide.imageSearchQuery||
-   slide.image_query||
-   slide.visualDescription||
-   slide.title||
-   ""
-  ),
-  bgImage:slide.bgImage||slide.image||"",
-  sideImage:"",
-  shape:slide.shape||"normal",
-  x:Number(slide.x)||0,
-  y:Number(slide.y)||0,
-  fontSize:Number(slide.fontSize)||48
+  id:uid(),x:0,y:0,width:850,height:478,preziShape:'prezi-rounded',
+  title:slide.title||('Slide '+(index+1)),desc:description,
+  bg:slide.background||theme.background||'#142443',bgImage:'',
+  titleColor:theme.text||'#ffffff',elements:[],
+  speakerNotes:slide.speakerNotes||'',
+  visualDescription:slide.visualDescription||'',
+  imageSearchQuery:slide.imageSearchQuery||'',
+  layout:slide.layout||'default',
+  accentColor:slide.accentColor||theme.accent||'#25d9e8'
  };
 }
 
-/* SLIDE CREATION */
+async function generatePresentation(){
+ const topic=$('prompt').value.trim();
+ const key=getPublicKey();
+ const button=$('generateButton');
+ if(!topic){alert('Please describe the presentation topic first.');$('prompt').focus();return;}
+ if(!key){alert('Supabase connection is not configured on this browser yet.');return;}
 
-function createSlide(title,description="",extra={}){
- return normalizeSlide({
-  title,
-  description,
-  ...extra
- },slides.length);
+ const language=$('language').value;
+ const level=$('level').value;
+ const style=$('style').value;
+ const additionalInstructions='Follow the user prompt closely: obey the requested subject, audience, tone, structure, sequence, examples and constraints. If the user explicitly requests a slide count in the prompt, follow it. Otherwise decide the appropriate number of slides based on topic complexity and source material. Do not use a fixed default slide count. Use concise but meaningful slide text, specific image search phrases, and useful speaker notes. Never paste the prompt itself onto slides. Uploaded source material takes priority over outside assumptions.';
+ const common={prompt:topic,language,level,style,mode:'zoom',fileText:pendingFileText||'',additionalInstructions};
+ localStorage.setItem(PUBLIC_KEY_STORAGE,key);
+ button.disabled=true;button.textContent='Planning…';
+ setAIProgress('Step 1/2: VIZORA is planning the presentation…');
+
+ try{
+  // Request 1: create a compact outline only.
+  const plan=await callVizoraAI({...common,action:'create_outline'},key);
+  if(!Array.isArray(plan.outline)||!plan.outline.length)throw new Error('The AI did not return a presentation outline.');
+  const outline=plan.outline;
+  const theme=plan.theme||{};
+  const total=outline.length;
+
+  // Start a new project only after the outline is valid.
+  frames=[];frameCounter=0;projectId=uid();
+  $('projectName').value=(plan.title||topic).slice(0,60);
+  $('home').style.display='none';
+  renderAll();
+
+  // Request 2+: one isolated Edge Function request per slide.
+  for(let i=0;i<total;i++){
+   button.textContent='Creating '+(i+1)+'/'+total+'…';
+   setAIProgress('Step 2/2: Creating slide '+(i+1)+' of '+total+'. Completed slides are kept if a later slide fails.');
+   const result=await callVizoraAI({
+    ...common,
+    action:'generate_slide',
+    outlineItem:typeof outline[i]==='string'?outline[i]:JSON.stringify(outline[i]),
+    slideNumber:i+1,
+    totalSlides:total,
+    previousSlideTitles:frames.map(f=>f.title)
+   },key);
+   const slide=result.slide||(Array.isArray(result.slides)?result.slides[0]:null);
+   if(!slide)throw new Error('The AI returned no content for slide '+(i+1)+'.');
+   const frame=convertAISlideToFrame(slide,i,topic,theme);
+   if(frame.desc.trim().length<15)throw new Error('Slide '+(i+1)+' did not contain enough explanation.');
+   frames.push(frame);frameCounter=frames.length;
+   arrangePreziFrames();renderAll();
+   if(i===0){selectItem(frame.id);centerFrame(frame);}
+   setStatus('Generated '+frames.length+' of '+total+' slides');
+  }
+
+  // Retrieve visual assets in small batches to avoid overwhelming the browser.
+  for(let i=0;i<frames.length;i+=3){
+   const batch=frames.slice(i,i+3);
+   await Promise.all(batch.map(async(f,offset)=>{
+    const index=i+offset;
+    const query=[f.imageSearchQuery,f.visualDescription,f.title,topic].filter(Boolean).join(' ');
+    f.bgImage=await findRelevantImage(query,index);
+    f.sideImage=await findRelevantImage(query+' related photo detail',index+3);
+    const node=document.querySelector('#frame-'+f.id+' .frame-bg');
+    if(node){
+     let img=node.querySelector('img.auto-visual');
+     if(!img){img=document.createElement('img');img.className='auto-visual';img.alt=f.title+' visual';img.loading='lazy';node.prepend(img);}
+     addImageFallback(img,query,index);img.src=f.bgImage;
+     const frameNode=document.getElementById('frame-'+f.id);
+     if(frameNode){
+      frameNode.classList.add('has-side-photo');
+      let side=frameNode.querySelector('.frame-side-photo');
+      if(!side){side=document.createElement('img');side.className='frame-side-photo';side.alt='Related image: '+f.title;frameNode.appendChild(side);}
+      addImageFallback(side,query+' related photo detail',index+3);side.src=f.sideImage||f.bgImage;
+     }
+    }
+   }));
+  }
+  if(frames.length){selectItem(frames[0].id);centerFrame(frames[0]);}
+  setAIProgress('✓ Presentation generated successfully: '+frames.length+' slides. Edit, save, or present.',true);
+  setStatus('AI presentation ready');saveProject();
+ }catch(error){
+  console.error('VIZORA generation error:',error);
+  const message=formatApiError(error&&error.message?error.message:error);
+  if(frames.length){
+   renderAll();
+   setAIProgress('Generation paused after '+frames.length+' completed slide(s). Your completed slides are still available. Error: '+message,true);
+   setStatus('Partial presentation — '+frames.length+' slides saved in workspace');
+   saveProject();
+   alert('Generation paused. '+frames.length+' completed slide(s) were kept.\n\n'+message);
+  }else{
+   setAIProgress('Generation failed: '+message,true);
+   alert('Could not generate the presentation.\n\n'+message);
+  }
+ }finally{
+  button.disabled=false;button.textContent='✦ Generate with AI →';
+ }
 }
 
-function addBlankSlide(){
- const slide=createSlide(
-  "New Slide",
-  "Write your explanation here."
- );
+async function applyAIEdit(){
+ const instruction=$('aiEditInstruction').value.trim();
+ const key=getPublicKey();
+ const button=$('applyAIEdit');
+ const status=$('aiEditStatus');
+ if(!instruction){alert('Write the change you want first.');$('aiEditInstruction').focus();return;}
+ if(!frames.length){alert('Generate or open a presentation first.');return;}
+ if(!key){alert('Supabase connection is not configured on this browser yet.');return;}
+ const original=frames.map(f=>({...f,elements:Array.isArray(f.elements)?f.elements.slice():[]}));
+ button.disabled=true;button.textContent='Applying changes…';
+ try{
+  for(let i=0;i<original.length;i++){
+   status.textContent='Applying your change to slide '+(i+1)+' of '+original.length+'…';
+   const old=original[i];
+   const result=await callVizoraAI({
+    action:'generate_slide',
+    editMode:true,
+    prompt:'Edit the existing presentation slide. Preserve its subject and all content not affected by the instruction.',
+    language:'English',
+    style:'Preserve the existing visual style',
+    slideNumber:i+1,
+    totalSlides:original.length,
+    outlineItem:old.title,
+    editInstruction:instruction,
+    existingSlide:{title:old.title,body:old.desc,speakerNotes:old.speakerNotes||'',visualDescription:old.visualDescription||'',imageSearchQuery:old.imageSearchQuery||''},
+    previousSlideTitles:original.slice(0,i).map(x=>x.title),
+    additionalInstructions:'Apply the requested change while preserving all unrelated content. Do not summarize or remove useful explanations.'
+   },key);
+   const slide=result.slide;
+   if(!slide)throw new Error('No updated content returned for slide '+(i+1)+'.');
+   const updated=convertAISlideToFrame(slide,i,'',{}); 
+   const previous=frames[i];
+   frames[i]={...previous,title:updated.title||previous.title,desc:updated.desc||previous.desc,speakerNotes:slide.speakerNotes||previous.speakerNotes,visualDescription:slide.visualDescription||previous.visualDescription,imageSearchQuery:slide.imageSearchQuery||previous.imageSearchQuery,accentColor:slide.accentColor||previous.accentColor};
+   renderAll();
+  }
+  frameCounter=frames.length;arrangePreservingPositions();renderAll();
+  if(frames.length){selectItem(frames[0].id);centerFrame(frames[0]);}
+  saveProject();$('aiEditInstruction').value='';
+  status.textContent='✓ Changes applied to all slides and project saved.';
+ }catch(err){
+  console.error(err);
+  const message=formatApiError(err);
+  status.textContent='Edit paused. Completed slide changes were kept. '+message;
+  alert('Could not finish all edits. Changes already applied were kept.\n\n'+message);
+ }finally{button.disabled=false;button.textContent='✦ Apply AI Changes';}
+}
 
- slides.push(slide);
- selectedSlideIndex=slides.length-1;
+function arrangePreservingPositions(){
+ frames.forEach((f,i)=>{if(typeof f.x!=='number'||typeof f.y!=='number'){f.x=(i%3)*1050;f.y=Math.floor(i/3)*650;}});
+}
+
+function goHome(){
+ $('home').style.display='flex';
+ renderSavedProjects();
+}
+
+function saveProject(){
+ try{
+  const data={
+   id:projectId||uid(),
+   name:$('projectName').value,
+   frames:frames,
+   savedAt:new Date().toISOString()
+  };
+
+  projectId=data.id;
+
+  const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
+  const index=all.findIndex(p=>p.id===data.id);
+
+  if(index>=0)all[index]=data;
+  else all.unshift(data);
+
+  localStorage.setItem('vizora_projects',JSON.stringify(all.slice(0,30)));
+
+  setStatus('✓ Saved');
+ }catch(e){
+  setStatus('Storage error');
+  alert('Could not save. The project may contain images that exceed browser storage limits.');
+ }
+}
+
+function openProject(id){
+ const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
+ const data=all.find(p=>p.id===id);
+
+ if(!data)return;
+
+ frames=data.frames||[];
+ projectId=data.id;
+ frameCounter=frames.length;
+ $('projectName').value=data.name||'Untitled Presentation';
+ $('home').style.display='none';
 
  renderAll();
- showToast("New slide added");
+
+ if(frames.length){
+  selectItem(frames[0].id);
+  centerFrame(frames[0]);
+ }
 }
 
-function duplicateSlide(){
- if(!slides.length)return;
+function openRecent(){
+ renderSavedProjects();
+ $('home').scrollTo({top:$('home').scrollHeight,behavior:'smooth'});
+}
 
- const original=slides[selectedSlideIndex];
+function renderSavedProjects(){
+ const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
 
- const copy={
-  ...original,
-  id:"slide_"+Date.now(),
-  title:original.title+" (Copy)",
-  bgImage:""
+ $('savedGrid').innerHTML=all.length?
+ all.map(p=>`
+ <div class="saved-card" onclick="openProject('${p.id}')">
+  <div style="font-size:28px;margin-bottom:15px">▣</div>
+  <strong>${escapeHTML(p.name)}</strong>
+  <p><small>${(p.frames||[]).length} Frames</small></p>
+  <small>${new Date(p.savedAt).toLocaleDateString()}</small>
+ </div>`).join(''):
+ '<p class="empty">No saved projects yet.</p>';
+}
+
+/* FRAMES */
+
+// Place slides on a spatial path, rather than in a flat row, like a Prezi canvas.
+function arrangePreziFrames(){
+ const shapes=['prezi-wide','prezi-steps','prezi-circle','prezi-tilt','prezi-rounded','prezi-hex'];
+ frames.forEach((f,i)=>{
+  if(i===0){f.x=0;f.y=0;f.width=1050;f.height=590;}
+  else{
+   const angle=(i-1)*1.42;
+   const radius=760+Math.floor((i-1)/5)*420;
+   f.x=Math.round(Math.cos(angle)*radius + (i%2?220:-180));
+   f.y=Math.round(Math.sin(angle)*radius*.72 + (i%3-1)*170);
+   f.width=i%4===0?760:850;
+   f.height=Math.round(f.width*9/16);
+  }
+  if(!f.preziShape)f.preziShape=shapes[i%shapes.length];
+ });
+}
+
+function addFrame(){
+ frameCounter++;
+
+ const f={
+  id:uid(),
+  x:0,
+  y:0,
+  width:850,
+  height:478,
+  preziShape:'prezi-rounded',
+  title:'New Presentation Slide',
+  desc:'Add your content here.',
+  bg:'#142443',
+  bgImage:'',
+  titleColor:'#ffffff',
+  elements:[]
  };
 
- slides.splice(selectedSlideIndex+1,0,copy);
- selectedSlideIndex++;
+ frames.push(f);
+ arrangePreziFrames();
+ frames.forEach(renderFrame);
 
- renderAll();
- showToast("Slide duplicated");
+ selectItem(f.id);
+
+ return f;
 }
 
-function deleteSlide(){
- if(!slides.length)return;
+// Fifty extra frame masks. The selected value is stored in each frame and in saved projects.
+const EXTRA_ZOOM_CLIPS = {
+ 'zoom-01':'polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)',
+ 'zoom-02':'polygon(50% 0,100% 100%,0 100%)',
+ 'zoom-03':'polygon(20% 0,80% 0,100% 100%,0 100%)',
+ 'zoom-04':'polygon(15% 0,85% 0,100% 100%,0 100%)',
+ 'zoom-05':'polygon(0 0,82% 0,100% 18%,100% 100%,18% 100%,0 82%)',
+ 'zoom-06':'polygon(12% 0,88% 0,100% 12%,100% 88%,88% 100%,12% 100%,0 88%,0 12%)',
+ 'zoom-07':'polygon(0 0,82% 0,100% 18%,100% 82%,82% 100%,0 100%)',
+ 'zoom-08':'polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%)',
+ 'zoom-09':'polygon(0 0,75% 0,100% 50%,75% 100%,0 100%,18% 50%)',
+ 'zoom-10':'polygon(0 0,72% 0,100% 50%,72% 100%,0 100%,15% 50%)',
+ 'zoom-11':'polygon(0 0,100% 0,82% 50%,100% 100%,0 100%,18% 50%)',
+ 'zoom-12':'polygon(18% 0,82% 0,100% 50%,82% 100%,18% 100%,0 50%)',
+ 'zoom-13':'polygon(0 18%,50% 0,100% 18%,100% 100%,0 100%)',
+ 'zoom-14':'polygon(0 0,100% 0,100% 82%,50% 100%,0 82%)',
+ 'zoom-15':'polygon(25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%,0 25%,25% 25%)',
+ 'zoom-16':'polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)',
+ 'zoom-17':'polygon(50% 0,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%)',
+ 'zoom-18':'polygon(50% 0,62% 35%,100% 50%,62% 65%,50% 100%,38% 65%,0 50%,38% 35%)',
+ 'zoom-19':'polygon(50% 0,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0 50%,25% 39%,15% 15%,39% 25%)',
+ 'zoom-20':'polygon(50% 0,62% 27%,90% 10%,73% 38%,100% 50%,73% 62%,90% 90%,62% 73%,50% 100%,38% 73%,10% 90%,27% 62%,0 50%,27% 38%,10% 10%,38% 27%)',
+ 'zoom-21':'polygon(50% 0,62% 15%,80% 8%,84% 28%,100% 40%,86% 55%,90% 78%,68% 82%,50% 100%,32% 82%,10% 78%,14% 55%,0 40%,16% 28%,20% 8%,38% 15%)',
+ 'zoom-22':'polygon(50% 0,100% 25%,85% 100%,15% 100%,0 25%)',
+ 'zoom-23':'polygon(50% 0,100% 20%,90% 80%,50% 100%,10% 80%,0 20%)',
+ 'zoom-24':'polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)',
+ 'zoom-25':'polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)',
+ 'zoom-26':'polygon(0 0,100% 0,100% 100%,0 100%,10% 50%)',
+ 'zoom-27':'polygon(0 0,100% 0,90% 50%,100% 100%,0 100%)',
+ 'zoom-28':'polygon(0 18%,20% 0,80% 0,100% 18%,100% 82%,80% 100%,20% 100%,0 82%)',
+ 'zoom-29':'polygon(0 0,100% 0,90% 30%,100% 50%,90% 70%,100% 100%,0 100%,10% 70%,0 50%,10% 30%)',
+ 'zoom-30':'polygon(0 0,100% 0,100% 100%,0 100%,8% 50%)',
+ 'zoom-31':'polygon(0 0,100% 0,100% 100%,0 100%,0 70%,10% 60%,0 50%,10% 40%)',
+ 'zoom-32':'polygon(0 0,100% 0,90% 50%,100% 100%,0 100%,10% 50%)',
+ 'zoom-33':'polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%)',
+ 'zoom-34':'polygon(0 0,100% 0,85% 100%,15% 100%)',
+ 'zoom-35':'polygon(15% 0,100% 0,85% 100%,0 100%)',
+ 'zoom-36':'polygon(0 0,85% 0,100% 15%,100% 100%,15% 100%,0 85%)',
+ 'zoom-37':'polygon(15% 0,100% 0,100% 85%,85% 100%,0 100%,0 15%)',
+ 'zoom-38':'polygon(0 0,100% 0,100% 80%,80% 100%,0 100%)',
+ 'zoom-39':'polygon(0 0,80% 0,100% 20%,100% 100%,0 100%)',
+ 'zoom-40':'polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%)',
+ 'zoom-41':'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)',
+ 'zoom-42':'polygon(50% 0,100% 25%,75% 100%,25% 100%,0 25%)',
+ 'zoom-43':'polygon(0 25%,50% 0,100% 25%,75% 100%,25% 100%)',
+ 'zoom-44':'polygon(50% 0,100% 50%,50% 100%,0 50%,25% 50%)',
+ 'zoom-45':'polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)',
+ 'zoom-46':'polygon(50% 0,90% 25%,100% 75%,50% 100%,0 75%,10% 25%)',
+ 'zoom-47':'polygon(50% 0,100% 50%,50% 100%,0 50%,20% 20%)',
+ 'zoom-48':'polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%)',
+ 'zoom-49':'polygon(0 0,80% 0,100% 20%,100% 80%,80% 100%,0 100%,15% 50%)',
+ 'zoom-50':'polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%)',
+};
+function applyFrameMask(node, shape){
+ if(!node)return;
+ if(EXTRA_ZOOM_CLIPS[shape]){node.style.clipPath=EXTRA_ZOOM_CLIPS[shape];node.style.borderRadius='0';return;}
+ node.style.clipPath='';
+ if(shape==='prezi-circle')node.style.borderRadius='50%';
+ else if(shape==='prezi-oval')node.style.borderRadius='50% / 34%';
+ else if(shape==='prezi-rounded')node.style.borderRadius='42px';
+ else if(shape==='prezi-card')node.style.borderRadius='18px';
+ else if(shape==='prezi-hex')node.style.clipPath='polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)';
+ else if(shape==='prezi-diamond')node.style.clipPath='polygon(50% 0,100% 50%,50% 100%,0 50%)';
+ else if(shape==='prezi-steps')node.style.clipPath='polygon(0 0,72% 0,72% 18%,82% 18%,82% 36%,92% 36%,92% 54%,100% 54%,100% 100%,0 100%)';
+ else if(shape==='prezi-wide')node.style.borderRadius='24px';
+ else if(shape==='prezi-tilt')node.style.transform='rotate(-2deg)';
+}
 
- if(!confirm("Delete this slide?"))return;
+// Automatically reduce text size until the complete text fits its available box.
+// Used in the editor and presentation mode, including after edits and resizing.
+function autoFitText(element, options={}){
+ if(!element)return;
+ const baseSize=Number(options.baseSize)||parseFloat(getComputedStyle(element).fontSize)||20;
+ const minSize=Number(options.minSize)||10;
+ const step=Number(options.step)||0.5;
+ element.style.fontSize=baseSize+'px';
+ element.style.overflowX='hidden';
+ element.style.overflowY='hidden';
+ let size=baseSize;
+ for(let i=0;i<100;i++){
+  if(element.scrollHeight<=element.clientHeight+1 && element.scrollWidth<=element.clientWidth+1)break;
+  if(size<=minSize)break;
+  size=Math.max(minSize,size-step);
+  element.style.fontSize=size+'px';
+ }
+ // If the text is exceptionally long, keep it accessible instead of hiding it.
+ if(element.scrollHeight>element.clientHeight+1 || element.scrollWidth>element.clientWidth+1){
+  element.style.overflowY='auto';
+  element.style.overflowX='hidden';
+ }
+}
+function autoFitFrameText(frameNode){
+ if(!frameNode)return;
+ const title=frameNode.querySelector('.frame-title');
+ const description=frameNode.querySelector('.frame-description');
+ if(title)autoFitText(title,{baseSize:48,minSize:18});
+ if(description)autoFitText(description,{baseSize:21,minSize:10});
+}
+function autoFitPresentationText(){
+ const target=document.getElementById('present-frame');
+ if(!target)return;
+ const title=target.querySelector('.present-title');
+ const description=target.querySelector('.present-description');
+ if(title)autoFitText(title,{baseSize:Math.min(65,Math.max(24,window.innerWidth*0.05)),minSize:18});
+ if(description)autoFitText(description,{baseSize:Math.min(27,Math.max(13,window.innerWidth*0.02)),minSize:11});
+}
+window.addEventListener('resize',()=>{
+ document.querySelectorAll('.frame').forEach(autoFitFrameText);
+ autoFitPresentationText();
+});
 
- slides.splice(selectedSlideIndex,1);
+function renderFrame(f){
+ const old=document.getElementById('frame-'+f.id);
+ if(old)old.remove();
 
- if(!slides.length){
-  slides.push(createSlide("New Slide",""));
+ const div=document.createElement('div');
+ div.className='frame '+(f.preziShape||'prezi-rounded')+(f.bgImage?' has-side-photo':'');
+ div.id='frame-'+f.id;
+ div.style.left=f.x+'px';
+ div.style.top=f.y+'px';
+ div.style.width=f.width+'px';
+ div.style.height=f.height+'px';
+ applyFrameMask(div,f.preziShape||'prezi-rounded');
+
+ div.innerHTML=`
+ <div class="frame-bg" style="background-color:${escapeAttr(f.bg)}">${f.bgImage?'<img class=\"auto-visual\" src=\"'+escapeAttr(f.bgImage)+'\" alt=\"Slide visual\" loading=\"lazy\" onerror=\"this.style.display=\'none\'\">':''}</div>
+ ${f.bgImage?'<img class="frame-side-photo" src="'+escapeAttr(f.bgImage)+'" alt="Related topic image" loading="lazy">':''}
+ <div class="frame-content">
+  <div class="tag">VIZORA PRESENTATION</div>
+  <h1 class="frame-title" style="color:${escapeAttr(f.titleColor)}">${escapeHTML(f.title)}</h1>
+  <p class="frame-description" style="white-space:pre-line">${escapeHTML(f.desc)}</p>
+ </div>
+ <div class="frame-number">${frames.indexOf(f)+1}</div>
+ `;
+
+ $('world').appendChild(div);
+ requestAnimationFrame(()=>autoFitFrameText(div));
+
+ div.addEventListener('mousedown',e=>{
+  if(e.button!==0)return;
+
+  if(e.target.closest('.element'))return;
+
+  if(tool==='select'){
+   selectItem(f.id);
+
+   drag={
+    type:'frame',
+    id:f.id,
+    startX:e.clientX,
+    startY:e.clientY,
+    origX:f.x,
+    origY:f.y
+   };
+  }
+ });
+
+ f.elements.forEach(el=>renderElement(f,el));
+}
+
+function updateFrameShape(){
+ const f=frames.find(x=>x.id===selectedId);if(!f)return;
+ f.preziShape=$('editShape').value;
+ renderFrame(f);selectItem(f.id);saveProject();
+}
+
+function updateFrame(){
+ const f=getFrame(selected);
+ if(!f)return;
+
+ f.title=$('editTitle').value;
+ f.desc=$('editDesc').value;
+ f.bg=$('editBg').value;
+ f.titleColor=$('editTitleColor').value;
+
+ renderFrame(f);
+ selectItem(f.id);
+}
+
+/* ELEMENTS */
+
+function addText(){
+ const f=getFrame(selected)||frames[0];
+
+ if(!f){
+  alert('Create a frame first.');
+  return;
  }
 
- selectedSlideIndex=Math.max(
-  0,
-  Math.min(selectedSlideIndex,slides.length-1)
- );
+ const el={
+  id:uid(),
+  type:'text',
+  x:100,
+  y:300,
+  width:350,
+  height:80,
+  text:'Double click to edit text',
+  color:'#ffffff',
+  size:28
+ };
 
- renderAll();
- showToast("Slide deleted");
+ f.elements.push(el);
+ renderElement(f,el);
+ selectItem(el.id);
 }
 
-/* SELECT SLIDE */
+function addShape(){
+ const f=getFrame(selected)||frames[0];
 
-function selectSlide(index){
- if(index<0||index>=slides.length)return;
+ if(!f)return;
 
- selectedSlideIndex=index;
+ const el={
+  id:uid(),
+  type:'shape',
+  x:180,
+  y:180,
+  width:150,
+  height:100,
+  color:'#4263ff',
+  size:20,
+  text:''
+ };
 
- renderAll();
+ f.elements.push(el);
+ renderElement(f,el);
+ selectItem(el.id);
 }
 
-function updateSelectedSlide(){
- const slide=slides[selectedSlideIndex];
- if(!slide)return;
+function renderElement(f,el){
+ const old=document.getElementById('element-'+el.id);
+ if(old)old.remove();
 
- slide.title=$("editTitle").value;
- slide.description=$("editDescription").value;
- slide.visualDescription=$("editVisual").value;
- slide.imageSearchQuery=$("editVisual").value;
- slide.bgImage=$("editImage").value;
- slide.shape=$("editShape").value;
- slide.fontSize=Number($("editFontSize").value);
+ const div=document.createElement('div');
+ div.id='element-'+el.id;
+ div.className='element';
+ div.style.left=el.x+'px';
+ div.style.top=el.y+'px';
+ div.style.width=el.width+'px';
+ div.style.height=el.height+'px';
 
+ if(el.type==='text'){
+  div.textContent=el.text;
+  div.style.color=el.color;
+  div.style.fontSize=el.size+'px';
+  div.style.fontWeight='700';
+  div.style.display='flex';
+  div.style.alignItems='center';
+ }else if(el.type==='shape'){
+  div.style.background=el.color;
+  div.style.borderRadius='15px';
+ }else if(el.type==='image'){
+  const img=document.createElement('img');
+  img.src=el.src;
+  img.style.width='100%';
+  img.style.height='100%';
+  img.style.objectFit='contain';
+  div.appendChild(img);
+ }
+
+ div.addEventListener('mousedown',e=>{
+  if(e.button!==0)return;
+  e.stopPropagation();
+
+  selectItem(el.id);
+
+  drag={
+   type:'element',
+   id:el.id,
+   frameId:f.id,
+   startX:e.clientX,
+   startY:e.clientY,
+   origX:el.x,
+   origY:el.y
+  };
+ });
+
+ div.addEventListener('dblclick',e=>{
+  if(el.type==='text'){
+   e.stopPropagation();
+   const value=prompt('Edit text:',el.text);
+   if(value!==null){
+    el.text=value;
+    renderElement(f,el);
+    selectItem(el.id);
+   }
+  }
+ });
+
+ $('world').appendChild(div);
+}
+
+function updateElement(){
+ const result=getElement(selected);
+ if(!result)return;
+
+ const el=result.element;
+
+ if(el.type==='text'){
+  el.text=$('elementText').value;
+  el.color=$('elementColor').value;
+  el.size=Math.max(8,Math.min(150,Number($('elementSize').value)||28));
+ }
+
+ renderElement(result.frame,el);
+ selectItem(el.id);
+}
+
+/* IMAGE UPLOAD */
+
+$('imageUpload').addEventListener('change',async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ const f=getFrame(selected)||frames[0];
+ if(!f)return;
+
+ const src=await fileToDataURL(file);
+
+ const el={
+  id:uid(),
+  type:'image',
+  x:200,
+  y:120,
+  width:350,
+  height:230,
+  src
+ };
+
+ f.elements.push(el);
+ renderElement(f,el);
+ selectItem(el.id);
+ e.target.value='';
+});
+
+$('bgUpload').addEventListener('change',async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ const f=getFrame(selected);
+ if(!f){
+  alert('Select a frame first.');
+  return;
+ }
+
+ f.bgImage=await fileToDataURL(file);
+ renderFrame(f);
+ selectItem(f.id);
+ e.target.value='';
+});
+
+function fileToDataURL(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+
+}
+
+/* FILE SOURCE */
+
+async function loadScriptOnce(src,globalName){
+ if(globalName&&window[globalName])return;
+ await new Promise((resolve,reject)=>{
+  const existing=[...document.scripts].find(s=>s.src===src);
+  if(existing){
+   existing.addEventListener('load',resolve,{once:true});
+   existing.addEventListener('error',reject,{once:true});
+   return;
+  }
+  const script=document.createElement('script');
+  script.src=src;
+  script.onload=resolve;
+  script.onerror=()=>reject(new Error('Could not load document reader library.'));
+  document.head.appendChild(script);
+ });
+}
+
+async function extractSourceText(file){
+ const ext=file.name.split('.').pop().toLowerCase();
+
+ if(ext==='txt'||ext==='md')return await file.text();
+
+ if(ext==='pdf'){
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let text='';
+  for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+   const page=await pdf.getPage(pageNo);
+   const content=await page.getTextContent();
+   text+=content.items.map(item=>item.str||'').join(' ')+'\n';
+   if(text.length>30000)break;
+  }
+  return text;
+ }
+
+ if(ext==='docx'){
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js','mammoth');
+  const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+  return result.value||'';
+ }
+
+ if(ext==='pptx'){
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');
+  const zip=await JSZip.loadAsync(await file.arrayBuffer());
+  const slidePaths=Object.keys(zip.files)
+   .filter(name=>/^ppt\/slides\/slide\d+\.xml$/.test(name))
+   .sort((a,b)=>Number(a.match(/slide(\d+)/)[1])-Number(b.match(/slide(\d+)/)[1]));
+  let text='';
+  for(const path of slidePaths){
+   const xml=await zip.files[path].async('text');
+   const doc=new DOMParser().parseFromString(xml,'application/xml');
+   const words=[...doc.getElementsByTagName('a:t')].map(node=>node.textContent||'');
+   text+='\n'+words.join(' ')+'\n';
+   if(text.length>30000)break;
+  }
+  return text;
+ }
+
+ throw new Error('Unsupported file type. Use PDF, DOCX, PPTX, TXT, or MD.');
+}
+
+$('sourceUpload').addEventListener('change',async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ pendingFile=file;
+ pendingFileText='';
+ $('fileName').textContent='Reading '+file.name+'...';
+ setAIProgress('Extracting text from '+file.name+'...');
+ try{
+  pendingFileText=(await extractSourceText(file)).slice(0,30000);
+  if(!pendingFileText.trim())throw new Error('No readable text was found. Scanned PDFs may need OCR before upload.');
+  $('fileName').textContent=file.name+' · '+pendingFileText.length.toLocaleString()+' characters';
+  setAIProgress('✓ Source file ready. Its text will be included in the AI request.',true);
+ }catch(error){
+  pendingFile=null;
+  pendingFileText='';
+  $('fileName').textContent='Could not read file';
+  setAIProgress(error.message,true);
+  alert(error.message);
+ }finally{
+  e.target.value='';
+ }
+});
+
+
+/* SELECTION */
+
+function selectItem(id){
+ selected=id;
  renderSlideNavigator();
- renderWorld();
- setSaveStatus("Unsaved changes");
+
+ document.querySelectorAll('.frame').forEach(x=>x.classList.remove('selected'));
+ document.querySelectorAll('.element').forEach(x=>x.classList.remove('selected'));
+
+ const f=getFrame(id);
+ const result=getElement(id);
+
+ $('emptyProperties').style.display='none';
+ $('frameProperties').style.display='none';
+ $('elementProperties').style.display='none';
+
+ if(f){
+  $('frame-'+id)?.classList.add('selected');
+
+  $('frameProperties').style.display='block';
+  $('editTitle').value=f.title;
+ if($('editShape'))$('editShape').value=f.preziShape||'prezi-rounded';
+  $('editDesc').value=f.desc;
+  $('editBg').value=f.bg;
+  $('editTitleColor').value=f.titleColor;
+
+ }else if(result){
+  $('element-'+id)?.classList.add('selected');
+
+  $('elementProperties').style.display='block';
+
+  $('elementText').value=result.element.text||'';
+  $('elementColor').value=result.element.color||'#ffffff';
+  $('elementSize').value=result.element.size||28;
+
+ }else{
+  $('emptyProperties').style.display='block';
+ }
 }
 
-/* SLIDE NAVIGATOR */
+function deleteSelected(){
+ const f=getFrame(selected);
 
-function renderSlideNavigator(){
- const list=$("slideList");
+ if(f){
+  frames=frames.filter(x=>x.id!==selected);
+  $('frame-'+selected)?.remove();
+  selected=null;
+  $('emptyProperties').style.display='block';
+  $('frameProperties').style.display='none';
+  $('elementProperties').style.display='none';
+  return;
+ }
 
- list.innerHTML="";
+ const result=getElement(selected);
 
- slides.forEach((slide,index)=>{
-  const item=document.createElement("div");
-
-  item.className=
-   "slide-thumb "+
-   (index===selectedSlideIndex?"active":"");
-
-  item.draggable=true;
-
-  item.innerHTML=`
-   <div class="slide-thumb-top">
-    <span>SLIDE ${index+1}</span>
-    <span>⋮⋮</span>
-   </div>
-
-   <div class="slide-thumb-preview">
-    <b>${escapeHTML(slide.title)}</b>
-    <span>${escapeHTML(slide.description.slice(0,85))}</span>
-   </div>
-
-   <div class="slide-thumb-title">
-    ${escapeHTML(slide.title)}
-   </div>
-
-   <div class="slide-thumb-actions">
-    <button data-action="up">↑</button>
-    <button data-action="down">↓</button>
-   </div>
-  `;
-
-  item.addEventListener("click",event=>{
-   if(event.target.dataset.action)return;
-   selectSlide(index);
-  });
-
-  item.querySelector('[data-action="up"]').onclick=event=>{
-   event.stopPropagation();
-   moveSlide(index,index-1);
-  };
-
-  item.querySelector('[data-action="down"]').onclick=event=>{
-   event.stopPropagation();
-   moveSlide(index,index+1);
-  };
-
-  item.addEventListener("dragstart",()=>{
-   draggedSlideIndex=index;
-   item.classList.add("dragging");
-  });
-
-  item.addEventListener("dragend",()=>{
-   item.classList.remove("dragging");
-   document.querySelectorAll(".slide-thumb")
-    .forEach(el=>el.classList.remove("drag-over"));
-  });
-
-  item.addEventListener("dragover",event=>{
-   event.preventDefault();
-   item.classList.add("drag-over");
-  });
-
-  item.addEventListener("dragleave",()=>{
-   item.classList.remove("drag-over");
-  });
-
-  item.addEventListener("drop",event=>{
-   event.preventDefault();
-   item.classList.remove("drag-over");
-
-   if(draggedSlideIndex===null)return;
-
-   moveSlide(draggedSlideIndex,index);
-   draggedSlideIndex=null;
-  });
-
-  list.appendChild(item);
-  item.querySelectorAll("button").forEach(button=>{
-   button.disabled=
-    button.dataset.action==="up"&&index===0 ||
-    button.dataset.action==="down"&&index===slides.length-1;
-  });
- });
+ if(result){
+  result.frame.elements=result.frame.elements.filter(x=>x.id!==selected);
+  $('element-'+selected)?.remove();
+  selected=null;
+  $('emptyProperties').style.display='block';
+  $('elementProperties').style.display='none';
+ }
 }
 
-function moveSlide(from,to){
- if(to<0||to>=slides.length||from===to)return;
+/* CAMERA */
 
- const selectedId=slides[selectedSlideIndex].id;
+function applyCamera(){
+ $('world').style.transform=
+ `translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`;
 
- const moved=slides.splice(from,1)[0];
- slides.splice(to,0,moved);
-
- selectedSlideIndex=slides.findIndex(
-  slide=>slide.id===selectedId
- );
-
- renderAll();
+ $('zoomLevel').textContent=Math.round(camera.scale*100)+'%';
 }
 
-/* CANVAS RENDERING */
-
-function renderWorld(){
- const world=$("world");
- world.innerHTML="";
-
- const spacingX=1050;
- const spacingY=620;
-
- slides.forEach((slide,index)=>{
-  const frame=document.createElement("div");
-
-  frame.className="frame "+slide.shape+
-   (index===selectedSlideIndex?" selected":"");
-
-  frame.style.left=(index%3)*spacingX+"px";
-  frame.style.top=Math.floor(index/3)*spacingY+"px";
-
-  frame.innerHTML=`
-   <div class="frame-bg">
-    ${slide.bgImage?
-     `<img class="auto-visual" src="${escapeHTML(slide.bgImage)}" alt="">`:
-     ""}
-   </div>
-
-   <div class="frame-content">
-    <div class="tag">VIZORA PRESENTATION</div>
-
-    <h1 class="frame-title"
-     style="font-size:${slide.fontSize}px">
-     ${escapeHTML(slide.title)}
-    </h1>
-
-    <p class="frame-description">
-     ${escapeHTML(slide.description)}
-    </p>
-   </div>
-
-   <div class="frame-number">${index+1}</div>
-  `;
-
-  frame.addEventListener("click",()=>{
-   selectSlide(index);
-  });
-
-  world.appendChild(frame);
- });
-
- updateCanvasTransform();
+function zoom(amount,event){
+ const old=camera.scale;
+ const next=Math.min(3.5,Math.max(.12,old+amount));
+ const rect=$('canvas').getBoundingClientRect();
+ const cx=event?event.clientX-rect.left:$('canvas').clientWidth/2;
+ const cy=event?event.clientY-rect.top:$('canvas').clientHeight/2;
+ const worldX=(cx-camera.x)/old;
+ const worldY=(cy-camera.y)/old;
+ camera.scale=next;
+ camera.x=cx-worldX*next;
+ camera.y=cy-worldY*next;
+ applyCamera();
 }
 
-function updateCanvasTransform(){
- $("world").style.transform=
-  `translate(${canvasX}px,${canvasY}px) scale(${canvasZoom})`;
-
- $("zoomLabel").textContent=
-  Math.round(canvasZoom*100)+"%";
-}
-
-function zoomCanvas(factor){
- canvasZoom=Math.min(2.5,Math.max(.15,canvasZoom*factor));
- updateCanvasTransform();
+function resetCamera(){
+ camera={x:100,y:80,scale:.65};
+ applyCamera();
 }
 
 function fitCanvas(){
- if(!slides.length)return;
+ if(!frames.length)return;
 
- canvasZoom=.55;
- canvasX=100;
- canvasY=90;
+ const minX=Math.min(...frames.map(f=>f.x));
+ const minY=Math.min(...frames.map(f=>f.y));
+ const maxX=Math.max(...frames.map(f=>f.x+f.width));
+ const maxY=Math.max(...frames.map(f=>f.y+f.height));
 
- updateCanvasTransform();
+ const padding=100;
+
+ const scale=Math.min(
+  ($('canvas').clientWidth-padding*2)/(maxX-minX),
+  ($('canvas').clientHeight-padding*2)/(maxY-minY),
+  1
+ );
+
+ camera.scale=Math.max(.15,scale);
+ camera.x=($('canvas').clientWidth-(maxX-minX)*scale)/2-minX*scale;
+ camera.y=($('canvas').clientHeight-(maxY-minY)*scale)/2-minY*scale;
+
+ applyCamera();
 }
 
-/* EDITOR FIELDS */
-
-function renderEditorFields(){
- const slide=slides[selectedSlideIndex];
- if(!slide)return;
-
- $("editTitle").value=slide.title;
- $("editDescription").value=slide.description;
- $("editVisual").value=slide.visualDescription;
- $("editImage").value=slide.bgImage;
- $("editShape").value=slide.shape;
- $("editFontSize").value=slide.fontSize||48;
+function centerFrame(f){
+ camera.scale=.65;
+ camera.x=$('canvas').clientWidth/2-(f.x+f.width/2)*camera.scale;
+ camera.y=$('canvas').clientHeight/2-(f.y+f.height/2)*camera.scale;
+ applyCamera();
 }
 
-/* RENDER ALL */
-
-function renderAll(){
- renderSlideNavigator();
- renderWorld();
- renderEditorFields();
+function centerSelected(){
+ const f=getFrame(selected);
+ if(f)centerFrame(f);
 }
 
-/* CANVAS DRAG */
+/* MOUSE CONTROL */
 
-(function(){
- const canvas=$("canvasArea");
+$('canvas').addEventListener('mousedown',e=>{
+ if(e.button!==0)return;
 
- let active=false;
- let startX=0;
- let startY=0;
+ if(e.target.closest('.frame'))return;
+ if(e.target.closest('.bottom'))return;
 
- canvas.addEventListener("pointerdown",event=>{
-  if(event.target.closest(".frame"))return;
+ movingCamera=true;
+ $('canvas').classList.add('dragging');
 
-  active=true;
-  startX=event.clientX-canvasX;
-  startY=event.clientY-canvasY;
-
-  canvas.classList.add("dragging");
-  canvas.setPointerCapture(event.pointerId);
- });
-
- canvas.addEventListener("pointermove",event=>{
-  if(!active)return;
-
-  canvasX=event.clientX-startX;
-  canvasY=event.clientY-startY;
-
-  updateCanvasTransform();
- });
-
- canvas.addEventListener("pointerup",()=>{
-  active=false;
-  canvas.classList.remove("dragging");
- });
-
- canvas.addEventListener("pointercancel",()=>{
-  active=false;
-  canvas.classList.remove("dragging");
- });
-
- canvas.addEventListener("wheel",event=>{
-  if(!event.ctrlKey)return;
-
-  event.preventDefault();
-  zoomCanvas(event.deltaY<0?1.08:.92);
- },{passive:false});
-})();
-
-/* TOOL SELECTOR */
-
-function setTool(tool,button){
- currentTool=tool;
-
- document.querySelectorAll(".sidebar .tool")
-  .forEach(el=>el.classList.remove("active"));
-
- if(button)button.classList.add("active");
-}
-
-/* ADD TEXT ELEMENT */
-
-function addTextElement(){
- const slide=slides[selectedSlideIndex];
- if(!slide)return;
-
- slide.description+=
-  (slide.description?"\n":"")+
-  "New text";
-
- renderAll();
- showToast("Text added to slide");
-}
-
-/* UPLOAD IMAGE */
-
-function uploadSlideImage(event){
- const file=event.target.files?.[0];
- if(!file)return;
-
- if(!file.type.startsWith("image/")){
-  showToast("Please select an image file");
-  return;
- }
-
- if(file.size>5*1024*1024){
-  showToast("Image must be smaller than 5 MB");
-  return;
- }
-
- const reader=new FileReader();
-
- reader.onload=()=>{
-  const slide=slides[selectedSlideIndex];
-  if(!slide)return;
-
-  slide.bgImage=reader.result;
-  renderAll();
-  showToast("Image added");
+ cameraStart={
+  x:e.clientX,
+  y:e.clientY,
+  cx:camera.x,
+  cy:camera.y
  };
+});
 
- reader.readAsDataURL(file);
- event.target.value="";
-}
+window.addEventListener('mousemove',e=>{
+ if(drag){
+  const dx=(e.clientX-drag.startX)/camera.scale;
+  const dy=(e.clientY-drag.startY)/camera.scale;
 
-/* END OF PART 3 */
-</script>
-<script>
-/* =========================================
-   VIZORA — AI GENERATION & IMAGE SYSTEM
-========================================= */
+  if(drag.type==='frame'){
+   const f=getFrame(drag.id);
+   if(!f)return;
 
-/* AI PROMPT BUILDER */
+   f.x=drag.origX+dx;
+   f.y=drag.origY+dy;
 
-function buildPresentationPrompt(topic){
- return `
-Create a professional university presentation about:
+   const div=$('frame-'+f.id);
+   div.style.left=f.x+'px';
+   div.style.top=f.y+'px';
 
-${topic}
+  }else{
+   const result=getElement(drag.id);
+   if(!result)return;
 
-REQUIREMENTS:
-- Understand the topic and organize it into logical sections.
-- Generate concise but complete explanations.
-- Each slide must contain a title and meaningful explanation.
-- Do not create title-only slides.
-- Use clear academic language.
-- Put every main idea on a separate line.
-- Avoid repeated information.
-- Include examples when useful.
-- Create a unique visual description for every slide.
-- Each visual description must describe a specific image relevant to that slide.
-- Never reuse the same image concept across slides.
-- Return valid JSON only.
+   const el=result.element;
+   el.x=drag.origX+dx;
+   el.y=drag.origY+dy;
 
-Return this structure:
-{
- "title":"Presentation title",
- "slides":[
-  {
-   "title":"Slide title",
-   "description":"Complete explanation with separate lines",
-   "visualDescription":"Specific image description",
-   "imageSearchQuery":"Specific image search query"
-  }
- ]
-}
-
-Create a reasonable number of slides based on the topic.
-Do not ask the user for a slide count.
- `;
-}
-
-/* GENERATE PRESENTATION */
-
-async function generatePresentation(){
- if(isGenerating)return;
-
- const topic=$("mainPrompt").value.trim();
-
- if(!topic){
-  showToast("Please enter a presentation topic");
-  return;
- }
-
- isGenerating=true;
- usedImageUrls.clear();
-
- setLoading(true,"Creating the presentation outline...",5);
-
- try{
-  const prompt=buildPresentationPrompt(topic);
-
-  const outline=await callPresentationAPI({
-   action:"create_outline",
-   prompt,
-   topic,
-   language:$("languageSelect").value,
-   style:$("styleSelect").value
-  });
-
-  let generatedSlides=
-   outline.slides||
-   outline.data?.slides||
-   outline.presentation?.slides||
-   [];
-
-  if(!Array.isArray(generatedSlides)||!generatedSlides.length){
-   throw new Error("The AI did not return any slides.");
-  }
-
-  slides=generatedSlides.map(normalizeSlide);
-
-  selectedSlideIndex=0;
-
-  renderAll();
-
-  setLoading(
-   true,
-   "Finding relevant images for each slide...",
-   65
-  );
-
-  for(let i=0;i<slides.length;i++){
-   const slide=slides[i];
-
-   if(!slide.bgImage){
-    const query=[
-     slide.imageSearchQuery,
-     slide.visualDescription,
-     slide.title
-    ].filter(Boolean).join(" ");
-
-    try{
-     slide.bgImage=await findRelevantImage(query,i);
-    }catch(error){
-     console.warn("Image search failed:",error);
-    }
-   }
-
-   setLoading(
-    true,
-    `Preparing slide ${i+1} of ${slides.length}...`,
-    65+Math.round((i+1)/slides.length*30)
-   );
-  }
-
-  renderAll();
-
-  saveProject();
-
-  setLoading(false);
-  $("home").style.display="none";
-  $("app").style.display="flex";
-
-  fitCanvas();
-
-  showToast("Presentation created successfully");
-
- }catch(error){
-  console.error(error);
-  setLoading(false);
-
-  showToast(error.message||"Presentation generation failed");
-
- }finally{
-  isGenerating=false;
- }
-}
-
-/* IMAGE SEARCH */
-
-async function findRelevantImage(query,index=0){
- const cleanQuery=String(query||"technology")
-  .replace(/[^\w\s-]/g," ")
-  .trim()
-  .slice(0,150);
-
- if(!cleanQuery)return "";
-
- const endpoint=
-  "https://commons.wikimedia.org/w/api.php?"+
-  new URLSearchParams({
-   action:"query",
-   generator:"search",
-   gsrsearch:cleanQuery,
-   gsrnamespace:"6",
-   gsrlimit:"15",
-   prop:"imageinfo",
-   iiprop:"url",
-   iiurlwidth:"1400",
-   format:"json",
-   origin:"*"
-  });
-
- const response=await fetch(endpoint);
-
- if(!response.ok){
-  throw new Error("Image search request failed");
- }
-
- const data=await response.json();
-
- const pages=Object.values(
-  data.query?.pages||{}
- );
-
- for(const page of pages){
-  const image=
-   page.imageinfo?.[0]?.thumburl||
-   page.imageinfo?.[0]?.url;
-
-  if(image&&!usedImageUrls.has(image)){
-   usedImageUrls.add(image);
-   return image;
+   const div=$('element-'+el.id);
+   div.style.left=el.x+'px';
+   div.style.top=el.y+'px';
   }
  }
 
- return makeVisualURL(cleanQuery,index);
+ if(movingCamera&&cameraStart){
+  camera.x=cameraStart.cx+(e.clientX-cameraStart.x);
+  camera.y=cameraStart.cy+(e.clientY-cameraStart.y);
+  applyCamera();
+ }
+});
+
+window.addEventListener('mouseup',()=>{
+ drag=null;
+ movingCamera=false;
+ cameraStart=null;
+ $('canvas').classList.remove('dragging');
+});
+
+$('canvas').addEventListener('wheel',e=>{
+ e.preventDefault();
+ zoom(e.deltaY>0?-.09:.09,e);
+},{passive:false});
+
+$('canvas').addEventListener('click',e=>{
+ if(e.target.id==='canvas'||e.target.id==='world'){
+  selected=null;
+  $('emptyProperties').style.display='block';
+  $('frameProperties').style.display='none';
+  $('elementProperties').style.display='none';
+ }
+});
+
+/* TOOLS */
+
+function setTool(name,button){
+ tool=name;
+ document.querySelectorAll('.tool').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
 }
 
-/* CURATED IMAGE FALLBACK */
-
-function makeVisualURL(query,index=0){
- const q=String(query||"").toLowerCase();
-
- const pools=[
-  {
-   terms:["web","internet","website","browser","html","css","javascript","network"],
-   images:[
-    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600",
-    "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600",
-    "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600",
-    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600"
-   ]
-  },
-  {
-   terms:["education","student","learning","school","university"],
-   images:[
-    "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1600",
-    "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600",
-    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1600"
-   ]
-  },
-  {
-   terms:["business","marketing","company","economy"],
-   images:[
-    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600",
-    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600",
-    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600"
-   ]
-  },
-  {
-   terms:["science","health","medical","biology"],
-   images:[
-    "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1600",
-    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600",
-    "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1600"
-   ]
-  },
-  {
-   terms:["nature","environment","climate","earth"],
-   images:[
-    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600",
-    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600",
-    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600"
-   ]
-  }
- ];
-
- let selectedPool=pools.find(pool=>
-  pool.terms.some(term=>q.includes(term))
- );
-
- if(!selectedPool)selectedPool=pools[0];
-
- for(const image of selectedPool.images){
-  if(!usedImageUrls.has(image)){
-   usedImageUrls.add(image);
-   return image;
-  }
- }
-
- return "";
-}
-
-/* AI EDIT */
-
-async function applyAIEdit(){
- const slide=slides[selectedSlideIndex];
- const instruction=$("aiEditPrompt").value.trim();
-
- if(!slide){
-  showToast("Select a slide first");
-  return;
- }
-
- if(!instruction){
-  showToast("Describe the changes you want");
-  return;
- }
-
- setLoading(true,"Updating the selected slide...",30);
-
- try{
-  const result=await callPresentationAPI({
-   action:"generate_slide",
-   editMode:true,
-   existingSlide:slide,
-   editInstruction:instruction,
-   topic:$("projectName").value
-  });
-
-  const updated=
-   result.slide||
-   result.data?.slide||
-   result.data||
-   result;
-
-  slides[selectedSlideIndex]=normalizeSlide({
-   ...slide,
-   ...updated
-  },selectedSlideIndex);
-
-  $("aiEditPrompt").value="";
-
-  renderAll();
-  saveProject();
-
-  setLoading(false);
-  showToast("Slide updated successfully");
-
- }catch(error){
-  console.error(error);
-  setLoading(false);
-  showToast(error.message||"AI edit failed");
- }
-}
-
-/* =========================================
-   PRESENTATION NAVIGATION
-========================================= */
+/* PRESENTATION */
 
 function startPresentation(){
- if(!slides.length){
-  showToast("Create a presentation first");
+ if(!frames.length){
+  alert('Add a frame first.');
   return;
  }
 
- presentationIndex=0;
-
- $("presentationMode").style.display="flex";
-
+ presentIndex=0;
  showPresentationSlide();
 
- if(document.documentElement.requestFullscreen){
-  document.documentElement.requestFullscreen().catch(()=>{});
+ $('present').style.display='flex';
+ $('present').style.pointerEvents='auto';
+
+ if($('present').requestFullscreen){
+  $('present').requestFullscreen().catch(()=>{});
  }
 }
 
-function stopPresentation(){
- $("presentationMode").style.display="none";
+function showPresentationSlide(){
+ const f=frames[presentIndex];
+ if(!f)return;
+
+ const target=$('present-frame');
+
+ target.style.background=f.bg||'#142443';
+ target.style.backgroundImage='linear-gradient(135deg,#172b52,#10162d,#253c69)';
+ target.style.backgroundSize='cover';
+ target.style.backgroundPosition='center';
+ target.style.animation='none';
+ void target.offsetWidth;
+ target.classList.remove('prezi-dive','zoom-transition','shape-circle','shape-hex','shape-diamond','shape-oval','shape-rounded','shape-steps');
+ /* Keep the presentation canvas rectangular: decorative editor shapes must not crop slide content. */
+ target.style.borderRadius='0';
+ target.style.clipPath='none';
+ target.style.transform='';
+ applyFrameMask(target,f.preziShape||'prezi-rounded');
+ void target.offsetWidth;
+ target.classList.add('zoom-transition');
+ target.style.transformOrigin=(presentIndex%2===0?'25% 50%':'75% 50%');
+
+ target.innerHTML=`
+ ${f.bgImage?'<img class="present-photo" src="'+escapeAttr(f.bgImage)+'" data-fallback="'+escapeAttr(makeVisualURL(f.title+' '+(f.imageSearchQuery||''),presentIndex))+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.style.display=\'none\'}" alt="">':''}
+ <div class="present-shade"></div>
+ ${(f.sideImage||f.bgImage)?'<img class="present-side-photo" src="'+escapeAttr(f.sideImage||f.bgImage)+'" data-fallback="'+escapeAttr(makeVisualURL(f.title+' related',presentIndex+3))+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.style.display=\'none\'}" alt="Related image">':''}
+ <div class="present-copy" style="padding:8% 40% 8% 8%;display:flex;flex-direction:column;justify-content:center">
+ <div style="font-size:clamp(10px,1.2vw,17px);letter-spacing:4px;color:#39d8ed;margin-bottom:4%;">VIZORA PRESENTATION</div>
+ <h1 class="present-title" style="font-size:clamp(24px,5vw,65px);line-height:1.1;color:${escapeAttr(f.titleColor)};max-width:90%;margin:0 0 3%">${escapeHTML(f.title)}</h1>
+ <div class="present-description" style="line-height:1.55;color:#d4def0;max-width:80%;white-space:pre-line;overflow-wrap:anywhere">${escapeHTML(String(f.desc||'').replace(/\r\n?/g,'\n'))}</div>
+ </div>
+ <div style="position:absolute;bottom:4%;right:4%;color:#ffffff80">${presentIndex+1}</div>
+ `;
+
+ f.elements.forEach(el=>{
+  const div=document.createElement('div');
+
+  div.style.position='absolute';
+  div.style.left=(el.x/f.width*100)+'%';
+  div.style.top=(el.y/f.height*100)+'%';
+  div.style.width=(el.width/f.width*100)+'%';
+  div.style.height=(el.height/f.height*100)+'%';
+
+  if(el.type==='text'){
+   div.textContent=el.text;
+   div.style.color=el.color;
+   div.style.fontSize=`clamp(10px,${el.size/850*100}vw,${el.size}px)`;
+   div.style.fontWeight='bold';
+  }
+
+  if(el.type==='shape'){
+   div.style.background=el.color;
+   div.style.borderRadius='12px';
+  }
+
+  if(el.type==='image'){
+   const img=document.createElement('img');
+   img.src=el.src;
+   img.style.width='100%';
+   img.style.height='100%';
+   img.style.objectFit='contain';
+   div.appendChild(img);
+  }
+
+  target.appendChild(div);
+ });
+
+ requestAnimationFrame(autoFitPresentationText);
+ $('presentCount').textContent=(presentIndex+1)+' / '+frames.length;
+}
+
+function nextSlide(){
+ if(presentIndex<frames.length-1){
+  presentIndex++;
+  showPresentationSlide();
+ }
+}
+
+function previousSlide(){
+ if(presentIndex>0){
+  presentIndex--;
+  showPresentationSlide();
+ }
+}
+
+function exitPresentation(){
+ $('present').style.display='none';
 
  if(document.fullscreenElement){
   document.exitFullscreen().catch(()=>{});
  }
 }
 
-function showPresentationSlide(){
- const slide=slides[presentationIndex];
- if(!slide)return;
-
- const frame=$("present-frame");
-
- frame.className="";
-
- frame.innerHTML=`
-  ${slide.bgImage?
-   `<img class="present-photo" src="${escapeHTML(slide.bgImage)}" alt="">`:
-   ""
+window.addEventListener('keydown',e=>{
+ if($('present').style.display==='flex'){
+  if(e.key==='ArrowRight'||e.key===' '){
+   e.preventDefault();
+   nextSlide();
   }
-
-  <div class="present-shade"></div>
-
-  <div class="present-copy">
-   <div class="present-tag">VIZORA PRESENTATION</div>
-
-   <h1>${escapeHTML(slide.title)}</h1>
-
-   <div class="present-description">
-    ${escapeHTML(slide.description)}
-   </div>
-  </div>
-
-  <div class="present-number">
-   ${presentationIndex+1}
-  </div>
- `;
-
- frame.classList.add("zoom-transition");
-
- $("presentCounter").textContent=
-  `${presentationIndex+1} / ${slides.length}`;
-}
-
-function nextPresentationSlide(){
- if(presentationIndex<slides.length-1){
-  presentationIndex++;
-  showPresentationSlide();
- }
-}
-
-function previousPresentationSlide(){
- if(presentationIndex>0){
-  presentationIndex--;
-  showPresentationSlide();
- }
-}
-
-function toggleFullscreen(){
- if(!document.fullscreenElement){
-  document.documentElement.requestFullscreen?.();
- }else{
-  document.exitFullscreen?.();
- }
-
-/* KEYBOARD NAVIGATION */
-
-document.addEventListener("keydown",event=>{
- if($("presentationMode").style.display!=="flex")return;
-
- if(event.key==="ArrowRight"||event.key===" "){
-  event.preventDefault();
-  nextPresentationSlide();
- }
-
- if(event.key==="ArrowLeft"){
-  event.preventDefault();
-  previousPresentationSlide();
- }
-
- if(event.key==="Escape"){
-  stopPresentation();
- }
-});
-
-/* =========================================
-   PROJECTS & LOCAL STORAGE
-========================================= */
-
-function saveProject(){
- if(!slides.length)return;
-
- const project={
-  id:projectId||("project_"+Date.now()),
-  name:$("projectName").value||"Untitled Presentation",
-  slides,
-  updatedAt:new Date().toISOString()
- };
-
- projectId=project.id;
-
- try{
-  const projects=JSON.parse(
-   localStorage.getItem("vizora_projects")||"[]"
-  );
-
-  const index=projects.findIndex(p=>p.id===project.id);
-
-  if(index>=0)projects[index]=project;
-  else projects.push(project);
-
-  localStorage.setItem(
-   "vizora_projects",
-   JSON.stringify(projects)
-  );
-
-  setSaveStatus("All changes saved");
-
- }catch(error){
-  console.error(error);
-  showToast("Could not save project in this browser");
- }
-}
-
-function loadProjects(){
- try{
-  return JSON.parse(
-   localStorage.getItem("vizora_projects")||"[]"
-  );
- }catch(error){
-  return [];
- }
-}
-
-function showProjects(){
- $("home").style.display="none";
- $("projectsPage").style.display="block";
- $("app").style.display="none";
-
- renderProjects();
-}
-
-function closeProjects(){
- $("projectsPage").style.display="none";
- $("app").style.display="flex";
-}
-
-function renderProjects(){
- const grid=$("projectsGrid");
- const projects=loadProjects();
-
- grid.innerHTML="";
-
- if(!projects.length){
-  grid.innerHTML=`
-   <p style="color:var(--muted)">
-    No saved projects yet.
-   </p>
-  `;
+  if(e.key==='ArrowLeft'){
+   previousSlide();
+  }
+  if(e.key==='Escape'){
+   exitPresentation();
+  }
   return;
  }
 
- projects.forEach(project=>{
-  const card=document.createElement("div");
-  card.className="project-card";
+ if(e.key==='Delete'||e.key==='Backspace'){
+  if(!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
+   deleteSelected();
+  }
+ }
 
-  card.innerHTML=`
-   <div class="project-cover">✦</div>
+ if(e.key==='Escape'){
+  selected=null;
+  $('emptyProperties').style.display='block';
+  $('frameProperties').style.display='none';
+  $('elementProperties').style.display='none';
+ }
+});
 
-   <div class="project-info">
-    <h3>${escapeHTML(project.name)}</h3>
+/* INIT */
 
-    <p>
-     ${project.slides.length} slides
-    </p>
+function renderAll(){
+ $('world').innerHTML='';
+ frames.forEach(renderFrame);
+ renderSlideNavigator();
+ applyCamera();
+}
 
-    <div class="project-actions">
-     <button class="btn primary" data-action="open">
-      Open
-     </button>
-
-     <button class="btn" data-action="delete">
-      Delete
-     </button>
-    </div>
-   </div>
-  `;
-
-  card.querySelector('[data-action="open"]').onclick=()=>{
-   openProject(project.id);
-  };
-
-  card.querySelector('[data-action="delete"]').onclick=()=>{
-   deleteProject(project.id);
-  };
-
-  grid.appendChild(card);
+function escapeSlideText(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function renderSlideNavigator(){
+ const list=$('slideList');if(!list)return;
+ list.innerHTML='';
+ frames.forEach((f,index)=>{
+  const card=document.createElement('div');card.className='slide-thumb'+(selected===f.id?' active':'');card.draggable=true;card.dataset.slideId=f.id;
+  const title=escapeSlideText(f.title||('Slide '+(index+1)));
+  const previewText=escapeSlideText(String(f.desc||'').replace(/\s+/g,' ').slice(0,105));
+  card.innerHTML=`<div class="slide-thumb-top"><span>SLIDE ${index+1}</span><span>⠿</span></div><div class="slide-thumb-preview" style="background:${escapeSlideText(f.bg||'#142443')}"><b>${title}</b><span>${previewText}</span></div><div class="slide-thumb-title">${title}</div><div class="slide-thumb-actions"><button type="button" data-act="up" title="Move up">↑</button><button type="button" data-act="down" title="Move down">↓</button><button type="button" data-act="duplicate" title="Duplicate">＋</button></div>`;
+  card.addEventListener('click',e=>{if(e.target.closest('button'))return;selectItem(f.id);centerFrame(f);renderSlideNavigator();});
+  card.addEventListener('dragstart',e=>{card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',f.id);});
+  card.addEventListener('dragend',()=>{card.classList.remove('dragging');list.querySelectorAll('.drag-over').forEach(x=>x.classList.remove('drag-over'));});
+  card.addEventListener('dragover',e=>{e.preventDefault();card.classList.add('drag-over');e.dataTransfer.dropEffect='move';});
+  card.addEventListener('dragleave',()=>card.classList.remove('drag-over'));
+  card.addEventListener('drop',e=>{e.preventDefault();card.classList.remove('drag-over');const from=e.dataTransfer.getData('text/plain');reorderSlides(from,f.id);});
+  card.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const act=btn.dataset.act;if(act==='up')moveSlide(index,index-1);if(act==='down')moveSlide(index,index+1);if(act==='duplicate')duplicateSlide(f.id);}));
+  list.appendChild(card);
  });
 }
-
-function openProject(id){
- const project=loadProjects().find(p=>p.id===id);
- if(!project)return;
-
- projectId=project.id;
- slides=project.slides.map(normalizeSlide);
- selectedSlideIndex=0;
-
- $("projectName").value=project.name;
-
- $("projectsPage").style.display="none";
- $("home").style.display="none";
- $("app").style.display="flex";
-
- renderAll();
- fitCanvas();
+function reorderSlides(fromId,toId){
+ const from=frames.findIndex(f=>f.id===fromId),to=frames.findIndex(f=>f.id===toId);if(from<0||to<0||from===to)return;
+ const [item]=frames.splice(from,1);frames.splice(to,0,item);
+ frames.forEach((f,i)=>{f.slideOrder=i;});renderAll();saveProject();
+}
+function moveSlide(from,to){if(to<0||to>=frames.length)return;const [item]=frames.splice(from,1);frames.splice(to,0,item);frames.forEach((f,i)=>f.slideOrder=i);renderAll();saveProject();}
+function duplicateSlide(id){
+ const index=frames.findIndex(f=>f.id===id);if(index<0)return;const source=frames[index];const copy=JSON.parse(JSON.stringify(source));copy.id=uid();copy.title=(source.title||'Slide')+' (Copy)';copy.x=(source.x||0)+80;copy.y=(source.y||0)+80;frames.splice(index+1,0,copy);frameCounter++;renderAll();selectItem(copy.id);centerFrame(copy);saveProject();
 }
 
-function deleteProject(id){
- if(!confirm("Delete this saved project?"))return;
-
- const projects=loadProjects().filter(p=>p.id!==id);
-
- localStorage.setItem(
-  "vizora_projects",
-  JSON.stringify(projects)
- );
-
- renderProjects();
+function closeModal(){
+ $('welcomeModal').style.display='none';
 }
 
-function goHome(){
- saveProject();
-
- $("app").style.display="none";
- $("projectsPage").style.display="none";
- $("home").style.display="flex";
+function init(){
+ // Start on the home screen; the editor is opened by Generate or Open Blank Editor.
+ $('home').style.display='flex';
+ $('app').style.display='flex';
+ renderSavedProjects();
+ applyCamera();
 }
 
-/* END OF PART 4 */
+// Catch unexpected startup/runtime errors and expose them in the browser console.
+window.addEventListener('error',event=>{
+ console.error('VIZORA runtime error:',event.message,event.filename,event.lineno);
+});
+
+init();
 </script>
-<script>
-/* =========================================
-   VIZORA — FINAL INITIALIZATION
-========================================= */
-
-/* PROJECT NAME AUTO SAVE */
-
-$("projectName").addEventListener("input",()=>{
- setSaveStatus("Unsaved changes");
-});
-
-/* AUTOMATIC LOCAL SAVE */
-
-let autoSaveTimer=null;
-
-function scheduleAutoSave(){
- clearTimeout(autoSaveTimer);
-
- autoSaveTimer=setTimeout(()=>{
-  if(slides.length){
-   saveProject();
-  }
- },1500);
-}
-
-const originalUpdateSelectedSlide=updateSelectedSlide;
-
-updateSelectedSlide=function(){
- originalUpdateSelectedSlide();
- scheduleAutoSave();
-};
-
-$("projectName").addEventListener("change",()=>{
- scheduleAutoSave();
-});
-
-/* HOME / PROJECTS NAVIGATION */
-
-function openHome(){
- $("home").style.display="flex";
- $("projectsPage").style.display="none";
- $("app").style.display="none";
-}
-
-/* INITIAL EMPTY SLIDE */
-
-function initializeApp(){
- slides=[
-  createSlide(
-   "Welcome to VIZORA",
-   "Create your first AI-powered presentation.\n\nEnter a topic on the home page to get started."
-  )
- ];
-
- selectedSlideIndex=0;
-
- renderAll();
-
- $("home").style.display="flex";
- $("projectsPage").style.display="none";
- $("app").style.display="flex";
-
-}
-
-/* RESTORE LAST PROJECT */
-
-function restoreLastProject(){
- const projects=loadProjects();
-
- if(!projects.length)return false;
-
- const latest=projects.sort((a,b)=>
-  new Date(b.updatedAt)-new Date(a.updatedAt)
- )[0];
-
- if(!latest)return false;
-
- projectId=latest.id;
- slides=latest.slides.map(normalizeSlide);
- selectedSlideIndex=0;
-
- $("projectName").value=latest.name||"Untitled Presentation";
-
- renderAll();
-
- return true;
-}
-
-/* KEYBOARD SHORTCUTS */
-
-document.addEventListener("keydown",event=>{
- const tag=event.target.tagName;
-
- if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
-
- if(event.ctrlKey&&event.key.toLowerCase()==="s"){
-  event.preventDefault();
-  saveProject();
-  showToast("Project saved");
- }
-
- if(event.key==="Delete"&&
-    $("presentationMode").style.display!=="flex"){
-  if(document.activeElement!==document.body){
-   return;
-  }
-
-  deleteSlide();
- }
-});
-
-/* PREVENT ACCIDENTAL DATA LOSS */
-
-window.addEventListener("beforeunload",()=>{
- if(slides.length){
-  saveProject();
- }
-});
-
-/* START APPLICATION */
-
-document.addEventListener("DOMContentLoaded",()=>{
- try{
-  initializeApp();
-  restoreLastProject();
-  fitCanvas();
- }catch(error){
-  console.error("VIZORA initialization error:",error);
-  showToast("Application initialization failed");
- }
-});
-
-/* FINAL SAFETY CHECK */
-
-window.addEventListener("error",event=>{
- console.error("VIZORA error:",event.message);
-});
-
-</script>
-
 </body>
 </html>
