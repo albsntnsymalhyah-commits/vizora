@@ -1079,55 +1079,48 @@ function getPublicKey(){
  return localStorage.getItem(PUBLIC_KEY_STORAGE)||'';
 }
 
-// Never substitute a random stock photo when a relevant image cannot be found.
-// An empty URL leaves the slide's designed gradient/background in place.
-function makeVisualURL(){ return ''; }
+function makeVisualURL(query,index=0){
+ // Reliable curated Unsplash photos as a fallback when an image API is blocked.
+ const q=String(query||'').toLowerCase();
+ const sets=[
+  {words:['computer','technology','digital','software','program','internet','ai','artificial','data','cyber'],ids:['photo-1516321318423-f06f85e504b3','photo-1498050108023-c5249f4df085','photo-1550745165-9bc0b252726f','photo-1519389950473-47ba0277781c']},
+  {words:['student','school','education','learn','university','class','teacher','study'],ids:['photo-1522202176988-66273c2fd55f','photo-1503676260728-1c00da094a0b','photo-1427504494785-3a9ca7044f45']},
+  {words:['business','market','finance','company','econom','money','work','management'],ids:['photo-1497366754035-f200968a6e72','photo-1521737711867-e3b97375f902','photo-1556761175-b413da4baf72']},
+  {words:['science','biology','chemistry','physics','medical','health','space','research'],ids:['photo-1532094349884-543bc11b234d','photo-1530210124550-912dc1381cb8','photo-1517976487492-5750f3195933']},
+  {words:['nature','environment','climate','animal','plant','water','earth'],ids:['photo-1500530855697-b586d89ba3ee','photo-1470071459604-3b5ec3a7fe05','photo-1441974231531-c6227db76b6e']}
+ ];
+ let pool=sets.find(set=>set.words.some(word=>q.includes(word)))?.ids||['photo-1516321318423-f06f85e504b3','photo-1522202176988-66273c2fd55f','photo-1497366754035-f200968a6e72','photo-1532094349884-543bc11b234d'];
+ const id=pool[Math.abs(index)%pool.length];
+ return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=1600&q=85';
+}
 
-function addImageFallback(img){
+function addImageFallback(img,query,index=0){
  if(!img)return;
- img.removeAttribute('data-fallback');
- img.onerror=function(){this.onerror=null;this.style.display='none';};
+ img.dataset.fallback=makeVisualURL(query,index);
+ img.onerror=function(){
+  if(this.dataset.fallback && this.src!==this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback;}
+  else{this.style.display='none';}
+ };
 }
 
-const usedVisualImageUrls=new Set();
-function visualTerms(value){
- const stop=new Set(['the','and','for','with','from','into','about','what','when','where','why','how','this','that','these','those','overview','introduction','importance','types','uses','benefits','examples','related','photo','image','visual','detail','slide','part','of','in','on','to','a','an','is','are','by','or','as','at']);
- return String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s-]/g,' ').split(/[\s-]+/).filter(w=>w.length>2&&!stop.has(w));
-}
-function scoreCommonsTitle(title,terms){
- const words=visualTerms(String(title||'').replace(/^File:/i,'').replace(/\.[^.]+$/,''));
- if(!words.length||!terms.length)return 0;
- let score=0;
- for(const term of terms){
-  if(words.includes(term))score+=2.2;
-  else if(words.some(w=>w.startsWith(term)||term.startsWith(w)))score+=0.8;
- }
- return score/Math.max(1,Math.min(terms.length,5));
-}
 async function findRelevantImage(query,index=0){
- const clean=String(query||'').trim().slice(0,140);
- const terms=visualTerms(clean);
- if(!clean||!terms.length)return '';
- const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+clean)+'&gsrnamespace=6&gsrlimit=25&prop=imageinfo&iiprop=url&iiurlwidth=1800&format=json&origin=*';
- let timer;
+ const q=String(query||'').trim().slice(0,110)||'technology education';
+ const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*';
  try{
   const controller=new AbortController();
-  timer=setTimeout(()=>controller.abort(),9000);
-  const response=await fetch(endpoint,{headers:{'Accept':'application/json'},signal:controller.signal});
-  if(!response.ok)throw new Error('Wikimedia image search returned HTTP '+response.status);
-  const data=await response.json();
-  const candidates=Object.values(data.query?.pages||[])
-   .map(page=>({page,score:scoreCommonsTitle(page.title,terms),url:page.imageinfo?.[0]?.thumburl||page.imageinfo?.[0]?.url||''}))
-   .filter(item=>item.url&&item.score>=0.75&&!usedVisualImageUrls.has(item.url))
-   .sort((a,b)=>b.score-a.score);
-  if(!candidates.length){console.info('No sufficiently relevant image found for:',clean);return '';}
-  const chosen=candidates[0];
-  usedVisualImageUrls.add(chosen.url);
-  return chosen.url;
- }catch(error){
-  console.warn('Relevant image search unavailable; keeping the slide background instead:',error);
-  return '';
- }finally{if(timer)clearTimeout(timer);}
+  const timer=setTimeout(()=>controller.abort(),7000);
+  const r=await fetch(endpoint,{headers:{'Accept':'application/json'},signal:controller.signal});
+  clearTimeout(timer);
+  if(!r.ok)throw new Error('Image search unavailable');
+  const data=await r.json();
+  const pages=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url);
+  if(!pages.length)throw new Error('No matching image');
+  const page=pages[index%pages.length];
+  return page.imageinfo[0].thumburl||page.imageinfo[0].url;
+ }catch(err){
+  console.warn('Relevant image lookup failed; using reliable image fallback.',err);
+  return makeVisualURL(q,index);
+ }
 }
 
 async function callVizoraAI(payload,key){
@@ -1175,15 +1168,17 @@ async function generatePresentation(){
  const language=$('language').value;
  const level=$('level').value;
  const style=$('style').value;
- const additionalInstructions='Follow the user prompt closely: obey the requested subject, audience, tone, structure, sequence, examples and constraints. If the user explicitly requests a slide count in the prompt, follow it. Otherwise decide the appropriate number of slides based on topic complexity and source material. Do not use a fixed default slide count. Use concise but meaningful slide text, specific image search phrases, and useful speaker notes. Never paste the prompt itself onto slides. Uploaded source material takes priority over outside assumptions.';
- const common={prompt:topic,language,level,style,mode:'zoom',fileText:pendingFileText||'',additionalInstructions};
+ const TOKEN_BUDGET=1000;
+ const OUTLINE_TOKEN_BUDGET=120;
+ const additionalInstructions='GLOBAL OUTPUT TOKEN LIMIT: The complete presentation must use at most 1000 generated output tokens across the outline and every slide combined. This is one shared budget, never 1000 tokens per slide. Keep the outline extremely compact (maximum 120 output tokens) and divide the remaining budget evenly across all slides. Use short titles and concise, meaningful bullets. Preserve essential facts; remove repetition, filler, long examples and unnecessary speaker notes. Do not exceed the per-request maxOutputTokens supplied by the application. Follow the user prompt closely: obey the requested subject, audience, tone, structure, sequence, examples and constraints. If the user explicitly requests a slide count in the prompt, follow it. Otherwise decide the appropriate number of slides based on topic complexity and source material. Never paste the prompt itself onto slides. Uploaded source material takes priority over outside assumptions.';
+ const common={prompt:topic,language,level,style,mode:'zoom',fileText:pendingFileText||'',additionalInstructions,tokenBudget:TOKEN_BUDGET};
  localStorage.setItem(PUBLIC_KEY_STORAGE,key);
  button.disabled=true;button.textContent='Planning…';
- setAIProgress('Step 1/2: VIZORA is planning the presentation…');
+ setAIProgress('Step 1/2: Planning presentation (global 1,000-token output budget)…');
 
  try{
   // Request 1: create a compact outline only.
-  const plan=await callVizoraAI({...common,action:'create_outline'},key);
+  const plan=await callVizoraAI({...common,action:'create_outline',maxOutputTokens:OUTLINE_TOKEN_BUDGET},key);
   if(!Array.isArray(plan.outline)||!plan.outline.length)throw new Error('The AI did not return a presentation outline.');
   const outline=plan.outline;
   const theme=plan.theme||{};
@@ -1202,6 +1197,7 @@ async function generatePresentation(){
    const result=await callVizoraAI({
     ...common,
     action:'generate_slide',
+    maxOutputTokens:Math.max(1,Math.floor((TOKEN_BUDGET-OUTLINE_TOKEN_BUDGET)/total)),
     outlineItem:typeof outline[i]==='string'?outline[i]:JSON.stringify(outline[i]),
     slideNumber:i+1,
     totalSlides:total,
@@ -1222,15 +1218,21 @@ async function generatePresentation(){
    const batch=frames.slice(i,i+3);
    await Promise.all(batch.map(async(f,offset)=>{
     const index=i+offset;
-    const query=String(f.imageSearchQuery||f.visualDescription||f.title||'').trim().slice(0,140);
+    const query=[f.imageSearchQuery,f.visualDescription,f.title,topic].filter(Boolean).join(' ');
     f.bgImage=await findRelevantImage(query,index);
-    f.sideImage='';
+    f.sideImage=await findRelevantImage(query+' related photo detail',index+3);
     const node=document.querySelector('#frame-'+f.id+' .frame-bg');
     if(node){
      let img=node.querySelector('img.auto-visual');
      if(!img){img=document.createElement('img');img.className='auto-visual';img.alt=f.title+' visual';img.loading='lazy';node.prepend(img);}
-     addImageFallback(img);
-     if(f.bgImage){img.src=f.bgImage;}else{img.remove();}
+     addImageFallback(img,query,index);img.src=f.bgImage;
+     const frameNode=document.getElementById('frame-'+f.id);
+     if(frameNode){
+      frameNode.classList.add('has-side-photo');
+      let side=frameNode.querySelector('.frame-side-photo');
+      if(!side){side=document.createElement('img');side.className='frame-side-photo';side.alt='Related image: '+f.title;frameNode.appendChild(side);}
+      addImageFallback(side,query+' related photo detail',index+3);side.src=f.sideImage||f.bgImage;
+     }
     }
    }));
   }
@@ -1271,6 +1273,8 @@ async function applyAIEdit(){
    const old=original[i];
    const result=await callVizoraAI({
     action:'generate_slide',
+    tokenBudget:1000,
+    maxOutputTokens:Math.max(1,Math.floor(1000/original.length)),
     editMode:true,
     prompt:'Edit the existing presentation slide. Preserve its subject and all content not affected by the instruction.',
     language:'English',
@@ -1541,7 +1545,7 @@ function renderFrame(f){
  if(old)old.remove();
 
  const div=document.createElement('div');
- div.className='frame '+(f.preziShape||'prezi-rounded');
+ div.className='frame '+(f.preziShape||'prezi-rounded')+(f.bgImage?' has-side-photo':'');
  div.id='frame-'+f.id;
  div.style.left=f.x+'px';
  div.style.top=f.y+'px';
@@ -1551,6 +1555,7 @@ function renderFrame(f){
 
  div.innerHTML=`
  <div class="frame-bg" style="background-color:${escapeAttr(f.bg)}">${f.bgImage?'<img class=\"auto-visual\" src=\"'+escapeAttr(f.bgImage)+'\" alt=\"Slide visual\" loading=\"lazy\" onerror=\"this.style.display=\'none\'\">':''}</div>
+ ${f.bgImage?'<img class="frame-side-photo" src="'+escapeAttr(f.bgImage)+'" alt="Related topic image" loading="lazy">':''}
  <div class="frame-content">
   <div class="tag">VIZORA PRESENTATION</div>
   <h1 class="frame-title" style="color:${escapeAttr(f.titleColor)}">${escapeHTML(f.title)}</h1>
@@ -2126,13 +2131,13 @@ function showPresentationSlide(){
  target.style.transformOrigin=(presentIndex%2===0?'25% 50%':'75% 50%');
 
  target.innerHTML=`
- ${f.bgImage?'<img class="present-photo" src="'+escapeAttr(f.bgImage)+'" onerror="this.onerror=null;this.style.display=\'none\'" alt="">':''}
+ ${f.bgImage?'<img class="present-photo" src="'+escapeAttr(f.bgImage)+'" data-fallback="'+escapeAttr(makeVisualURL(f.title+' '+(f.imageSearchQuery||''),presentIndex))+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.style.display=\'none\'}" alt="">':''}
  <div class="present-shade"></div>
- 
- <div class="present-copy" style="padding:8%;display:flex;flex-direction:column;justify-content:center">
+ ${(f.sideImage||f.bgImage)?'<img class="present-side-photo" src="'+escapeAttr(f.sideImage||f.bgImage)+'" data-fallback="'+escapeAttr(makeVisualURL(f.title+' related',presentIndex+3))+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.style.display=\'none\'}" alt="Related image">':''}
+ <div class="present-copy" style="padding:8% 40% 8% 8%;display:flex;flex-direction:column;justify-content:center">
  <div style="font-size:clamp(10px,1.2vw,17px);letter-spacing:4px;color:#39d8ed;margin-bottom:4%;">VIZORA PRESENTATION</div>
  <h1 class="present-title" style="font-size:clamp(24px,5vw,65px);line-height:1.1;color:${escapeAttr(f.titleColor)};max-width:90%;margin:0 0 3%">${escapeHTML(f.title)}</h1>
- <div class="present-description" style="line-height:1.55;color:#d4def0;max-width:90%;white-space:pre-line;overflow-wrap:anywhere">${escapeHTML(String(f.desc||'').replace(/\r\n?/g,'\n'))}</div>
+ <div class="present-description" style="line-height:1.55;color:#d4def0;max-width:80%;white-space:pre-line;overflow-wrap:anywhere">${escapeHTML(String(f.desc||'').replace(/\r\n?/g,'\n'))}</div>
  </div>
  <div style="position:absolute;bottom:4%;right:4%;color:#ffffff80">${presentIndex+1}</div>
  `;
