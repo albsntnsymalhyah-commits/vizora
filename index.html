@@ -2,1066 +2,2451 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d1c">
-<title>VIZORA — AI Presentation Studio</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIZORA AI — Presentation Studio</title>
 
 <style>
 :root{
- --bg:#080d1c;--panel:#111a30;--panel2:#17233d;
- --purple:#8b7cff;--blue:#4f8cff;--text:#f4f5ff;
- --muted:#98a4c2;--border:#ffffff17;--green:#42d6a4;
+ --bg:#080c18;
+ --panel:#10182b;
+ --panel2:#151f35;
+ --blue:#4263ff;
+ --cyan:#25d9e8;
+ --text:#f3f5ff;
+ --muted:#8995ae;
+ --border:rgba(255,255,255,.09);
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}
+
+body{
+ margin:0;
+ font-family:Inter,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ overflow:hidden;
+}
+
+button,input,select{font:inherit}
 button{cursor:pointer}
+
+#app{height:100vh;display:flex;flex-direction:column}
+
+/* HEADER */
+
+header{
+ height:68px;
+ background:#0c1222;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 22px;
+ z-index:20;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+.logo span{color:var(--cyan)}
+
+.header-left,.header-right{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
+.project-name{
+ background:transparent;
+ border:1px solid var(--border);
+ color:white;
+ padding:9px 12px;
+ border-radius:8px;
+ width:190px;
+}
+
+.btn{
+ background:var(--panel2);
+ color:white;
+ border:1px solid var(--border);
+ padding:10px 15px;
+ border-radius:9px;
+ transition:.2s;
+}
+
+.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+
+.primary{
+ background:linear-gradient(120deg,#4263ff,#714bff);
+ border:0;
+ font-weight:700;
+}
+
+.primary:hover{filter:brightness(1.15)}
+
+.status{font-size:12px;color:var(--muted)}
+
+/* MAIN */
+
+.workspace{
+ display:flex;
+ flex:1;
+ min-height:0;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+ width:75px;
+ background:#0c1222;
+ border-right:1px solid var(--border);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ padding:16px 0;
+ gap:12px;
+ z-index:10;
+}
+
+.tool{
+ width:47px;
+ height:47px;
+ border-radius:12px;
+ border:1px solid transparent;
+ background:transparent;
+ color:#aab6ce;
+ font-size:20px;
+}
+
+.tool:hover,.tool.active{
+ background:#1b2a4b;
+ border-color:#4263ff;
+ color:white;
+}
+
+/* SLIDE NAVIGATOR — reorder slides by dragging */
+.slide-navigator{
+ width:176px;flex:0 0 176px;background:#0d1527;border-right:1px solid var(--border);
+ display:flex;flex-direction:column;min-height:0;z-index:9;
+}
+.slide-nav-head{padding:13px 11px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.slide-nav-head strong{font-size:11px;letter-spacing:1px;color:#cbd6ee}
+.slide-nav-head button{border:0;border-radius:7px;background:#26385c;color:#fff;width:27px;height:27px;font-size:18px}
+#slideList{padding:10px;overflow:auto;display:flex;flex-direction:column;gap:9px;min-height:0}
+.slide-thumb{position:relative;border:1px solid rgba(255,255,255,.13);border-radius:9px;padding:7px;background:#15223a;color:#fff;cursor:grab;transition:.15s;user-select:none}
+.slide-thumb:hover{border-color:#6685ff;transform:translateY(-1px)}
+.slide-thumb.active{border:2px solid var(--cyan);padding:6px;background:#1b2b49}
+.slide-thumb.dragging{opacity:.35}
+.slide-thumb.drag-over{outline:2px dashed var(--cyan);outline-offset:2px}
+.slide-thumb-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#aebbd5;margin-bottom:6px}
+.slide-thumb-preview{height:65px;border-radius:5px;padding:7px;overflow:hidden;background:linear-gradient(135deg,#24385e,#111a2e);display:flex;flex-direction:column;justify-content:center}
+.slide-thumb-preview b{font-size:9px;line-height:1.2;max-height:30px;overflow:hidden}
+.slide-thumb-preview span{font-size:7px;line-height:1.2;opacity:.8;margin-top:4px;max-height:20px;overflow:hidden}
+.slide-thumb-title{font-size:10px;color:#dce5fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+.slide-thumb-actions{display:flex;gap:4px;margin-top:6px}
+.slide-thumb-actions button{flex:1;border:0;border-radius:5px;background:#26385c;color:#eaf1ff;padding:4px;font-size:10px}
+.slide-nav-foot{padding:8px 10px;border-top:1px solid var(--border);font-size:10px;color:var(--muted)}
+
+/* CANVAS */
+
+.canvas-area{
+ flex:1;
+ position:relative;
+ overflow:hidden;
+ background-color:#0a1020;
+ background-image:
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:35px 35px;
+ cursor:grab;
+ background-image:radial-gradient(circle at 50% 50%,rgba(34,211,238,.08),transparent 55%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+}
+
+.canvas-area.dragging{cursor:grabbing}
+
+#world{
+ position:absolute;
+ width:1px;
+ height:1px;
+ left:0;
+ top:0;
+ transform-origin:0 0;
+}
+
+.frame{
+ position:absolute;
+ width:850px;
+ height:478px;
+ background:#111d38;
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:7px;
+ overflow:hidden;
+ box-shadow:0 25px 80px rgba(0,0,0,.45);
+ cursor:default;
+}
+
+.frame.prezi-hex{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);border-radius:0}
+.frame.prezi-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0}
+.frame.prezi-oval{border-radius:50% / 34%}
+.frame.prezi-card{border-radius:18px}
+.frame.prezi-steps{clip-path:polygon(0 0,72% 0,72% 18%,82% 18%,82% 36%,92% 36%,92% 54%,100% 54%,100% 100%,0 100%);border-radius:0}
+.frame.selected{
+ outline:2px solid var(--cyan);
+ outline-offset:4px;
+}
+
+/* PREZI-STYLE SPATIAL FRAME SHAPES */
+.frame.prezi-circle{border-radius:50%;}
+.frame.prezi-rounded{border-radius:42px;}
+.frame.prezi-tilt{border-radius:28px;transform:rotate(-2deg);}
+.frame.prezi-wide{border-radius:24px;}
+.frame.prezi-circle .frame-content{padding:16%;}
+.frame.prezi-circle .frame-bg::after{background:radial-gradient(circle,rgba(5,10,24,.42),rgba(5,10,24,.82));}
+#present-frame.prezi-dive{animation:preziDive .95s cubic-bezier(.16,.78,.22,1) both;}
+@keyframes preziDive{0%{opacity:.15;transform:scale(.12) rotate(7deg);filter:blur(12px)}55%{opacity:1;transform:scale(1.08) rotate(-1deg);filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
+
+.frame-bg{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ background:linear-gradient(135deg,#172b52,#10162d,#253c69);
+ background-size:220% 220%;
+ animation:vizoraGradient 16s ease-in-out infinite alternate;
+}
+.frame-bg::after{
+ content:'';
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,rgba(5,10,24,.88),rgba(5,10,24,.48) 58%,rgba(5,10,24,.18));
+ pointer-events:none;
+}
+.frame-bg img.auto-visual{
+ position:absolute;inset:-7%;width:114%;height:114%;object-fit:cover;
+ opacity:.82;animation:vizoraKenBurns 18s ease-in-out infinite alternate;
+}
+.frame-bg{isolation:isolate}
+.frame-bg::after{z-index:1}
+.frame-content{z-index:2}
+#present-frame{background-size:cover!important}
+#present-frame .present-description{white-space:pre-line!important;display:block;max-height:57%;min-height:0;overflow:hidden;overflow-wrap:anywhere;box-sizing:border-box;flex:0 1 auto}
+#present-frame .present-copy{white-space:normal;min-height:0;box-sizing:border-box}
+#present-frame .present-copy h1{max-height:24%;overflow:hidden;overflow-wrap:anywhere;flex:0 1 auto}
+#present-frame .present-side-photo{z-index:3}
+
+#present-frame .present-photo{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.78;animation:vizoraKenBurns 18s ease-in-out infinite alternate;z-index:0}
+#present-frame .present-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,9,22,.88),rgba(4,9,22,.42) 65%,rgba(4,9,22,.18))}
+#present-frame .present-copy{position:absolute;inset:0;z-index:2}
+@keyframes vizoraGradient{
+ 0%{background-position:0% 50%}
+ 100%{background-position:100% 50%}
+}
+@keyframes vizoraKenBurns{
+ from{transform:scale(1) translate3d(-1%,0,0)}
+ to{transform:scale(1.13) translate3d(1%,1%,0)}
+}
+@keyframes vizoraSlideZoom{
+ 0%{opacity:.2;transform:scale(.72)}
+ 65%{opacity:1;transform:scale(1.035)}
+ 100%{opacity:1;transform:scale(1)}
+}
+#present-frame{animation:vizoraSlideZoom .75s cubic-bezier(.2,.75,.25,1)}
+#present-frame.zoom-transition{animation:preziCameraMove 1.05s cubic-bezier(.72,0,.22,1) both}
+@keyframes preziCameraMove{0%{transform:scale(1.12) translate3d(0,2%,0);opacity:1;filter:blur(0)}35%{transform:scale(.22) translate3d(0,0,0);opacity:.25;filter:blur(4px)}48%{transform:scale(.18) translate3d(0,0,0);opacity:.15;filter:blur(6px)}100%{transform:scale(1) translate3d(0,0,0);opacity:1;filter:blur(0)}}
+.present-side-photo{position:absolute;right:7%;top:18%;width:29%;height:64%;object-fit:cover;border-radius:22px;z-index:3;box-shadow:0 18px 55px #0009;border:1px solid #ffffff55}
+.frame-side-photo{position:absolute;right:5%;top:18%;width:30%;height:64%;object-fit:cover;border-radius:20px;z-index:2;border:1px solid #ffffff55;box-shadow:0 12px 35px #0008}
+.frame.has-side-photo .frame-content{padding-right:38%;}
+.frame.prezi-circle .frame-side-photo{width:28%;height:36%;right:15%;top:32%;border-radius:50%}
+#present-frame.shape-steps{clip-path:polygon(0 0,72% 0,72% 18%,82% 18%,82% 36%,92% 36%,92% 54%,100% 54%,100% 100%,0 100%)}
+#present-frame.shape-circle{border-radius:50%}#present-frame.shape-hex{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}#present-frame.shape-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}#present-frame.shape-oval{border-radius:50% / 34%}#present-frame.shape-rounded{border-radius:38px}
+
+
+.frame-content{
+ position:absolute; inset:0; display:flex; flex-direction:column;
+ justify-content:center; padding:65px; z-index:2; min-height:0; box-sizing:border-box;
+}
+/* AUTO-FIT: shrink long slide text instead of clipping it */
+.frame-content .frame-title{flex:0 1 auto;max-height:25%;overflow:hidden;overflow-wrap:anywhere;}
+.frame-content .frame-description{flex:0 1 auto;max-height:58%;min-height:0;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line;box-sizing:border-box;}
+
+.frame h1{
+ font-size:48px;
+ line-height:1.15;
+ margin:0 0 20px;
+ max-width:680px;
+}
+
+.frame p{
+ font-size:21px;
+ line-height:1.6;
+ color:#c6d1e8;
+ max-width:650px;
+}
+
+.frame .tag{
+ color:#40dce8;
+ font-size:13px;
+ letter-spacing:4px;
+ font-weight:bold;
+ margin-bottom:25px;
+}
+
+.frame-number{
+ position:absolute;
+ bottom:20px;
+ right:30px;
+ color:#ffffff70;
+ font-size:13px;
+}
+
+.element{
+ position:absolute;
+ cursor:move;
+ user-select:none;
+ z-index:5;
+}
+
+.element.selected{
+ outline:1px dashed var(--cyan);
+}
+
+.element img{
+ max-width:100%;
+ max-height:100%;
+ pointer-events:none;
+}
+
+/* RIGHT PANEL */
+
+.right-panel{
+ width:275px;
+ background:#0c1222;
+ border-left:1px solid var(--border);
+ padding:20px;
+ overflow-y:auto;
+}
+
+.panel-title{
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ color:#a9b6d0;
+ margin:4px 0 20px;
+}
+
+.group{margin-bottom:24px}
+
+.group label{
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:8px;
+}
+
+.group input,.group textarea,.group select{
+ width:100%;
+ background:#151f35;
+ border:1px solid var(--border);
+ border-radius:8px;
+ color:white;
+ padding:10px;
+ outline:none;
+}
+
+.group textarea{resize:vertical;min-height:90px}
+
+.group input:focus,.group textarea:focus{
+ border-color:var(--cyan);
+}
+
+.row{
+ display:flex;
+ gap:8px;
+}
+
+.row button{flex:1}
+
+.divider{
+ height:1px;
+ background:var(--border);
+ margin:20px 0;
+}
+
+.action-btn{
+ width:100%;
+ margin-bottom:8px;
+ text-align:left;
+}
+
+.hint{
+ font-size:11px;
+ line-height:1.7;
+ color:#77849d;
+}
+
+/* BOTTOM */
+
+.bottom{
+ position:absolute;
+ bottom:18px;
+ left:95px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:8px;
+ border:1px solid var(--border);
+ background:#111a2ddd;
+ backdrop-filter:blur(15px);
+ border-radius:12px;
+ z-index:12;
+}
+
+.bottom button{
+ background:transparent;
+ color:white;
+ border:0;
+ padding:8px 12px;
+ border-radius:7px;
+}
+
+.bottom button:hover{background:#ffffff15}
+
+.zoom-level{
+ color:#aab6ce;
+ font-size:12px;
+ min-width:45px;
+ text-align:center;
+}
+
+.help{
+ position:absolute;
+ bottom:23px;
+ right:300px;
+ font-size:11px;
+ color:#76839b;
+}
+
+/* HOME */
+
+#home{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:
+ radial-gradient(ellipse at 75% 15%,#172d63 0,transparent 38%),
+ radial-gradient(ellipse at 10% 85%,#17204b 0,transparent 38%),
+ #080c18;
+ display:flex;
+ flex-direction:column;
+ overflow:auto;
+}
+
+.home-header{
+ height:80px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+}
+
+.hero{
+ max-width:1100px;
+ width:90%;
+ margin:75px auto 45px;
+}
+
+.hero h1{
+ font-size:clamp(42px,7vw,78px);
+ line-height:1.05;
+ margin:15px 0;
+ letter-spacing:-3px;
+}
+
+.gradient{
+ background:linear-gradient(90deg,#39d8ed,#6377ff,#a77aff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero p{
+ color:#9ba9c4;
+ font-size:17px;
+ line-height:1.8;
+ max-width:650px;
+}
+
+.create-box{
+ background:#111b30;
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:22px;
+ margin-top:35px;
+ max-width:850px;
+ box-shadow:0 25px 80px #0005;
+}
+
+.create-box textarea{
+ width:100%;
+ min-height:115px;
+ background:transparent;
+ color:white;
+ border:0;
+ outline:0;
+ resize:vertical;
+ font-size:16px;
+}
+ /* HOME — CONTINUED */
+
+.home-features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+ max-width:1100px;
+ width:90%;
+ margin:25px auto 60px;
+}
+
+.feature{
+ background:#111b30;
+ border:1px solid var(--border);
+ padding:22px;
+ border-radius:14px;
+}
+
+.feature-icon{
+ font-size:27px;
+ margin-bottom:15px;
+}
+
+.feature h3{
+ margin:0 0 10px;
+ font-size:16px;
+}
+
+.feature p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+}
+
+.home-footer{
+ padding:25px;
+ text-align:center;
+ color:#64718b;
+ font-size:12px;
+ border-top:1px solid var(--border);
+}
+
+/* PROJECTS PAGE */
+
+#projectsPage{
+ position:fixed;
+ inset:0;
+ z-index:90;
+ background:#080c18;
+ display:none;
+ overflow:auto;
+}
+
+.projects-header{
+ height:75px;
+ padding:0 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+}
+
+.projects-container{
+ max-width:1100px;
+ margin:45px auto;
+ width:90%;
+}
+
+.projects-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+ gap:18px;
+ margin-top:25px;
+}
+
+.project-card{
+ background:#111b30;
+ border:1px solid var(--border);
+ border-radius:14px;
+ overflow:hidden;
+ transition:.2s;
+}
+
+.project-card:hover{
+ transform:translateY(-4px);
+ border-color:var(--cyan);
+}
+
+.project-cover{
+ height:130px;
+ background:linear-gradient(135deg,#1b3d75,#513a87);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:35px;
+}
+
+.project-info{
+ padding:15px;
+}
+
+.project-info h3{
+ margin:0 0 8px;
+ font-size:15px;
+}
+
+.project-info p{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.project-actions{
+ display:flex;
+ gap:7px;
+ margin-top:13px;
+}
+
+.project-actions button{
+ flex:1;
+ font-size:11px;
+ padding:8px;
+}
+
+/* MODALS */
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:200;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.modal-box{
+ width:min(500px,100%);
+ background:#111b30;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:25px;
+ box-shadow:0 25px 80px #0009;
+}
+
+.modal-box h2{
+ margin-top:0;
+}
+
+.modal-box p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+}
+
+.modal-actions{
+ display:flex;
+ justify-content:flex-end;
+ gap:10px;
+ margin-top:20px;
+}
+
+/* GENERATION OVERLAY */
+
+#loadingOverlay{
+ position:fixed;
+ inset:0;
+ background:#050a16ee;
+ z-index:300;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+}
+
+.loader{
+ width:55px;
+ height:55px;
+ border:4px solid #263451;
+ border-top-color:var(--cyan);
+ border-radius:50%;
+ animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+.loading-title{
+ font-size:20px;
+ font-weight:800;
+ margin-top:22px;
+}
+
+.loading-message{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:10px;
+ max-width:350px;
+ line-height:1.7;
+}
+
+.progress-track{
+ width:min(330px,80vw);
+ height:6px;
+ background:#25314b;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:25px;
+}
+
+.progress-bar{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#4263ff,#25d9e8);
+ transition:width .3s;
+}
+
+/* TOAST */
+
+#toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%) translateY(100px);
+ background:#1b2b49;
+ color:white;
+ padding:13px 20px;
+ border:1px solid #ffffff20;
+ border-radius:10px;
+ z-index:500;
+ font-size:13px;
+ transition:.3s;
+ box-shadow:0 10px 35px #0007;
+}
+
+#toast.show{
+ transform:translateX(-50%) translateY(0);
+}
+
+/* PRESENTATION MODE */
+
+#presentationMode{
+ position:fixed;
+ inset:0;
+ background:#050914;
+ z-index:400;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+
+.present-stage{
+ position:relative;
+ width:min(100vw,177.78vh);
+ height:min(100vh,56.25vw);
+ background:#101a35;
+ overflow:hidden;
+}
+
+#present-frame{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ background:#111d38;
+ overflow:hidden;
+}
+
+#present-frame .present-copy{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ padding:8%;
+ color:white;
+}
+
+#present-frame .present-copy h1{
+ font-size:clamp(25px,4vw,58px);
+ line-height:1.12;
+ margin:0 0 22px;
+ max-width:90%;
+}
+
+#present-frame .present-description{
+ font-size:clamp(15px,1.8vw,25px);
+ line-height:1.55;
+ color:#e0e9fa;
+ max-width:92%;
+ white-space:pre-line;
+}
+
+.present-tag{
+ color:#40dce8;
+ font-size:clamp(10px,1vw,15px);
+ letter-spacing:4px;
+ margin-bottom:20px;
+ font-weight:bold;
+}
+
+.present-number{
+ position:absolute;
+ bottom:25px;
+ right:35px;
+ color:#ffffff88;
+ font-size:13px;
+}
+
+.present-controls{
+ position:absolute;
+ bottom:20px;
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:9px 15px;
+ background:#111b30dd;
+ border:1px solid var(--border);
+ border-radius:12px;
+ z-index:20;
+ backdrop-filter:blur(15px);
+}
+
+.present-controls button{
+ border:0;
+ background:transparent;
+ color:white;
+ padding:9px 13px;
+ border-radius:7px;
+}
+
+.present-controls button:hover{
+ background:#ffffff18;
+}
+
+.present-counter{
+ color:#b8c6df;
+ font-size:12px;
+ min-width:55px;
+ text-align:center;
+}
+
+.close-present{
+ position:absolute;
+ top:20px;
+ right:22px;
+ z-index:25;
+ background:#111b30cc;
+ color:white;
+ border:1px solid var(--border);
+ padding:10px 15px;
+ border-radius:9px;
+}
+
+.present-help{
+ position:absolute;
+ top:23px;
+ left:25px;
+ color:#ffffff88;
+ font-size:11px;
+ z-index:20;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+ .right-panel{width:230px}
+ .slide-navigator{width:135px;flex-basis:135px}
+ .frame{width:700px;height:394px}
+ .frame-content{padding:40px}
+ .frame h1{font-size:38px}
+ .frame p{font-size:17px}
+}
+
+@media(max-width:700px){
+ header{padding:0 10px;height:58px}
+ .logo{font-size:18px}
+ .project-name{display:none}
+ .sidebar{width:48px}
+ .tool{width:38px;height:38px;font-size:16px}
+ .slide-navigator{width:100px;flex-basis:100px}
+ .right-panel{display:none}
+ .bottom{left:55px;bottom:10px}
+ .help{display:none}
+ .home-features{grid-template-columns:1fr}
+ .hero{margin-top:45px}
+ .hero h1{letter-spacing:-1px}
+ .frame{width:500px;height:281px}
+ .frame-content{padding:25px}
+ .frame h1{font-size:27px}
+ .frame p{font-size:14px}
+}
+
+@media(max-width:430px){
+ .slide-navigator{width:82px;flex-basis:82px}
+ .slide-thumb-preview{height:45px}
+ .slide-thumb-title{font-size:8px}
+ .frame{width:400px;height:225px}
+ .frame-content{padding:18px}
+ .frame h1{font-size:23px}
+ .frame p{font-size:12px}
+}
+
+/* EDITOR UTILITIES */
+
 .hidden{display:none!important}
-button:disabled{opacity:.5;cursor:not-allowed}
-.auth-page{min-height:100vh;display:grid;place-items:center;padding:20px;
- background:radial-gradient(ellipse at 50% 0%,#5543a744,transparent 55%),var(--bg)}
-.auth-card{width:min(430px,100%);background:var(--panel);
- border:1px solid var(--border);border-radius:24px;padding:32px}
-.logo{font-size:28px;font-weight:900;letter-spacing:3px}
-.logo span{color:var(--purple)}
-.subtitle{color:var(--muted);line-height:1.6}
-input,textarea,select{width:100%;background:#080f21;color:white;
- border:1px solid var(--border);border-radius:11px;padding:13px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--purple)}
-label{display:block;font-size:13px;color:#c4cbe0;margin:16px 0 7px}
-.btn{border:0;border-radius:11px;padding:12px 17px;color:white;
- background:linear-gradient(110deg,var(--purple),var(--blue));font-weight:750}
-.btn.secondary{background:#263451}
-.btn.danger{background:#7c344c}
-.btn.small{padding:8px 11px;font-size:12px}
-.auth-card .btn{width:100%;margin-top:20px}
-.error{color:#ff9292;font-size:13px;margin-top:12px}
-.app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0d1427;border-right:1px solid var(--border);
- padding:24px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
-.sidebar .logo{padding:8px 10px 28px}
-.nav-btn{border:0;background:transparent;color:#aeb9d4;text-align:left;
- padding:13px;border-radius:11px}
-.nav-btn:hover,.nav-btn.active{background:#242b4a;color:white}
-.sidebar-bottom{margin-top:auto}
-.main{flex:1;min-width:0;padding:28px}
-.topbar{display:flex;justify-content:space-between;align-items:center;
- gap:12px;margin-bottom:28px;flex-wrap:wrap}
-h1{font-size:27px;margin:0 0 8px}
-.muted{color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--border);
- border-radius:18px;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.project-card{cursor:pointer;transition:.2s}
-.project-card:hover{transform:translateY(-3px);border-color:#8b7cff88}
-.project-card h3{margin:5px 0 10px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.form-grid .full{grid-column:1/-1}
-textarea{min-height:125px;resize:vertical;line-height:1.6}
-.page{display:none}.page.active{display:block}
-.editor-layout{display:grid;grid-template-columns:260px minmax(0,1fr);
- gap:18px;align-items:start}
-.slide-list{display:flex;flex-direction:column;gap:8px}
-.slide-item{padding:13px;background:#101a30;border:1px solid var(--border);
- border-radius:10px;cursor:pointer;text-align:left;color:white}
-.slide-item.active{border-color:var(--purple);background:#28264b}
-.editor-workspace{min-width:0}
-.slide-canvas{min-height:440px;border-radius:18px;padding:38px;
- background:linear-gradient(130deg,#101a34,#25234c);
- border:1px solid var(--border);display:flex;flex-direction:column;
- justify-content:center;background-size:cover;background-position:center}
-.slide-canvas h2{font-size:clamp(27px,4vw,46px);margin:0 0 22px}
-.slide-canvas textarea{background:#071126aa;border:1px solid #ffffff33;
- font-size:18px;min-height:160px}
-.slide-canvas input{font-size:25px;font-weight:800;background:#071126aa}
-.editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
-.chat-box{margin-top:18px}
-.chat-messages{height:190px;overflow:auto;display:flex;flex-direction:column;
- gap:8px;margin:12px 0}
-.ai-chat-msg{padding:10px 13px;border-radius:12px;background:#1c2944;
- max-width:90%;line-height:1.5;white-space:pre-wrap}
-.ai-chat-msg.user{align-self:flex-end;background:#39346c}
-.ai-chat-msg.status{color:#a99aff}
-.chat-form{display:flex;gap:8px}
-.chat-form input{flex:1;min-width:0}
-.presentation{position:fixed;inset:0;z-index:20;background:#070b18;
- display:none;overflow:auto}
-.presentation.active{display:block}
-.present-top{display:flex;justify-content:space-between;align-items:center;
- padding:17px 24px;border-bottom:1px solid var(--border)}
-.present-slide{min-height:calc(100vh - 80px);padding:9vh 10vw;
- display:flex;flex-direction:column;justify-content:center;
- background-size:cover;background-position:center}
-.present-slide h1{font-size:clamp(36px,6vw,76px);max-width:1000px}
-.present-slide p{font-size:clamp(18px,2.2vw,27px);line-height:1.65;
- max-width:1000px;white-space:pre-wrap}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
- z-index:50;background:#263451;padding:13px 20px;border-radius:12px;
- box-shadow:0 10px 35px #0008;max-width:90%;text-align:center}
-.progress{height:5px;background:#ffffff17;border-radius:9px;overflow:hidden;margin-top:15px}
-.progress div{height:100%;width:0;background:var(--purple);transition:.3s}
-@media(max-width:850px){
- .sidebar{width:70px;padding:15px 8px}
- .sidebar .logo{font-size:0;padding:8px}
- .sidebar .logo:after{content:"V";font-size:24px}
- .nav-btn{font-size:0;text-align:center;padding:14px 5px}
- .nav-btn span{font-size:19px}
- .editor-layout{grid-template-columns:1fr}
- .slide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .main{padding:18px}
+
+button:disabled{
+ opacity:.45;
+ cursor:not-allowed;
 }
-@media(max-width:560px){
- .form-grid{grid-template-columns:1fr}
- .form-grid .full{grid-column:auto}
- .slide-canvas{padding:20px;min-height:390px}
- .chat-form{flex-direction:column}
+
+input[type="range"]{
+ accent-color:var(--cyan);
 }
+
+::selection{
+ background:#4263ff88;
+ color:white;
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- AUTH -->
-<section id="authPage" class="auth-page">
- <div class="auth-card">
-  <div class="logo">VIZO<span>RA</span></div>
-  <p class="subtitle">AI Presentation Studio<br>Create presentations with artificial intelligence.</p>
-  <div id="loginForm">
-   <label>Email</label>
-   <input id="loginEmail" type="email" placeholder="Your email">
-   <label>Password</label>
-   <input id="loginPassword" type="password" placeholder="Your password">
-   <button class="btn" onclick="login()">Sign In</button>
-   <p class="muted" style="text-align:center;font-size:13px">
-    Don't have an account?
-    <a href="#" onclick="toggleAuth(true);return false" style="color:#a99aff">Create account</a>
-   </p>
-  </div>
-  <div id="signupForm" class="hidden">
-   <label>Full name</label>
-   <input id="signupName" placeholder="Your name">
-   <label>Email</label>
-   <input id="signupEmail" type="email" placeholder="Your email">
-   <label>Password</label>
-   <input id="signupPassword" type="password" placeholder="At least 6 characters">
-   <button class="btn" onclick="signup()">Create Account</button>
-   <p class="muted" style="text-align:center;font-size:13px">
-    Already registered?
-    <a href="#" onclick="toggleAuth(false);return false" style="color:#a99aff">Sign in</a>
-   </p>
-  </div>
-  <div id="authError" class="error"></div>
- </div>
-</section>
+<div id="app">
 
-<!-- APP -->
-<div id="app" class="app hidden">
+<header>
+ <div class="header-left">
+  <div class="logo">VIZ<span>ORA</span></div>
+  <input class="project-name" id="projectName" value="Untitled Presentation" aria-label="Project name">
+ </div>
+
+ <div class="header-right">
+  <span class="status" id="saveStatus">All changes saved</span>
+  <button class="btn" onclick="goHome()">Home</button>
+  <button class="btn" onclick="saveProject()">Save</button>
+  <button class="btn primary" onclick="startPresentation()">▶ Present</button>
+ </div>
+</header>
+
+<div class="workspace">
+
  <aside class="sidebar">
-  <div class="logo">VIZO<span>RA</span></div>
-  <button class="nav-btn active" onclick="showPage('dashboard')"><span>⌂</span> Dashboard</button>
-  <button class="nav-btn" onclick="showPage('create')"><span>✦</span> Create presentation</button>
-  <button class="nav-btn" onclick="showPage('dashboard')"><span>▤</span> My projects</button>
-  <div class="sidebar-bottom">
-   <button class="nav-btn" onclick="logout()"><span>⇥</span> Sign out</button>
+  <button class="tool active" title="Select" onclick="setTool('select',this)">↖</button>
+  <button class="tool" title="Text" onclick="addTextElement()">T</button>
+  <button class="tool" title="Image" onclick="document.getElementById('imageUpload').click()">▧</button>
+  <button class="tool" title="Zoom In" onclick="zoomCanvas(1.2)">＋</button>
+  <button class="tool" title="Zoom Out" onclick="zoomCanvas(.8)">－</button>
+  <button class="tool" title="Fit" onclick="fitCanvas()">⌗</button>
+  <button class="tool" title="Projects" onclick="showProjects()">▤</button>
+ </aside>
+
+ <aside class="slide-navigator">
+  <div class="slide-nav-head">
+   <strong>SLIDES</strong>
+   <button onclick="addBlankSlide()" title="Add slide">+</button>
+  </div>
+
+  <div id="slideList"></div>
+
+  <div class="slide-nav-foot">
+   Drag slides to reorder
   </div>
  </aside>
 
- <main class="main">
-  <section id="dashboard" class="page active">
-   <div class="topbar">
-    <div><h1>My Workspace</h1><div class="muted">Your presentations, all in one place.</div></div>
-    <button class="btn" onclick="showPage('create')">＋ New Presentation</button>
-   </div>
-   <div id="projectsGrid" class="grid"></div>
-   <div id="emptyProjects" class="card muted hidden">No projects yet. Create your first presentation.</div>
-  </section>
+ <main class="canvas-area" id="canvasArea">
+  <div id="world"></div>
 
-  <section id="create" class="page">
-   <div class="topbar"><div><h1>Create Presentation</h1>
-    <div class="muted">Describe your idea and let VIZORA build your presentation.</div>
-   </div></div>
-   <div class="card">
-    <label>Presentation topic and instructions</label>
-    <textarea id="promptInput" placeholder="Example: Create a presentation about Artificial Intelligence in Business. Explain the main uses, benefits, challenges, and future..."></textarea>
-    <div class="form-grid">
-     <div>
-      <label>Number of slides</label>
-      <input id="slideCount" type="number" min="2" max="40" value="10">
-     </div>
-     <div>
-      <label>Language</label>
-      <select id="languageSelect">
-       <option>English</option><option>Arabic</option>
-      </select>
-     </div>
-     <div>
-      <label>Design style</label>
-      <select id="styleSelect">
-       <option value="professional">Professional</option>
-       <option value="cinematic">Cinematic</option>
-       <option value="modern">Modern</option>
-       <option value="creative">Creative</option>
-       <option value="minimal">Minimal</option>
-      </select>
-     </div>
-     <div>
-      <label>Content detail</label>
-      <select id="detailSelect">
-       <option value="simple">Simple and easy</option>
-       <option value="balanced" selected>Balanced</option>
-       <option value="detailed">Detailed</option>
-      </select>
-     </div>
-    </div>
-    <button id="generateButton" class="btn" style="margin-top:20px" onclick="generatePresentation()">✦ Generate Presentation</button>
-    <div id="generationStatus" class="muted" style="margin-top:14px"></div>
-    <div class="progress"><div id="progressBar"></div></div>
-   </div>
-  </section>
+  <div class="bottom">
+   <button onclick="zoomCanvas(.8)">−</button>
+   <span class="zoom-level" id="zoomLabel">100%</span>
+   <button onclick="zoomCanvas(1.2)">+</button>
+   <button onclick="fitCanvas()">Fit</button>
+  </div>
 
-  <section id="editor" class="page">
-   <div class="topbar">
-    <div><h1 id="editorProjectTitle">Presentation Editor</h1>
-     <div class="muted">Edit your slides and prepare your presentation.</div>
-    </div>
-    <button class="btn secondary" onclick="showPage('dashboard')">← Projects</button>
-   </div>
-   <div class="editor-layout">
-    <div class="card">
-     <h3>Slides</h3>
-     <div id="slideList" class="slide-list"></div>
-    </div>
-    <div class="editor-workspace">
-     <div class="card">
-      <div class="slide-canvas" id="slideCanvas">
-       <input id="slideTitle" placeholder="Slide title" oninput="editCurrentSlide('title',this.value)">
-       <textarea id="slideBody" placeholder="Slide content" oninput="editCurrentSlide('body',this.value)"></textarea>
-      </div>
-      <div class="editor-actions">
-       <button class="btn secondary small" onclick="saveProject()">Save changes</button>
-       <button class="btn secondary small" onclick="addSlide()">＋ Add slide</button>
-       <button class="btn danger small" onclick="deleteSlide()">Delete slide</button>
-       <button class="btn small" onclick="openPresentation()">▶ Present</button>
-      </div>
-      <div class="editor-actions">
-       <button class="btn secondary small" onclick="exportPowerPoint()">PowerPoint</button>
-       <button class="btn secondary small" onclick="exportPDF()">PDF</button>
-       <button class="btn secondary small" onclick="exportHTML()">HTML</button>
-      </div>
-     </div>
-     <div class="card chat-box">
-      <h3>✦ VIZORA AI Editor</h3>
-      <div class="muted">Ask AI to improve or change your presentation.</div>
-      <div id="chatMessages" class="chat-messages">
-       <div class="ai-chat-msg">Hello! Tell me what you want to change in your presentation.</div>
-      </div>
-      <form class="chat-form" onsubmit="sendAIEdit(event)">
-       <input id="aiEditInput" placeholder="Example: Make the text simpler...">
-       <button id="aiEditSend" class="btn">Send ↑</button>
-      </form>
-     </div>
-    </div>
-   </div>
-  </section>
+  <div class="help">
+   Drag to move canvas · Select a slide to edit
+  </div>
  </main>
+
+ <aside class="right-panel">
+  <div class="panel-title">SLIDE SETTINGS</div>
+
+  <div class="group">
+   <label>Slide title</label>
+   <input id="editTitle" placeholder="Enter slide title" oninput="updateSelectedSlide()">
+  </div>
+
+  <div class="group">
+   <label>Slide explanation</label>
+   <textarea id="editDescription" placeholder="Write your explanation..." oninput="updateSelectedSlide()"></textarea>
+  </div>
+
+  <div class="group">
+   <label>Image search / visual description</label>
+   <input id="editVisual" placeholder="Describe the background image" oninput="updateSelectedSlide()">
+  </div>
+
+  <div class="group">
+   <label>Background image URL</label>
+   <input id="editImage" placeholder="https://..." oninput="updateSelectedSlide()">
+  </div>
+
+  <div class="group">
+   <label>Slide layout</label>
+   <select id="editShape" onchange="updateSelectedSlide()">
+    <option value="normal">Normal</option>
+    <option value="prezi-circle">Circle</option>
+    <option value="prezi-hex">Hexagon</option>
+    <option value="prezi-diamond">Diamond</option>
+    <option value="prezi-oval">Oval</option>
+    <option value="prezi-steps">Staircase</option>
+    <option value="prezi-rounded">Rounded</option>
+   </select>
+  </div>
+
+  <div class="group">
+   <label>Text size</label>
+   <input id="editFontSize" type="range" min="14" max="54" value="48" oninput="updateSelectedSlide()">
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="panel-title">AI EDITOR</div>
+
+  <div class="group">
+   <label>Describe the changes you want</label>
+   <textarea id="aiEditPrompt" placeholder="Example: Make the explanation clearer, add examples, or improve the design..."></textarea>
+  </div>
+
+  <button class="btn primary action-btn" onclick="applyAIEdit()">✦ Apply AI Edit</button>
+
+  <div class="divider"></div>
+
+  <button class="btn action-btn" onclick="duplicateSlide()">Duplicate slide</button>
+  <button class="btn action-btn" onclick="deleteSlide()">Delete slide</button>
+  <button class="btn action-btn" onclick="addBlankSlide()">Add new slide</button>
+
+  <div class="divider"></div>
+
+  <div class="hint">
+   Tip: Select any slide from the left panel to edit its title, explanation, image, and layout.
+  </div>
+ </aside>
+
+</div>
 </div>
 
-<!-- PRESENTATION VIEW -->
-<div id="presentScreen" class="presentation">
- <div class="present-top">
-  <strong id="presentName">VIZORA PRESENTATION</strong>
-  <div style="display:flex;gap:8px">
-   <button class="btn secondary small" onclick="previousPresentation()">←</button>
-   <span id="presentCounter" style="padding:9px;color:#c4cbe0"></span>
-   <button class="btn secondary small" onclick="nextPresentation()">→</button>
-   <button class="btn danger small" onclick="closePresentation()">✕</button>
+<!-- HOME PAGE -->
+
+<section id="home">
+ <div class="home-header">
+  <div class="logo">VIZ<span>ORA</span></div>
+  <button class="btn" onclick="showProjects()">My Projects</button>
+ </div>
+
+ <div class="hero">
+  <div class="gradient" style="font-weight:800;letter-spacing:3px;font-size:12px">
+   AI PRESENTATION STUDIO
+  </div>
+
+  <h1>Ideas become<br><span class="gradient">experiences.</span></h1>
+
+  <p>
+   Create cinematic, interactive presentations with AI.
+   Turn your ideas into beautiful visual journeys using
+   Prezi-inspired zoom transitions and intelligent layouts.
+  </p>
+
+  <div class="create-box">
+   <textarea id="mainPrompt" placeholder="Describe the presentation you want to create..."></textarea>
+
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:15px">
+    <div style="display:flex;gap:10px;align-items:center">
+     <select id="languageSelect" class="btn">
+      <option value="English">English</option>
+      <option value="Arabic">Arabic</option>
+     </select>
+
+     <select id="styleSelect" class="btn">
+      <option value="professional">Professional</option>
+      <option value="cinematic">Cinematic</option>
+      <option value="modern">Modern</option>
+      <option value="academic">Academic</option>
+      <option value="creative">Creative</option>
+      <option value="futuristic">Futuristic</option>
+     </select>
+    </div>
+
+    <button class="btn primary" onclick="generatePresentation()">
+     ✦ Generate Presentation
+    </button>
+   </div>
   </div>
  </div>
- <div id="presentSlide" class="present-slide"></div>
+
+ <div class="home-features">
+  <div class="feature">
+   <div class="feature-icon">✦</div>
+   <h3>AI Generation</h3>
+   <p>Turn a topic or idea into organized presentation slides.</p>
+  </div>
+
+  <div class="feature">
+   <div class="feature-icon">◎</div>
+   <h3>Zoom Experience</h3>
+   <p>Explore your ideas through cinematic zoom transitions.</p>
+  </div>
+
+  <div class="feature">
+   <div class="feature-icon">▧</div>
+   <h3>Visual Storytelling</h3>
+   <p>Use topic-related images and animated backgrounds.</p>
+  </div>
+ </div>
+
+ <div class="home-footer">
+  VIZORA AI Presentation Studio
+ </div>
+</section>
+
+<!-- PROJECTS PAGE -->
+
+<section id="projectsPage">
+ <div class="projects-header">
+  <div class="logo">VIZ<span>ORA</span></div>
+  <button class="btn" onclick="closeProjects()">Back to Editor</button>
+ </div>
+
+ <div class="projects-container">
+  <h1>My Projects</h1>
+  <p style="color:var(--muted)">Your saved presentations.</p>
+  <div class="projects-grid" id="projectsGrid"></div>
+ </div>
+</section>
+
+<!-- LOADING -->
+
+<div id="loadingOverlay">
+ <div class="loader"></div>
+ <div class="loading-title">Creating your presentation</div>
+ <div class="loading-message" id="loadingMessage">Preparing your ideas...</div>
+ <div class="progress-track">
+  <div class="progress-bar" id="progressBar"></div>
+ </div>
 </div>
 
-<div id="toast" class="toast hidden"></div>
+<!-- TOAST -->
 
+<div id="toast"></div>
+
+<!-- IMAGE UPLOAD -->
+
+<input type="file" id="imageUpload" accept="image/*" class="hidden" onchange="uploadSlideImage(event)">
+
+<!-- PRESENTATION MODE -->
+
+<div id="presentationMode">
+ <div class="present-stage">
+  <div id="present-frame"></div>
+ </div>
+
+ <div class="present-help">
+  Use ← → keys to navigate
+ </div>
+
+ <button class="close-present" onclick="stopPresentation()">✕ Exit</button>
+
+ <div class="present-controls">
+  <button onclick="previousPresentationSlide()">←</button>
+  <span class="present-counter" id="presentCounter">1 / 1</span>
+  <button onclick="nextPresentationSlide()">→</button>
+  <button onclick="toggleFullscreen()">⛶</button>
+ </div>
+</div>
 <script>
-/* ==============================================
-   VIZORA CONFIGURATION
-============================================== */
+/* =========================================
+   VIZORA — APPLICATION CORE
+========================================= */
 
-const SUPABASE_URL = "https://xwvzsuxquamvoksqzaeh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_spV4WXAQdQEIOOncZW6z4A_BOGqlFVy";
-const AI_FUNCTION = SUPABASE_URL + "/functions/v1/generate-presentation";
+/* SUPABASE CONFIGURATION */
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL =
+ "https://kmrklsltwpfiblmpkrli.supabase.co";
 
-let currentUser=null;
-let currentProject=null;
-let slides=[];
-let currentSlideIndex=0;
-let presentIndex=0;
-let busy=false;
+const SUPABASE_FUNCTION =
+ SUPABASE_URL + "/functions/v1/generate-presentation";
 
-/* ==============================================
-   BASIC HELPERS
-============================================== */
+/*
+  لا تضع مفاتيح AI هنا.
+  مفاتيح Groq وOpenRouter تظل داخل Supabase Secrets.
+*/
+
+const SUPABASE_ANON_KEY =
+ "PUT_YOUR_SUPABASE_ANON_KEY_HERE";
+
+/* APP STATE */
+
+let slides = [];
+let selectedSlideIndex = 0;
+let canvasZoom = 0.65;
+let canvasX = 0;
+let canvasY = 0;
+let currentTool = "select";
+let presentationIndex = 0;
+let draggedSlideIndex = null;
+let usedImageUrls = new Set();
+
+let projectId = null;
+let isGenerating = false;
+
+/* HELPERS */
 
 const $ = id => document.getElementById(id);
 
-function notify(message){
- const box=$("toast");
- box.textContent=message;
- box.classList.remove("hidden");
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>box.classList.add("hidden"),3500);
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function showToast(message){
+ const toast=$("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>{
+  toast.classList.remove("show");
+ },3000);
 }
 
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $(id).classList.add("active");
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
- if(id==="dashboard")loadProjects();
+function setLoading(show,message="Preparing your presentation...",progress=0){
+ $("loadingOverlay").style.display=show?"flex":"none";
+ $("loadingMessage").textContent=message;
+ $("progressBar").style.width=progress+"%";
 }
 
-function toggleAuth(signupMode){
- $("loginForm").classList.toggle("hidden",signupMode);
- $("signupForm").classList.toggle("hidden",!signupMode);
- $("authError").textContent="";
+function setSaveStatus(message){
+ $("saveStatus").textContent=message;
 }
 
-/* ==============================================
-   AUTHENTICATION
-============================================== */
+/* API REQUEST */
 
-async function login(){
- try{
-  $("authError").textContent="";
-  const email=$("loginEmail").value.trim();
-  const password=$("loginPassword").value;
-  if(!email||!password)throw new Error("Enter your email and password.");
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  currentUser=data.user;
-  await enterApp();
- }catch(e){$("authError").textContent=e.message;}
-}
-
-async function signup(){
- try{
-  $("authError").textContent="";
-  const email=$("signupEmail").value.trim();
-  const password=$("signupPassword").value;
-  const name=$("signupName").value.trim();
-  if(!email||!password)throw new Error("Enter your email and password.");
-  if(password.length<6)throw new Error("Password must be at least 6 characters.");
-  const {data,error}=await db.auth.signUp({
-   email,password,options:{data:{full_name:name}}
-  });
-  if(error)throw error;
-  if(data.session){
-   currentUser=data.user;await enterApp();
-  }else{
-   $("authError").textContent="Account created. Check your email to confirm, then sign in.";
-  }
- }catch(e){$("authError").textContent=e.message;}
-}
-
-async function logout(){
- await db.auth.signOut();
- currentUser=null;currentProject=null;slides=[];
- $("app").classList.add("hidden");
- $("authPage").classList.remove("hidden");
-}
-
-async function checkSession(){
- const {data,error}=await db.auth.getSession();
- if(error)return;
- if(data.session){
-  currentUser=data.session.user;
-  await enterApp();
- }
-}
-
-async function enterApp(){
- $("authPage").classList.add("hidden");
- $("app").classList.remove("hidden");
- showPage("dashboard");
-}
-
-/* ==============================================
-   PROJECTS
-============================================== */
-
-async function loadProjects(){
- if(!currentUser)return;
- const grid=$("projectsGrid");
- grid.innerHTML="<div class='muted'>Loading projects...</div>";
- try{
-  const {data,error}=await db.from("projects")
-   .select("*").eq("user_id",currentUser.id)
-   .order("created_at",{ascending:false});
-  if(error)throw error;
-  grid.innerHTML="";
-  $("emptyProjects").classList.toggle("hidden",!!data?.length);
-  (data||[]).forEach(project=>{
-   const card=document.createElement("div");
-   card.className="card project-card";
-   card.innerHTML=`
-    <div style="color:#a99aff;font-size:12px">VIZORA PROJECT</div>
-    <h3>${escapeHTML(project.title)}</h3>
-    <p class="muted">${escapeHTML(project.description||"AI presentation")}</p>
-    <button class="btn secondary small">Open project →</button>`;
-   card.onclick=()=>openProject(project.id);
-   grid.appendChild(card);
-  });
- }catch(e){
-  grid.innerHTML="<div class='error'>"+escapeHTML(e.message)+"</div>";
- }
-}
-
-async function createProject(info){
- const {data,error}=await db.from("projects").insert({
-  user_id:currentUser.id,
-  title:info.title,
-  description:info.description,
-  style:info.style,
-  network_layout:"radial",
-  presentation_settings:{language:info.language}
- }).select().single();
- if(error)throw error;
- return data;
-}
-
-async function openProject(id){
- try{
-  const {data:project,error}=await db.from("projects")
-   .select("*").eq("id",id).single();
-  if(error)throw error;
-  const {data:slideRows,error:slideError}=await db.from("slides")
-   .select("*").eq("project_id",id).order("position");
-  if(slideError)throw slideError;
-  currentProject=project;
-  slides=slideRows||[];
-  currentSlideIndex=0;
-  $("editorProjectTitle").textContent=project.title;
-  renderEditor();
-  showPage("editor");
- }catch(e){notify("Could not open project: "+e.message);}
-}
-
-async function saveProject(){
- if(!currentProject)return;
- try{
-  for(let i=0;i<slides.length;i++){
-   const s=slides[i];
-   const row={
-    project_id:currentProject.id,
-    title:s.title||"",
-    body:s.body||"",
-    position:i,
-    section:s.section||"",
-    network:s.network||{},
-    design:s.design||{},
-    objects:Array.isArray(s.objects)?s.objects:[]
-   };
-   if(s.id){
-    const {error}=await db.from("slides").update(row).eq("id",s.id);
-    if(error)throw error;
-   }else{
-    const {data,error}=await db.from("slides").insert(row).select().single();
-    if(error)throw error;
-    s.id=data.id;
-   }
-  }
-  notify("Changes saved.");
- }catch(e){notify("Save failed: "+e.message);}
-}
-
-/* ==============================================
-   AI REQUEST
-============================================== */
-
-async function callAI(payload){
- const {data:sessionData,error:sessionError}=await db.auth.getSession();
- if(sessionError)throw sessionError;
- const token=sessionData.session?.access_token;
- if(!token)throw new Error("Your session expired. Please sign in again.");
-
- const response=await fetch(AI_FUNCTION,{
+async function callPresentationAPI(payload){
+ const response=await fetch(SUPABASE_FUNCTION,{
   method:"POST",
   headers:{
    "Content-Type":"application/json",
-   "Authorization":"Bearer "+token,
-   "apikey":SUPABASE_KEY
+   "apikey":SUPABASE_ANON_KEY,
+   "Authorization":"Bearer "+SUPABASE_ANON_KEY
   },
   body:JSON.stringify(payload)
  });
 
  const raw=await response.text();
- let result;
- try{result=JSON.parse(raw);}
- catch{throw new Error("AI server returned an invalid response: "+raw.slice(0,250));}
- if(!response.ok)throw new Error(result.error||result.message||"AI server error "+response.status);
- return result;
+
+ let data;
+
+ try{
+  data=JSON.parse(raw);
+ }catch(error){
+  throw new Error(
+   "The AI server returned an invalid response: "+
+   raw.slice(0,250)
+  );
+ }
+
+ if(!response.ok || data.success===false){
+  throw new Error(
+   data.error ||
+   data.message ||
+   "AI request failed with status "+response.status
+  );
+ }
+
+ return data;
 }
 
-function extractSlides(result){
- const p=result.presentation||result.result||result.data||result;
+/* TEXT HELPERS */
+
+function normalizeText(value){
+ if(Array.isArray(value)){
+  return value.map(item=>{
+   if(typeof item==="string")return item;
+   return item.text||item.content||"";
+  }).join("\n");
+ }
+
+ if(typeof value==="object" && value!==null){
+  return value.text||value.content||JSON.stringify(value);
+ }
+
+ return String(value||"");
+}
+
+function normalizeSlide(slide,index){
  return {
-  presentation:p,
-  slides:Array.isArray(p.slides)?p.slides:
-   (Array.isArray(result.slides)?result.slides:[])
+  id:slide.id||("slide_"+Date.now()+"_"+index),
+  title:normalizeText(slide.title||slide.heading||"Untitled Slide"),
+  description:normalizeText(
+   slide.description||
+   slide.content||
+   slide.body||
+   slide.explanation||
+   ""
+  ),
+  visualDescription:normalizeText(
+   slide.visualDescription||
+   slide.imageSearchQuery||
+   slide.image_query||
+   slide.title||
+   ""
+  ),
+  imageSearchQuery:normalizeText(
+   slide.imageSearchQuery||
+   slide.image_query||
+   slide.visualDescription||
+   slide.title||
+   ""
+  ),
+  bgImage:slide.bgImage||slide.image||"",
+  sideImage:"",
+  shape:slide.shape||"normal",
+  x:Number(slide.x)||0,
+  y:Number(slide.y)||0,
+  fontSize:Number(slide.fontSize)||48
  };
 }
 
-function normalizeSlides(list){
- return list.map((s,i)=>({
-  title:String(s.title||s.heading||"Section "+(i+1)),
-  body:String(s.body||s.content||s.text||""),
-  section:s.section||"",
-  network:s.network||{},
-  design:s.design||{},
-  objects:Array.isArray(s.objects)?s.objects:[]
- }));
+/* SLIDE CREATION */
+
+function createSlide(title,description="",extra={}){
+ return normalizeSlide({
+  title,
+  description,
+  ...extra
+ },slides.length);
 }
 
-function extractTopicTitle(prompt){
- let text=prompt.trim().replace(/\s+/g," ");
- text=text.replace(/^(please\s+)?(create|make|generate|build)\s+(a\s+)?(presentation|powerpoint|slides)\s+(about|on|for)\s+/i,"");
- text=text.split(/[.!?\n]/)[0].trim();
- return text.slice(0,85)||"My Presentation";
+function addBlankSlide(){
+ const slide=createSlide(
+  "New Slide",
+  "Write your explanation here."
+ );
+
+ slides.push(slide);
+ selectedSlideIndex=slides.length-1;
+
+ renderAll();
+ showToast("New slide added");
 }
 
-function isPromptLeak(text,prompt){
- if(!text||!prompt)return false;
- const a=text.toLowerCase().replace(/[^a-z0-9 ]/g," ").trim();
- const b=prompt.toLowerCase().replace(/[^a-z0-9 ]/g," ").trim();
- return a.length>35&&b.includes(a);
+function duplicateSlide(){
+ if(!slides.length)return;
+
+ const original=slides[selectedSlideIndex];
+
+ const copy={
+  ...original,
+  id:"slide_"+Date.now(),
+  title:original.title+" (Copy)",
+  bgImage:""
+ };
+
+ slides.splice(selectedSlideIndex+1,0,copy);
+ selectedSlideIndex++;
+
+ renderAll();
+ showToast("Slide duplicated");
 }
 
-/* ==============================================
-   PRESENTATION GENERATION
-============================================== */
+function deleteSlide(){
+ if(!slides.length)return;
 
-async function generatePresentation(){
- if(busy)return;
- const prompt=$("promptInput").value.trim();
- const requestedCount=Math.max(2,Math.min(40,Number($("slideCount").value)||10));
- if(!prompt)return notify("Please enter a presentation topic.");
- if(!currentUser)return notify("Please sign in first.");
+ if(!confirm("Delete this slide?"))return;
 
- busy=true;
- const button=$("generateButton");
- button.disabled=true;
- button.textContent="Generating...";
- $("generationStatus").textContent="Preparing your presentation...";
- $("progressBar").style.width="0%";
+ slides.splice(selectedSlideIndex,1);
 
- let generatedSlides=[];
- let presentationTitle=extractTopicTitle(prompt);
- const batchSize=3;
+ if(!slides.length){
+  slides.push(createSlide("New Slide",""));
+ }
 
- try{
-  for(let offset=0;offset<requestedCount;offset+=batchSize){
-   const batchCount=Math.min(batchSize,requestedCount-offset);
-   const batchNumber=Math.floor(offset/batchSize)+1;
-   $("generationStatus").textContent=
-    `Generating slides ${offset+1}–${offset+batchCount} of ${requestedCount}...`;
+ selectedSlideIndex=Math.max(
+  0,
+  Math.min(selectedSlideIndex,slides.length-1)
+ );
 
-   const batchPrompt=`
-You are VIZORA, a professional presentation designer.
+ renderAll();
+ showToast("Slide deleted");
+}
 
-Create EXACTLY ${batchCount} separate slide objects.
-These are global slide numbers ${offset+1} through ${offset+batchCount}
-of a presentation containing exactly ${requestedCount} slides.
+/* SELECT SLIDE */
 
-TOPIC AND USER INSTRUCTIONS:
-${prompt}
+function selectSlide(index){
+ if(index<0||index>=slides.length)return;
 
-IMPORTANT RULES:
-- Follow the topic and instructions. Do not copy the prompt onto slides.
-- Write clear, useful slide content.
-- Each slide must cover a different part of the topic.
-- Keep titles short and content organized.
-- Use the selected language: ${$("languageSelect").value}.
-- Design style: ${$("styleSelect").value}.
-- Detail level: ${$("detailSelect").value}.
-- For global slide 1, create a title-only cover slide with an empty body.
-- For all other slides, include meaningful content.
+ selectedSlideIndex=index;
+
+ renderAll();
+}
+
+function updateSelectedSlide(){
+ const slide=slides[selectedSlideIndex];
+ if(!slide)return;
+
+ slide.title=$("editTitle").value;
+ slide.description=$("editDescription").value;
+ slide.visualDescription=$("editVisual").value;
+ slide.imageSearchQuery=$("editVisual").value;
+ slide.bgImage=$("editImage").value;
+ slide.shape=$("editShape").value;
+ slide.fontSize=Number($("editFontSize").value);
+
+ renderSlideNavigator();
+ renderWorld();
+ setSaveStatus("Unsaved changes");
+}
+
+/* SLIDE NAVIGATOR */
+
+function renderSlideNavigator(){
+ const list=$("slideList");
+
+ list.innerHTML="";
+
+ slides.forEach((slide,index)=>{
+  const item=document.createElement("div");
+
+  item.className=
+   "slide-thumb "+
+   (index===selectedSlideIndex?"active":"");
+
+  item.draggable=true;
+
+  item.innerHTML=`
+   <div class="slide-thumb-top">
+    <span>SLIDE ${index+1}</span>
+    <span>⋮⋮</span>
+   </div>
+
+   <div class="slide-thumb-preview">
+    <b>${escapeHTML(slide.title)}</b>
+    <span>${escapeHTML(slide.description.slice(0,85))}</span>
+   </div>
+
+   <div class="slide-thumb-title">
+    ${escapeHTML(slide.title)}
+   </div>
+
+   <div class="slide-thumb-actions">
+    <button data-action="up">↑</button>
+    <button data-action="down">↓</button>
+   </div>
+  `;
+
+  item.addEventListener("click",event=>{
+   if(event.target.dataset.action)return;
+   selectSlide(index);
+  });
+
+  item.querySelector('[data-action="up"]').onclick=event=>{
+   event.stopPropagation();
+   moveSlide(index,index-1);
+  };
+
+  item.querySelector('[data-action="down"]').onclick=event=>{
+   event.stopPropagation();
+   moveSlide(index,index+1);
+  };
+
+  item.addEventListener("dragstart",()=>{
+   draggedSlideIndex=index;
+   item.classList.add("dragging");
+  });
+
+  item.addEventListener("dragend",()=>{
+   item.classList.remove("dragging");
+   document.querySelectorAll(".slide-thumb")
+    .forEach(el=>el.classList.remove("drag-over"));
+  });
+
+  item.addEventListener("dragover",event=>{
+   event.preventDefault();
+   item.classList.add("drag-over");
+  });
+
+  item.addEventListener("dragleave",()=>{
+   item.classList.remove("drag-over");
+  });
+
+  item.addEventListener("drop",event=>{
+   event.preventDefault();
+   item.classList.remove("drag-over");
+
+   if(draggedSlideIndex===null)return;
+
+   moveSlide(draggedSlideIndex,index);
+   draggedSlideIndex=null;
+  });
+
+  list.appendChild(item);
+  item.querySelectorAll("button").forEach(button=>{
+   button.disabled=
+    button.dataset.action==="up"&&index===0 ||
+    button.dataset.action==="down"&&index===slides.length-1;
+  });
+ });
+}
+
+function moveSlide(from,to){
+ if(to<0||to>=slides.length||from===to)return;
+
+ const selectedId=slides[selectedSlideIndex].id;
+
+ const moved=slides.splice(from,1)[0];
+ slides.splice(to,0,moved);
+
+ selectedSlideIndex=slides.findIndex(
+  slide=>slide.id===selectedId
+ );
+
+ renderAll();
+}
+
+/* CANVAS RENDERING */
+
+function renderWorld(){
+ const world=$("world");
+ world.innerHTML="";
+
+ const spacingX=1050;
+ const spacingY=620;
+
+ slides.forEach((slide,index)=>{
+  const frame=document.createElement("div");
+
+  frame.className="frame "+slide.shape+
+   (index===selectedSlideIndex?" selected":"");
+
+  frame.style.left=(index%3)*spacingX+"px";
+  frame.style.top=Math.floor(index/3)*spacingY+"px";
+
+  frame.innerHTML=`
+   <div class="frame-bg">
+    ${slide.bgImage?
+     `<img class="auto-visual" src="${escapeHTML(slide.bgImage)}" alt="">`:
+     ""}
+   </div>
+
+   <div class="frame-content">
+    <div class="tag">VIZORA PRESENTATION</div>
+
+    <h1 class="frame-title"
+     style="font-size:${slide.fontSize}px">
+     ${escapeHTML(slide.title)}
+    </h1>
+
+    <p class="frame-description">
+     ${escapeHTML(slide.description)}
+    </p>
+   </div>
+
+   <div class="frame-number">${index+1}</div>
+  `;
+
+  frame.addEventListener("click",()=>{
+   selectSlide(index);
+  });
+
+  world.appendChild(frame);
+ });
+
+ updateCanvasTransform();
+}
+
+function updateCanvasTransform(){
+ $("world").style.transform=
+  `translate(${canvasX}px,${canvasY}px) scale(${canvasZoom})`;
+
+ $("zoomLabel").textContent=
+  Math.round(canvasZoom*100)+"%";
+}
+
+function zoomCanvas(factor){
+ canvasZoom=Math.min(2.5,Math.max(.15,canvasZoom*factor));
+ updateCanvasTransform();
+}
+
+function fitCanvas(){
+ if(!slides.length)return;
+
+ canvasZoom=.55;
+ canvasX=100;
+ canvasY=90;
+
+ updateCanvasTransform();
+}
+
+/* EDITOR FIELDS */
+
+function renderEditorFields(){
+ const slide=slides[selectedSlideIndex];
+ if(!slide)return;
+
+ $("editTitle").value=slide.title;
+ $("editDescription").value=slide.description;
+ $("editVisual").value=slide.visualDescription;
+ $("editImage").value=slide.bgImage;
+ $("editShape").value=slide.shape;
+ $("editFontSize").value=slide.fontSize||48;
+}
+
+/* RENDER ALL */
+
+function renderAll(){
+ renderSlideNavigator();
+ renderWorld();
+ renderEditorFields();
+}
+
+/* CANVAS DRAG */
+
+(function(){
+ const canvas=$("canvasArea");
+
+ let active=false;
+ let startX=0;
+ let startY=0;
+
+ canvas.addEventListener("pointerdown",event=>{
+  if(event.target.closest(".frame"))return;
+
+  active=true;
+  startX=event.clientX-canvasX;
+  startY=event.clientY-canvasY;
+
+  canvas.classList.add("dragging");
+  canvas.setPointerCapture(event.pointerId);
+ });
+
+ canvas.addEventListener("pointermove",event=>{
+  if(!active)return;
+
+  canvasX=event.clientX-startX;
+  canvasY=event.clientY-startY;
+
+  updateCanvasTransform();
+ });
+
+ canvas.addEventListener("pointerup",()=>{
+  active=false;
+  canvas.classList.remove("dragging");
+ });
+
+ canvas.addEventListener("pointercancel",()=>{
+  active=false;
+  canvas.classList.remove("dragging");
+ });
+
+ canvas.addEventListener("wheel",event=>{
+  if(!event.ctrlKey)return;
+
+  event.preventDefault();
+  zoomCanvas(event.deltaY<0?1.08:.92);
+ },{passive:false});
+})();
+
+/* TOOL SELECTOR */
+
+function setTool(tool,button){
+ currentTool=tool;
+
+ document.querySelectorAll(".sidebar .tool")
+  .forEach(el=>el.classList.remove("active"));
+
+ if(button)button.classList.add("active");
+}
+
+/* ADD TEXT ELEMENT */
+
+function addTextElement(){
+ const slide=slides[selectedSlideIndex];
+ if(!slide)return;
+
+ slide.description+=
+  (slide.description?"\n":"")+
+  "New text";
+
+ renderAll();
+ showToast("Text added to slide");
+}
+
+/* UPLOAD IMAGE */
+
+function uploadSlideImage(event){
+ const file=event.target.files?.[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  showToast("Please select an image file");
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  showToast("Image must be smaller than 5 MB");
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  const slide=slides[selectedSlideIndex];
+  if(!slide)return;
+
+  slide.bgImage=reader.result;
+  renderAll();
+  showToast("Image added");
+ };
+
+ reader.readAsDataURL(file);
+ event.target.value="";
+}
+
+/* END OF PART 3 */
+</script>
+<script>
+/* =========================================
+   VIZORA — AI GENERATION & IMAGE SYSTEM
+========================================= */
+
+/* AI PROMPT BUILDER */
+
+function buildPresentationPrompt(topic){
+ return `
+Create a professional university presentation about:
+
+${topic}
+
+REQUIREMENTS:
+- Understand the topic and organize it into logical sections.
+- Generate concise but complete explanations.
+- Each slide must contain a title and meaningful explanation.
+- Do not create title-only slides.
+- Use clear academic language.
+- Put every main idea on a separate line.
+- Avoid repeated information.
+- Include examples when useful.
+- Create a unique visual description for every slide.
+- Each visual description must describe a specific image relevant to that slide.
+- Never reuse the same image concept across slides.
 - Return valid JSON only.
-- Required structure:
+
+Return this structure:
 {
  "title":"Presentation title",
  "slides":[
-  {"title":"Slide title","body":"Slide content","section":"Section name",
-   "design":{"background":"dark cinematic","backgroundColor":"10172B"},
-   "objects":[]}
+  {
+   "title":"Slide title",
+   "description":"Complete explanation with separate lines",
+   "visualDescription":"Specific image description",
+   "imageSearchQuery":"Specific image search query"
+  }
  ]
 }
-- Return EXACTLY ${batchCount} slides, not more and not less.
-`;
 
-   let batchSlides=[];
-   let lastError="No valid slides returned.";
+Create a reasonable number of slides based on the topic.
+Do not ask the user for a slide count.
+ `;
+}
 
-   for(let attempt=1;attempt<=3;attempt++){
-    try{
-     const result=await callAI({
-      prompt:batchPrompt,
-      language:$("languageSelect").value,
-      style:$("styleSelect").value,
-      detail:$("detailSelect").value,
-      layout:"radial",
-      batchCount:batchCount,
-      slideCount:batchCount,
-      batchNumber:batchNumber,
-      slideOffset:offset,
-      totalSlideCount:requestedCount,
-      fileText:"",
-      filesText:"",
-      userId:currentUser.id,
-      mode:"generate"
-     });
+/* GENERATE PRESENTATION */
 
-     const extracted=extractSlides(result);
-     batchSlides=normalizeSlides(extracted.slides);
+async function generatePresentation(){
+ if(isGenerating)return;
 
-     if(extracted.presentation.title&&offset===0){
-      presentationTitle=String(extracted.presentation.title).trim();
-     }
+ const topic=$("mainPrompt").value.trim();
 
-     if(batchSlides.length>=batchCount)break;
-     lastError=`AI returned ${batchSlides.length} slides; ${batchCount} are required.`;
-    }catch(e){
-     lastError=e.message;
-    }
-
-    if(attempt<3)await new Promise(r=>setTimeout(r,2500*attempt));
-   }
-
-   if(batchSlides.length<batchCount){
-    throw new Error(`Batch ${batchNumber} failed. ${lastError}`);
-   }
-
-   generatedSlides.push(...batchSlides.slice(0,batchCount));
-   $("progressBar").style.width=
-    Math.round(generatedSlides.length/requestedCount*100)+"%";
-  }
-
-  if(generatedSlides.length!==requestedCount){
-   throw new Error("The generated slide count does not match the requested count.");
-  }
-
-  const finalTitle=presentationTitle||extractTopicTitle(prompt);
-  generatedSlides[0]={
-   ...generatedSlides[0],
-   title:finalTitle,
-   body:""
-  };
-
-  generatedSlides=generatedSlides.map((s,i)=>{
-   if(isPromptLeak(s.title,prompt))s.title="Section "+(i+1);
-   if(isPromptLeak(s.body,prompt))s.body="";
-   return s;
-  });
-
-  $("generationStatus").textContent="Saving your presentation...";
-
-  const project=await createProject({
-   title:finalTitle,
-   description:"AI-generated presentation",
-   style:$("styleSelect").value,
-   language:$("languageSelect").value
-  });
-
-  const rows=generatedSlides.map((s,i)=>({
-   project_id:project.id,
-   title:s.title,
-   body:s.body,
-   position:i,
-   section:s.section,
-   network:s.network,
-   design:s.design,
-   objects:s.objects
-  }));
-
-  const {error}=await db.from("slides").insert(rows);
-  if(error)throw error;
-
-  $("generationStatus").textContent="Presentation created successfully!";
-  $("progressBar").style.width="100%";
-  notify("Your presentation is ready!");
-  $("promptInput").value="";
-  await openProject(project.id);
-
- }catch(e){
-  console.error(e);
-  $("generationStatus").textContent="Generation failed: "+e.message;
-  notify(e.message||"Generation failed.");
- }finally{
-  busy=false;
-  button.disabled=false;
-  button.textContent="✦ Generate Presentation";
+ if(!topic){
+  showToast("Please enter a presentation topic");
+  return;
  }
-}
 
-/* ==============================================
-   EDITOR
-============================================== */
+ isGenerating=true;
+ usedImageUrls.clear();
 
-function renderEditor(){
- renderSlideList();
- renderCurrentSlide();
-}
-
-function renderSlideList(){
- const list=$("slideList");
- list.innerHTML="";
- slides.forEach((s,i)=>{
-  const b=document.createElement("button");
-  b.className="slide-item"+(i===currentSlideIndex?" active":"");
-  b.innerHTML=`<small style="color:#a99aff">SLIDE ${i+1}</small><br>
-   <strong>${escapeHTML(s.title||"Untitled")}</strong>`;
-  b.onclick=()=>{
-   currentSlideIndex=i;
-   renderEditor();
-  };
-  list.appendChild(b);
- });
-}
-
-function renderCurrentSlide(){
- const s=slides[currentSlideIndex];
- if(!s)return;
- $("slideTitle").value=s.title||"";
- $("slideBody").value=s.body||"";
- $("slideCanvas").style.backgroundImage="";
- const design=s.design||{};
- const color=design.backgroundColor||design.background_color;
- if(color)$("slideCanvas").style.backgroundColor="#"+String(color).replace("#","");
-}
-
-function editCurrentSlide(field,value){
- if(!slides[currentSlideIndex])return;
- slides[currentSlideIndex][field]=value;
- const item=$("slideList").children[currentSlideIndex];
- if(item&&field==="title"){
-  item.querySelector("strong").textContent=value;
- }
-}
-
-function addSlide(){
- slides.push({
-  title:"New Slide",body:"Add your content here.",
-  position:slides.length,section:"",network:{},design:{},objects:[]
- });
- currentSlideIndex=slides.length-1;
- renderEditor();
-}
-
-async function deleteSlide(){
- if(slides.length<=1)return notify("A presentation must have at least one slide.");
- const s=slides[currentSlideIndex];
- if(s.id){
-  const {error}=await db.from("slides").delete().eq("id",s.id);
-  if(error)return notify(error.message);
- }
- slides.splice(currentSlideIndex,1);
- currentSlideIndex=Math.max(0,currentSlideIndex-1);
- slides.forEach((s,i)=>s.position=i);
- renderEditor();
- await saveProject();
-}
-
-/* ==============================================
-   AI EDIT CHAT
-============================================== */
-
-function addChatMessage(message,role="assistant"){
- const el=document.createElement("div");
- el.className="ai-chat-msg "+role;
- el.textContent=message;
- $("chatMessages").appendChild(el);
- $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
- return el;
-}
-
-async function sendAIEdit(event){
- event.preventDefault();
- const instruction=$("aiEditInput").value.trim();
- if(!instruction)return;
- if(!currentProject||!slides.length)return notify("Open a presentation first.");
-
- const button=$("aiEditSend");
- button.disabled=true;
- $("aiEditInput").value="";
- addChatMessage(instruction,"user");
- const status=addChatMessage("VIZORA AI is editing your presentation...","status");
+ setLoading(true,"Creating the presentation outline...",5);
 
  try{
-  const existingSlides=slides.map((s,i)=>({
-   number:i+1,title:s.title,body:s.body,section:s.section,
-   design:s.design,network:s.network,objects:s.objects
-  }));
+  const prompt=buildPresentationPrompt(topic);
 
-  const editPrompt=`
-You are editing an existing VIZORA presentation.
-Apply this user instruction:
-${instruction}
-
-Return the COMPLETE updated presentation as valid JSON.
-Preserve the original topic, language and slide order.
-Keep the same number of slides unless the user explicitly asks otherwise.
-Do not put the user's instruction into the slide content.
-Return:
-{"title":"Presentation title","slides":[
- {"title":"...","body":"...","section":"...",
-  "design":{},"objects":[]}
-]}
-EXISTING PRESENTATION:
-${JSON.stringify({title:currentProject.title,slides:existingSlides})}
-`;
-
-  const result=await callAI({
-   prompt:editPrompt,
-   language:currentProject.presentation_settings?.language||"English",
-   style:currentProject.style||"professional",
-   detail:"balanced",
-   fileText:"",
-   filesText:"",
-   userId:currentUser.id,
-   mode:"edit",
-   action:"edit-presentation",
-   batchCount:slides.length,
-   slideCount:slides.length,
-   existingPresentation:{title:currentProject.title,slides:existingSlides},
-   instruction
+  const outline=await callPresentationAPI({
+   action:"create_outline",
+   prompt,
+   topic,
+   language:$("languageSelect").value,
+   style:$("styleSelect").value
   });
 
-  const extracted=extractSlides(result);
-  if(!extracted.slides.length)throw new Error("AI returned no updated slides.");
+  let generatedSlides=
+   outline.slides||
+   outline.data?.slides||
+   outline.presentation?.slides||
+   [];
 
-  slides=normalizeSlides(extracted.slides).map((s,i)=>({
-   ...slides[i],
-   ...s,
-   id:slides[i]?.id||null,
-   position:i
-  }));
-
-  if(extracted.presentation.title){
-   currentProject.title=extracted.presentation.title;
-   await db.from("projects").update({title:currentProject.title})
-    .eq("id",currentProject.id);
-   $("editorProjectTitle").textContent=currentProject.title;
+  if(!Array.isArray(generatedSlides)||!generatedSlides.length){
+   throw new Error("The AI did not return any slides.");
   }
 
-  await saveProject();
-  renderEditor();
-  status.remove();
-  addChatMessage("Your presentation has been updated and saved.");
- }catch(e){
-  console.error(e);
-  status.remove();
-  addChatMessage("Could not apply the change: "+e.message);
+  slides=generatedSlides.map(normalizeSlide);
+
+  selectedSlideIndex=0;
+
+  renderAll();
+
+  setLoading(
+   true,
+   "Finding relevant images for each slide...",
+   65
+  );
+
+  for(let i=0;i<slides.length;i++){
+   const slide=slides[i];
+
+   if(!slide.bgImage){
+    const query=[
+     slide.imageSearchQuery,
+     slide.visualDescription,
+     slide.title
+    ].filter(Boolean).join(" ");
+
+    try{
+     slide.bgImage=await findRelevantImage(query,i);
+    }catch(error){
+     console.warn("Image search failed:",error);
+    }
+   }
+
+   setLoading(
+    true,
+    `Preparing slide ${i+1} of ${slides.length}...`,
+    65+Math.round((i+1)/slides.length*30)
+   );
+  }
+
+  renderAll();
+
+  saveProject();
+
+  setLoading(false);
+  $("home").style.display="none";
+  $("app").style.display="flex";
+
+  fitCanvas();
+
+  showToast("Presentation created successfully");
+
+ }catch(error){
+  console.error(error);
+  setLoading(false);
+
+  showToast(error.message||"Presentation generation failed");
+
  }finally{
-  button.disabled=false;
+  isGenerating=false;
  }
 }
 
-/* ==============================================
-   PRESENTATION MODE
-============================================== */
+/* IMAGE SEARCH */
 
-function openPresentation(){
- if(!slides.length)return notify("No slides to present.");
- presentIndex=0;
- $("presentName").textContent=currentProject.title;
- $("presentScreen").classList.add("active");
+async function findRelevantImage(query,index=0){
+ const cleanQuery=String(query||"technology")
+  .replace(/[^\w\s-]/g," ")
+  .trim()
+  .slice(0,150);
+
+ if(!cleanQuery)return "";
+
+ const endpoint=
+  "https://commons.wikimedia.org/w/api.php?"+
+  new URLSearchParams({
+   action:"query",
+   generator:"search",
+   gsrsearch:cleanQuery,
+   gsrnamespace:"6",
+   gsrlimit:"15",
+   prop:"imageinfo",
+   iiprop:"url",
+   iiurlwidth:"1400",
+   format:"json",
+   origin:"*"
+  });
+
+ const response=await fetch(endpoint);
+
+ if(!response.ok){
+  throw new Error("Image search request failed");
+ }
+
+ const data=await response.json();
+
+ const pages=Object.values(
+  data.query?.pages||{}
+ );
+
+ for(const page of pages){
+  const image=
+   page.imageinfo?.[0]?.thumburl||
+   page.imageinfo?.[0]?.url;
+
+  if(image&&!usedImageUrls.has(image)){
+   usedImageUrls.add(image);
+   return image;
+  }
+ }
+
+ return makeVisualURL(cleanQuery,index);
+}
+
+/* CURATED IMAGE FALLBACK */
+
+function makeVisualURL(query,index=0){
+ const q=String(query||"").toLowerCase();
+
+ const pools=[
+  {
+   terms:["web","internet","website","browser","html","css","javascript","network"],
+   images:[
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600",
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600",
+    "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600",
+    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600"
+   ]
+  },
+  {
+   terms:["education","student","learning","school","university"],
+   images:[
+    "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1600",
+    "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600",
+    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1600"
+   ]
+  },
+  {
+   terms:["business","marketing","company","economy"],
+   images:[
+    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600",
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600"
+   ]
+  },
+  {
+   terms:["science","health","medical","biology"],
+   images:[
+    "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1600",
+    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600",
+    "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1600"
+   ]
+  },
+  {
+   terms:["nature","environment","climate","earth"],
+   images:[
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600",
+    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600",
+    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600"
+   ]
+  }
+ ];
+
+ let selectedPool=pools.find(pool=>
+  pool.terms.some(term=>q.includes(term))
+ );
+
+ if(!selectedPool)selectedPool=pools[0];
+
+ for(const image of selectedPool.images){
+  if(!usedImageUrls.has(image)){
+   usedImageUrls.add(image);
+   return image;
+  }
+ }
+
+ return "";
+}
+
+/* AI EDIT */
+
+async function applyAIEdit(){
+ const slide=slides[selectedSlideIndex];
+ const instruction=$("aiEditPrompt").value.trim();
+
+ if(!slide){
+  showToast("Select a slide first");
+  return;
+ }
+
+ if(!instruction){
+  showToast("Describe the changes you want");
+  return;
+ }
+
+ setLoading(true,"Updating the selected slide...",30);
+
+ try{
+  const result=await callPresentationAPI({
+   action:"generate_slide",
+   editMode:true,
+   existingSlide:slide,
+   editInstruction:instruction,
+   topic:$("projectName").value
+  });
+
+  const updated=
+   result.slide||
+   result.data?.slide||
+   result.data||
+   result;
+
+  slides[selectedSlideIndex]=normalizeSlide({
+   ...slide,
+   ...updated
+  },selectedSlideIndex);
+
+  $("aiEditPrompt").value="";
+
+  renderAll();
+  saveProject();
+
+  setLoading(false);
+  showToast("Slide updated successfully");
+
+ }catch(error){
+  console.error(error);
+  setLoading(false);
+  showToast(error.message||"AI edit failed");
+ }
+}
+
+/* =========================================
+   PRESENTATION NAVIGATION
+========================================= */
+
+function startPresentation(){
+ if(!slides.length){
+  showToast("Create a presentation first");
+  return;
+ }
+
+ presentationIndex=0;
+
+ $("presentationMode").style.display="flex";
+
  showPresentationSlide();
+
+ if(document.documentElement.requestFullscreen){
+  document.documentElement.requestFullscreen().catch(()=>{});
+ }
+}
+
+function stopPresentation(){
+ $("presentationMode").style.display="none";
+
+ if(document.fullscreenElement){
+  document.exitFullscreen().catch(()=>{});
+ }
 }
 
 function showPresentationSlide(){
- const s=slides[presentIndex];
- if(!s)return;
- $("presentCounter").textContent=(presentIndex+1)+" / "+slides.length;
- const el=$("presentSlide");
- el.innerHTML=`
-  <small style="color:#b7aaff;letter-spacing:3px">
-   SECTION ${String(presentIndex+1).padStart(2,"0")}
-  </small>
-  <h1>${escapeHTML(s.title)}</h1>
-  <p>${escapeHTML(s.body)}</p>
+ const slide=slides[presentationIndex];
+ if(!slide)return;
+
+ const frame=$("present-frame");
+
+ frame.className="";
+
+ frame.innerHTML=`
+  ${slide.bgImage?
+   `<img class="present-photo" src="${escapeHTML(slide.bgImage)}" alt="">`:
+   ""
+  }
+
+  <div class="present-shade"></div>
+
+  <div class="present-copy">
+   <div class="present-tag">VIZORA PRESENTATION</div>
+
+   <h1>${escapeHTML(slide.title)}</h1>
+
+   <div class="present-description">
+    ${escapeHTML(slide.description)}
+   </div>
+  </div>
+
+  <div class="present-number">
+   ${presentationIndex+1}
+  </div>
  `;
- const color=s.design?.backgroundColor||s.design?.background_color;
- el.style.backgroundImage="";
- el.style.backgroundColor=color?"#"+String(color).replace("#",""):"#111a30";
+
+ frame.classList.add("zoom-transition");
+
+ $("presentCounter").textContent=
+  `${presentationIndex+1} / ${slides.length}`;
 }
 
-function nextPresentation(){
- if(presentIndex<slides.length-1){presentIndex++;showPresentationSlide();}
- else notify("Presentation complete.");
-}
-function previousPresentation(){
- if(presentIndex>0){presentIndex--;showPresentationSlide();}
-}
-function closePresentation(){
- $("presentScreen").classList.remove("active");
+function nextPresentationSlide(){
+ if(presentationIndex<slides.length-1){
+  presentationIndex++;
+  showPresentationSlide();
+ }
 }
 
-document.addEventListener("keydown",e=>{
- if(!$("presentScreen").classList.contains("active"))return;
- if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();nextPresentation();}
- if(e.key==="ArrowLeft"){e.preventDefault();previousPresentation();}
- if(e.key==="Escape")closePresentation();
+function previousPresentationSlide(){
+ if(presentationIndex>0){
+  presentationIndex--;
+  showPresentationSlide();
+ }
+}
+
+function toggleFullscreen(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.();
+ }else{
+  document.exitFullscreen?.();
+ }
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown",event=>{
+ if($("presentationMode").style.display!=="flex")return;
+
+ if(event.key==="ArrowRight"||event.key===" "){
+  event.preventDefault();
+  nextPresentationSlide();
+ }
+
+ if(event.key==="ArrowLeft"){
+  event.preventDefault();
+  previousPresentationSlide();
+ }
+
+ if(event.key==="Escape"){
+  stopPresentation();
+ }
 });
 
-/* ==============================================
-   EXPORT POWERPOINT
-============================================== */
+/* =========================================
+   PROJECTS & LOCAL STORAGE
+========================================= */
 
-async function exportPowerPoint(){
+function saveProject(){
  if(!slides.length)return;
- if(typeof pptxgen==="undefined")return notify("PowerPoint library unavailable.");
+
+ const project={
+  id:projectId||("project_"+Date.now()),
+  name:$("projectName").value||"Untitled Presentation",
+  slides,
+  updatedAt:new Date().toISOString()
+ };
+
+ projectId=project.id;
 
  try{
-  const pptx=new pptxgen();
-  pptx.layout="LAYOUT_WIDE";
-  pptx.author="VIZORA";
-  pptx.title=currentProject.title||"VIZORA Presentation";
+  const projects=JSON.parse(
+   localStorage.getItem("vizora_projects")||"[]"
+  );
 
-  for(let i=0;i<slides.length;i++){
-   const item=slides[i];
-   const slide=pptx.addSlide();
-   const color=String(item.design?.backgroundColor||"10172B").replace("#","");
-   slide.background={color};
-   slide.addText("SECTION "+String(i+1).padStart(2,"0"),{
-    x:.7,y:.45,w:5,h:.3,fontSize:11,bold:true,color:"A99AFF"
-   });
-   slide.addText(item.title||"Untitled",{
-    x:.7,y:1.1,w:11.8,h:1.2,fontSize:30,bold:true,
-    color:"FFFFFF",fit:"shrink",breakLine:false
-   });
-   slide.addText(item.body||"",{
-    x:.8,y:2.5,w:11.3,h:3.9,fontSize:19,
-    color:"E5EAF7",valign:"mid",fit:"shrink",margin:.12
-   });
-   slide.addText("VIZORA • "+(i+1)+" / "+slides.length,{
-    x:8.5,y:7.05,w:4,h:.2,fontSize:9,color:"9AA8C7",align:"right"
-   });
-  }
+  const index=projects.findIndex(p=>p.id===project.id);
 
-  const name=(currentProject.title||"VIZORA").replace(/[\\/:*?"<>|]/g,"").trim()||"VIZORA";
-  await pptx.writeFile({fileName:name+".pptx"});
-  notify("PowerPoint exported!");
- }catch(e){notify("PowerPoint export failed: "+e.message);}
+  if(index>=0)projects[index]=project;
+  else projects.push(project);
+
+  localStorage.setItem(
+   "vizora_projects",
+   JSON.stringify(projects)
+  );
+
+  setSaveStatus("All changes saved");
+
+ }catch(error){
+  console.error(error);
+  showToast("Could not save project in this browser");
+ }
 }
 
-/* ==============================================
-   EXPORT PDF
-============================================== */
-
-async function exportPDF(){
- if(!slides.length)return;
- if(!window.jspdf?.jsPDF)return notify("PDF library unavailable.");
-
+function loadProjects(){
  try{
-  const {jsPDF}=window.jspdf;
-  const pdf=new jsPDF({orientation:"landscape",unit:"pt",format:"a4"});
-
-  for(let i=0;i<slides.length;i++){
-   if(i)pdf.addPage();
-   const s=slides[i];
-   const color=s.design?.backgroundColor||"10172B";
-   const hex=String(color).replace("#","");
-   const r=parseInt(hex.slice(0,2),16)||16;
-   const g=parseInt(hex.slice(2,4),16)||23;
-   const b=parseInt(hex.slice(4,6),16)||43;
-   pdf.setFillColor(r,g,b);
-   pdf.rect(0,0,842,595,"F");
-   pdf.setTextColor(169,154,255);
-   pdf.setFontSize(11);
-   pdf.text("VIZORA • SECTION "+(i+1),48,48);
-   pdf.setTextColor(255,255,255);
-   pdf.setFont("helvetica","bold");
-   pdf.setFontSize(29);
-   pdf.text(pdf.splitTextToSize(s.title||"Untitled",740),48,105);
-   pdf.setFont("helvetica","normal");
-   pdf.setFontSize(17);
-   pdf.setTextColor(226,233,250);
-   pdf.text(pdf.splitTextToSize(s.body||"",735),50,175);
-  }
-
-  const name=(currentProject.title||"VIZORA").replace(/[^a-z0-9-_ ]/gi,"").trim()||"VIZORA";
-  pdf.save(name+".pdf");
-  notify("PDF exported!");
- }catch(e){notify("PDF export failed: "+e.message);}
+  return JSON.parse(
+   localStorage.getItem("vizora_projects")||"[]"
+  );
+ }catch(error){
+  return [];
+ }
 }
 
-/* ==============================================
-   EXPORT SELF-CONTAINED HTML
-============================================== */
+function showProjects(){
+ $("home").style.display="none";
+ $("projectsPage").style.display="block";
+ $("app").style.display="none";
 
-async function exportHTML(){
- if(!slides.length)return;
- try{
-  const safe=escapeHTML;
-  let content="";
-
-  slides.forEach((s,i)=>{
-   const color=s.design?.backgroundColor||"10172B";
-   content+=`
-    <article style="background:#${String(color).replace("#","")}">
-     <small>VIZORA • SECTION ${i+1} / ${slides.length}</small>
-     <h1>${safe(s.title)}</h1>
-     <p>${safe(s.body).replace(/\n/g,"<br>")}</p>
-    </article>`;
-  });
-
-  const html=`<!DOCTYPE html>
-  <html><head><meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${safe(currentProject.title)}</title>
-  <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#080d1c;color:white;font-family:Arial}
-  article{min-height:100vh;padding:9vh 9vw;display:flex;
-  flex-direction:column;justify-content:center;border-bottom:1px solid #ffffff22}
-  small{color:#b7aaff;letter-spacing:3px}
-  h1{font-size:clamp(36px,6vw,76px);max-width:1000px}
-  p{font-size:clamp(18px,2vw,27px);line-height:1.6;max-width:1000px}
-  </style></head><body>${content}</body></html>`;
-
-  const blob=new Blob([html],{type:"text/html;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=(currentProject.title||"VIZORA").replace(/[\\/:*?"<>|]/g,"")+".html";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-  notify("HTML exported!");
- }catch(e){notify("HTML export failed: "+e.message);}
+ renderProjects();
 }
 
-/* ==============================================
-   START APPLICATION
-============================================== */
+function closeProjects(){
+ $("projectsPage").style.display="none";
+ $("app").style.display="flex";
+}
 
-window.addEventListener("DOMContentLoaded",()=>{
- if(SUPABASE_KEY==="YOUR_SUPABASE_PUBLISHABLE_KEY"){
-  $("authError").textContent="Add your Supabase Publishable Key in the configuration first.";
+function renderProjects(){
+ const grid=$("projectsGrid");
+ const projects=loadProjects();
+
+ grid.innerHTML="";
+
+ if(!projects.length){
+  grid.innerHTML=`
+   <p style="color:var(--muted)">
+    No saved projects yet.
+   </p>
+  `;
   return;
  }
- checkSession();
-});
+
+ projects.forEach(project=>{
+  const card=document.createElement("div");
+  card.className="project-card";
+
+  card.innerHTML=`
+   <div class="project-cover">✦</div>
+
+   <div class="project-info">
+    <h3>${escapeHTML(project.name)}</h3>
+
+    <p>
+     ${project.slides.length} slides
+    </p>
+
+    <div class="project-actions">
+     <button class="btn primary" data-action="open">
+      Open
+     </button>
+
+     <button class="btn" data-action="delete">
+      Delete
+     </button>
+    </div>
+   </div>
+  `;
+
+  card.querySelector('[data-action="open"]').onclick=()=>{
+   openProject(project.id);
+  };
+
+  card.querySelector('[data-action="delete"]').onclick=()=>{
+   deleteProject(project.id);
+  };
+
+  grid.appendChild(card);
+ });
+}
+
+function openProject(id){
+ const project=loadProjects().find(p=>p.id===id);
+ if(!project)return;
+
+ projectId=project.id;
+ slides=project.slides.map(normalizeSlide);
+ selectedSlideIndex=0;
+
+ $("projectName").value=project.name;
+
+ $("projectsPage").style.display="none";
+ $("home").style.display="none";
+ $("app").style.display="flex";
+
+ renderAll();
+ fitCanvas();
+}
+
+function deleteProject(id){
+ if(!confirm("Delete this saved project?"))return;
+
+ const projects=loadProjects().filter(p=>p.id!==id);
+
+ localStorage.setItem(
+  "vizora_projects",
+  JSON.stringify(projects)
+ );
+
+ renderProjects();
+}
+
+function goHome(){
+ saveProject();
+
+ $("app").style.display="none";
+ $("projectsPage").style.display="none";
+ $("home").style.display="flex";
+}
+
+/* END OF PART 4 */
 </script>
+<script>
+/* =========================================
+   VIZORA — FINAL INITIALIZATION
+========================================= */
+
+/* PROJECT NAME AUTO SAVE */
+
+$("projectName").addEventListener("input",()=>{
+ setSaveStatus("Unsaved changes");
+});
+
+/* AUTOMATIC LOCAL SAVE */
+
+let autoSaveTimer=null;
+
+function scheduleAutoSave(){
+ clearTimeout(autoSaveTimer);
+
+ autoSaveTimer=setTimeout(()=>{
+  if(slides.length){
+   saveProject();
+  }
+ },1500);
+}
+
+const originalUpdateSelectedSlide=updateSelectedSlide;
+
+updateSelectedSlide=function(){
+ originalUpdateSelectedSlide();
+ scheduleAutoSave();
+};
+
+$("projectName").addEventListener("change",()=>{
+ scheduleAutoSave();
+});
+
+/* HOME / PROJECTS NAVIGATION */
+
+function openHome(){
+ $("home").style.display="flex";
+ $("projectsPage").style.display="none";
+ $("app").style.display="none";
+}
+
+/* INITIAL EMPTY SLIDE */
+
+function initializeApp(){
+ slides=[
+  createSlide(
+   "Welcome to VIZORA",
+   "Create your first AI-powered presentation.\n\nEnter a topic on the home page to get started."
+  )
+ ];
+
+ selectedSlideIndex=0;
+
+ renderAll();
+
+ $("home").style.display="flex";
+ $("projectsPage").style.display="none";
+ $("app").style.display="flex";
+
+}
+
+/* RESTORE LAST PROJECT */
+
+function restoreLastProject(){
+ const projects=loadProjects();
+
+ if(!projects.length)return false;
+
+ const latest=projects.sort((a,b)=>
+  new Date(b.updatedAt)-new Date(a.updatedAt)
+ )[0];
+
+ if(!latest)return false;
+
+ projectId=latest.id;
+ slides=latest.slides.map(normalizeSlide);
+ selectedSlideIndex=0;
+
+ $("projectName").value=latest.name||"Untitled Presentation";
+
+ renderAll();
+
+ return true;
+}
+
+/* KEYBOARD SHORTCUTS */
+
+document.addEventListener("keydown",event=>{
+ const tag=event.target.tagName;
+
+ if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+
+ if(event.ctrlKey&&event.key.toLowerCase()==="s"){
+  event.preventDefault();
+  saveProject();
+  showToast("Project saved");
+ }
+
+ if(event.key==="Delete"&&
+    $("presentationMode").style.display!=="flex"){
+  if(document.activeElement!==document.body){
+   return;
+  }
+
+  deleteSlide();
+ }
+});
+
+/* PREVENT ACCIDENTAL DATA LOSS */
+
+window.addEventListener("beforeunload",()=>{
+ if(slides.length){
+  saveProject();
+ }
+});
+
+/* START APPLICATION */
+
+document.addEventListener("DOMContentLoaded",()=>{
+ try{
+  initializeApp();
+  restoreLastProject();
+  fitCanvas();
+ }catch(error){
+  console.error("VIZORA initialization error:",error);
+  showToast("Application initialization failed");
+ }
+});
+
+/* FINAL SAFETY CHECK */
+
+window.addEventListener("error",event=>{
+ console.error("VIZORA error:",event.message);
+});
+
+</script>
+
 </body>
 </html>
