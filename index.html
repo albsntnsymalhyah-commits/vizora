@@ -3,34 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIZORA | AI Presentation Maker & Presentation Studio</title>
-<meta name="description" content="VIZORA is an AI presentation maker and online presentation studio. Create, edit, and present professional presentations with smart content tools and Prezi-style zoom navigation. Available in English and Arabic.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="author" content="VIZORA">
-<meta name="theme-color" content="#080c18">
-<link rel="canonical" href="https://albsntnsymalhyah-commits.github.io/vizora/">
-<meta name="keywords" content="VIZORA, AI presentation maker, AI presentation generator, create presentations with AI, presentation studio, Prezi alternative, إنشاء عروض تقديمية بالذكاء الاصطناعي, تصميم برزنتيشن">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="VIZORA">
-<meta property="og:title" content="VIZORA | AI Presentation Maker & Presentation Studio">
-<meta property="og:description" content="Turn your ideas into professional presentations with AI-powered content and Prezi-style zoom navigation.">
-<meta property="og:url" content="https://albsntnsymalhyah-commits.github.io/vizora/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="VIZORA | AI Presentation Maker & Presentation Studio">
-<meta name="twitter:description" content="Create professional presentations with AI-powered content and Prezi-style zoom navigation.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "VIZORA",
-  "url": "https://albsntnsymalhyah-commits.github.io/vizora/",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "description": "An AI presentation maker for creating and editing professional presentations with zoom-based navigation.",
-  "inLanguage": ["en", "ar"]
-}
-</script>
+<title>VIZORA AI — Presentation Studio</title>
 
 <style>
 :root{
@@ -43,7 +16,9 @@
  --muted:#8995ae;
  --border:rgba(255,255,255,.09);
 }
+
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Inter,Arial,sans-serif;
@@ -51,11 +26,14 @@ body{
  color:var(--text);
  overflow:hidden;
 }
+
 button,input,select{font:inherit}
 button{cursor:pointer}
+
 #app{height:100vh;display:flex;flex-direction:column}
 
 /* HEADER */
+
 header{
  height:68px;
  background:#0c1222;
@@ -66,17 +44,21 @@ header{
  padding:0 22px;
  z-index:20;
 }
+
 .logo{
  font-size:23px;
  font-weight:900;
  letter-spacing:2px;
 }
+
 .logo span{color:var(--cyan)}
+
 .header-left,.header-right{
  display:flex;
  align-items:center;
  gap:15px;
 }
+
 .project-name{
  background:transparent;
  border:1px solid var(--border);
@@ -85,6 +67,7 @@ header{
  border-radius:8px;
  width:190px;
 }
+
 .btn{
  background:var(--panel2);
  color:white;
@@ -93,16 +76,26 @@ header{
  border-radius:9px;
  transition:.2s;
 }
+
 .btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+
 .primary{
  background:linear-gradient(120deg,#4263ff,#714bff);
  border:0;
  font-weight:700;
 }
+
 .primary:hover{filter:brightness(1.15)}
+
 .status{font-size:12px;color:var(--muted)}
 
+.hero-brand-art{width:190px;height:150px;margin:0 auto 22px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 18px 40px #4263ff44)}
+.brand-core{width:78px;height:78px;border-radius:24px;display:grid;place-items:center;font-size:48px;font-weight:1000;color:#fff;background:linear-gradient(140deg,#714bff,#4263ff 55%,#25d9e8);box-shadow:0 0 45px #4263ff88;z-index:2}
+.brand-orbit{position:absolute;border:1px solid #69dfffa8;border-radius:50%;transform:rotate(-25deg)}.orbit-a{width:170px;height:72px}.orbit-b{width:145px;height:112px;transform:rotate(55deg);border-color:#957cff99}
+.brand-caption{position:absolute;bottom:-3px;font-size:9px;letter-spacing:3px;color:#9eafd4}
+
 /* MAIN */
+
 .workspace{
  display:flex;
  flex:1;
@@ -110,6 +103,7 @@ header{
 }
 
 /* SIDEBAR */
+
 .sidebar{
  width:75px;
  background:#0c1222;
@@ -121,6 +115,7 @@ header{
  gap:12px;
  z-index:10;
 }
+
 .tool{
  width:47px;
  height:47px;
@@ -130,13 +125,14 @@ header{
  color:#aab6ce;
  font-size:20px;
 }
+
 .tool:hover,.tool.active{
  background:#1b2a4b;
  border-color:#4263ff;
  color:white;
 }
 
-/* SLIDE NAVIGATOR */
+/* SLIDE NAVIGATOR — reorder slides by dragging */
 .slide-navigator{
  width:176px;flex:0 0 176px;background:#0d1527;border-right:1px solid var(--border);
  display:flex;flex-direction:column;min-height:0;z-index:9;
@@ -160,6 +156,7 @@ header{
 .slide-nav-foot{padding:8px 10px;border-top:1px solid var(--border);font-size:10px;color:var(--muted)}
 
 /* CANVAS */
+
 .canvas-area{
  flex:1;
  position:relative;
@@ -172,7 +169,9 @@ header{
  cursor:grab;
  background-image:radial-gradient(circle at 50% 50%,rgba(34,211,238,.08),transparent 55%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
 }
+
 .canvas-area.dragging{cursor:grabbing}
+
 #world{
  position:absolute;
  width:1px;
@@ -181,6 +180,7 @@ header{
  top:0;
  transform-origin:0 0;
 }
+
 .frame{
  position:absolute;
  width:850px;
@@ -192,6 +192,7 @@ header{
  box-shadow:0 25px 80px rgba(0,0,0,.45);
  cursor:default;
 }
+
 .frame.prezi-hex{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);border-radius:0}
 .frame.prezi-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0}
 .frame.prezi-oval{border-radius:50% / 34%}
@@ -239,6 +240,7 @@ header{
 #present-frame .present-copy{white-space:normal;min-height:0;box-sizing:border-box}
 #present-frame .present-copy h1{max-height:24%;overflow:hidden;overflow-wrap:anywhere;flex:0 1 auto}
 #present-frame .present-side-photo{z-index:3}
+
 #present-frame .present-photo{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.78;animation:vizoraKenBurns 18s ease-in-out infinite alternate;z-index:0}
 #present-frame .present-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,9,22,.88),rgba(4,9,22,.42) 65%,rgba(4,9,22,.18))}
 #present-frame .present-copy{position:absolute;inset:0;z-index:2}
@@ -263,30 +265,31 @@ header{
 .frame.has-side-photo .frame-content{padding-right:38%;}
 .frame.prezi-circle .frame-side-photo{width:28%;height:36%;right:15%;top:32%;border-radius:50%}
 #present-frame.shape-steps{clip-path:polygon(0 0,72% 0,72% 18%,82% 18%,82% 36%,92% 36%,92% 54%,100% 54%,100% 100%,0 100%)}
-#present-frame.shape-circle{border-radius:50%}
-#present-frame.shape-hex{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}
-#present-frame.shape-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-#present-frame.shape-oval{border-radius:50% / 34%}
-#present-frame.shape-rounded{border-radius:38px}
+#present-frame.shape-circle{border-radius:50%}#present-frame.shape-hex{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}#present-frame.shape-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}#present-frame.shape-oval{border-radius:50% / 34%}#present-frame.shape-rounded{border-radius:38px}
+
 
 .frame-content{
  position:absolute; inset:0; display:flex; flex-direction:column;
  justify-content:center; padding:65px; z-index:2; min-height:0; box-sizing:border-box;
 }
+/* AUTO-FIT: shrink long slide text instead of clipping it */
 .frame-content .frame-title{flex:0 1 auto;max-height:25%;overflow:hidden;overflow-wrap:anywhere;}
 .frame-content .frame-description{flex:0 1 auto;max-height:58%;min-height:0;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line;box-sizing:border-box;}
+
 .frame h1{
  font-size:48px;
  line-height:1.15;
  margin:0 0 20px;
  max-width:680px;
 }
+
 .frame p{
  font-size:21px;
  line-height:1.6;
  color:#c6d1e8;
  max-width:650px;
 }
+
 .frame .tag{
  color:#40dce8;
  font-size:13px;
@@ -294,6 +297,7 @@ header{
  font-weight:bold;
  margin-bottom:25px;
 }
+
 .frame-number{
  position:absolute;
  bottom:20px;
@@ -301,16 +305,26 @@ header{
  color:#ffffff70;
  font-size:13px;
 }
+
 .element{
  position:absolute;
  cursor:move;
  user-select:none;
  z-index:5;
 }
-.element.selected{outline:1px dashed var(--cyan);}
-.element img{max-width:100%;max-height:100%;pointer-events:none;}
+
+.element.selected{
+ outline:1px dashed var(--cyan);
+}
+
+.element img{
+ max-width:100%;
+ max-height:100%;
+ pointer-events:none;
+}
 
 /* RIGHT PANEL */
+
 .right-panel{
  width:275px;
  background:#0c1222;
@@ -318,6 +332,7 @@ header{
  padding:20px;
  overflow-y:auto;
 }
+
 .panel-title{
  font-size:13px;
  font-weight:800;
@@ -325,13 +340,16 @@ header{
  color:#a9b6d0;
  margin:4px 0 20px;
 }
+
 .group{margin-bottom:24px}
+
 .group label{
  display:block;
  color:var(--muted);
  font-size:12px;
  margin-bottom:8px;
 }
+
 .group input,.group textarea,.group select{
  width:100%;
  background:#151f35;
@@ -341,15 +359,40 @@ header{
  padding:10px;
  outline:none;
 }
+
 .group textarea{resize:vertical;min-height:90px}
-.group input:focus,.group textarea:focus{border-color:var(--cyan)}
-.row{display:flex;gap:8px}
+
+.group input:focus,.group textarea:focus{
+ border-color:var(--cyan);
+}
+
+.row{
+ display:flex;
+ gap:8px;
+}
+
 .row button{flex:1}
-.divider{height:1px;background:var(--border);margin:20px 0}
-.action-btn{width:100%;margin-bottom:8px;text-align:left}
-.hint{font-size:11px;line-height:1.7;color:#77849d}
+
+.divider{
+ height:1px;
+ background:var(--border);
+ margin:20px 0;
+}
+
+.action-btn{
+ width:100%;
+ margin-bottom:8px;
+ text-align:left;
+}
+
+.hint{
+ font-size:11px;
+ line-height:1.7;
+ color:#77849d;
+}
 
 /* BOTTOM */
+
 .bottom{
  position:absolute;
  bottom:18px;
@@ -364,6 +407,7 @@ header{
  border-radius:12px;
  z-index:12;
 }
+
 .bottom button{
  background:transparent;
  color:white;
@@ -371,11 +415,26 @@ header{
  padding:8px 12px;
  border-radius:7px;
 }
+
 .bottom button:hover{background:#ffffff15}
-.zoom-level{color:#aab6ce;font-size:12px;min-width:45px;text-align:center}
-.help{position:absolute;bottom:23px;right:300px;font-size:11px;color:#76839b}
+
+.zoom-level{
+ color:#aab6ce;
+ font-size:12px;
+ min-width:45px;
+ text-align:center;
+}
+
+.help{
+ position:absolute;
+ bottom:23px;
+ right:300px;
+ font-size:11px;
+ color:#76839b;
+}
 
 /* HOME */
+
 #home{
  position:fixed;
  inset:0;
@@ -388,6 +447,7 @@ header{
  flex-direction:column;
  overflow:auto;
 }
+
 .home-header{
  height:80px;
  padding:0 7%;
@@ -396,28 +456,33 @@ header{
  justify-content:space-between;
  border-bottom:1px solid var(--border);
 }
+
 .hero{
  max-width:1100px;
  width:90%;
  margin:75px auto 45px;
 }
+
 .hero h1{
  font-size:clamp(42px,7vw,78px);
  line-height:1.05;
  margin:15px 0;
  letter-spacing:-3px;
 }
+
 .gradient{
  background:linear-gradient(90deg,#39d8ed,#6377ff,#a77aff);
  -webkit-background-clip:text;
  color:transparent;
 }
+
 .hero p{
  color:#9ba9c4;
  font-size:17px;
  line-height:1.8;
  max-width:650px;
 }
+
 .create-box{
  background:#111b30;
  border:1px solid var(--border);
@@ -427,6 +492,7 @@ header{
  max-width:850px;
  box-shadow:0 25px 80px #0005;
 }
+
 .create-box textarea{
  width:100%;
  min-height:115px;
@@ -437,6 +503,7 @@ header{
  resize:vertical;
  font-size:16px;
 }
+
 .create-options{
  display:flex;
  flex-wrap:wrap;
@@ -446,6 +513,7 @@ header{
  border-top:1px solid var(--border);
  padding-top:15px;
 }
+
 .ai-controls{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
@@ -476,17 +544,21 @@ header{
  font-size:13px;
  line-height:1.6;
 }
+
 .saved-section{
  max-width:1100px;
  width:90%;
  margin:0 auto 70px;
 }
+
 .saved-section h2{font-size:21px}
+
 .saved-grid{
  display:grid;
  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
  gap:15px;
 }
+
 .saved-card{
  background:#121d33;
  border:1px solid var(--border);
@@ -494,10 +566,17 @@ header{
  border-radius:13px;
  cursor:pointer;
 }
+
 .saved-card:hover{border-color:var(--cyan)}
+
 .saved-card small{color:var(--muted)}
-.empty{color:#77849d;font-size:14px}
-  /* MODAL */
+
+.empty{
+ color:#77849d;
+ font-size:14px;
+}
+
+/* MODAL */
 
 .modal{
  position:fixed;
@@ -508,6 +587,7 @@ header{
  justify-content:center;
  background:#000b;
 }
+
 .modal-box{
  width:min(450px,90%);
  padding:25px;
@@ -515,6 +595,7 @@ header{
  border:1px solid var(--border);
  border-radius:15px;
 }
+
 .modal-box input{
  width:100%;
  padding:12px;
@@ -526,6 +607,7 @@ header{
 }
 
 /* PRESENTATION */
+
 #present{
  position:fixed;
  inset:0;
@@ -535,6 +617,7 @@ header{
  align-items:center;
  justify-content:center;
 }
+
 #present-frame{
  width:min(95vw,calc(95vh * 1.7778));
  aspect-ratio:16/9;
@@ -543,6 +626,7 @@ header{
  background:#132344;
  box-shadow:0 20px 100px #000;
 }
+
 .present-controls{
  position:fixed;
  bottom:20px;
@@ -556,6 +640,7 @@ header{
  padding:10px;
  border-radius:12px;
 }
+
 .present-controls button{
  cursor:pointer;
  pointer-events:auto;
@@ -565,6 +650,7 @@ header{
  border-radius:7px;
  padding:10px 15px;
 }
+
 @media(max-width:800px){
  .right-panel{width:210px}
  .sidebar{width:55px}
@@ -575,6 +661,7 @@ header{
  .frame-content{padding:35px}
  .help{display:none}
 }
+
 @media(max-width:550px){
  .right-panel{display:none}
  .slide-navigator{width:112px;flex-basis:112px}
@@ -595,8 +682,10 @@ header{
   <div class="logo">VIZORA<span>.</span></div>
   <input id="projectName" class="project-name" value="Untitled Presentation">
  </div>
+
  <div class="header-right">
   <span id="saveStatus" class="status">Ready</span>
+  <button class="btn" onclick="goHome()">My Projects</button>
   <button class="btn" onclick="saveProject()">Save</button>
   <button class="btn primary" onclick="startPresentation()">Present ▶</button>
  </div>
@@ -623,6 +712,7 @@ header{
 
  <main class="canvas-area" id="canvas">
   <div id="world"></div>
+
   <div class="bottom">
    <button onclick="zoom(-0.15)">−</button>
    <span class="zoom-level" id="zoomLevel">100%</span>
@@ -630,11 +720,13 @@ header{
    <button onclick="fitCanvas()">Fit</button>
    <button onclick="resetCamera()">Reset</button>
   </div>
+
   <div class="help">Drag to move camera · Scroll to zoom · Select elements to edit</div>
  </main>
 
  <aside class="right-panel">
   <div class="panel-title">PROPERTIES</div>
+
   <div id="emptyProperties">
    <p class="hint">Select a frame or element to edit its properties.</p>
   </div>
@@ -644,23 +736,17 @@ header{
     <label>Slide Title</label>
     <input id="editTitle" oninput="updateFrame()">
    </div>
+
    <div class="group">
     <label>Description</label>
     <textarea id="editDesc" oninput="updateFrame()"></textarea>
    </div>
+
    <div class="group">
     <label>Zoom / Frame Shape</label>
     <select id="editShape" onchange="updateFrameShape()">
      <optgroup label="Classic Zoom Shapes">
-      <option value="prezi-rounded">Rounded Frame</option>
-      <option value="prezi-steps">Staircase / Steps</option>
-      <option value="prezi-wide">Wide Frame</option>
-      <option value="prezi-circle">Circle Zoom</option>
-      <option value="prezi-oval">Oval Zoom</option>
-      <option value="prezi-hex">Hexagon Zoom</option>
-      <option value="prezi-diamond">Diamond Zoom</option>
-      <option value="prezi-tilt">Tilted Frame</option>
-      <option value="prezi-card">Card Frame</option>
+      <option value="prezi-rounded">Rounded Frame</option><option value="prezi-steps">Staircase / Steps</option><option value="prezi-wide">Wide Frame</option><option value="prezi-circle">Circle Zoom</option><option value="prezi-oval">Oval Zoom</option><option value="prezi-hex">Hexagon Zoom</option><option value="prezi-diamond">Diamond Zoom</option><option value="prezi-tilt">Tilted Frame</option><option value="prezi-card">Card Frame</option><option value="prezi-orbit">Orbit Focus</option><option value="prezi-journey">Journey Path</option>
      </optgroup>
      <optgroup label="50 Additional Zoom Shapes">
       <option value="zoom-01">01. Octagon</option>
@@ -716,19 +802,29 @@ header{
      </optgroup>
     </select>
    </div>
-
    <div class="group">
     <label>Background Color</label>
     <input type="color" id="editBg" value="#142443" oninput="updateFrame()">
+   </div>
+
+   <div class="group">
+    <label>Title Font Size</label>
+    <input type="number" id="editTitleSize" min="18" max="100" value="48" oninput="updateFrame()">
+   </div>
+   <div class="group">
+    <label>Body Font Size</label>
+    <input type="number" id="editBodySize" min="10" max="48" value="21" oninput="updateFrame()">
    </div>
    <div class="group">
     <label>Title Color</label>
     <input type="color" id="editTitleColor" value="#ffffff" oninput="updateFrame()">
    </div>
+
    <div class="group">
     <label>Background Image</label>
     <button class="btn action-btn" onclick="document.getElementById('bgUpload').click()">Upload Image</button>
    </div>
+
    <button class="btn action-btn" onclick="centerSelected()">Focus on Frame</button>
    <button class="btn action-btn" onclick="deleteSelected()">Delete Frame</button>
   </div>
@@ -738,14 +834,17 @@ header{
     <label>Text Content</label>
     <textarea id="elementText" oninput="updateElement()"></textarea>
    </div>
+
    <div class="group">
     <label>Text Color</label>
     <input type="color" id="elementColor" oninput="updateElement()">
    </div>
+
    <div class="group">
     <label>Font Size</label>
     <input type="number" id="elementSize" min="8" max="150" oninput="updateElement()">
    </div>
+
    <button class="btn action-btn" onclick="deleteSelected()">Delete Element</button>
   </div>
 
@@ -764,6 +863,7 @@ header{
   <button class="btn action-btn" onclick="addFrame()">＋ New Frame</button>
   <button class="btn action-btn" onclick="addText()">＋ Add Text</button>
   <button class="btn action-btn" onclick="addShape()">＋ Add Shape</button>
+
   <div class="divider"></div>
   <p class="hint">
    VIZORA STUDIO<br>
@@ -771,10 +871,12 @@ header{
    Projects are saved locally in your browser.
   </p>
  </aside>
+
 </div>
 </div>
 
 <!-- HOME -->
+
 <div id="home">
  <div class="home-header">
   <div class="logo">VIZORA<span>.</span></div>
@@ -785,16 +887,20 @@ header{
  </div>
 
  <section class="hero">
+  <div class="hero-brand-art" aria-label="VIZORA presentation studio visual"><div class="brand-orbit orbit-a"></div><div class="brand-orbit orbit-b"></div><div class="brand-core">V</div><div class="brand-caption">AI PRESENTATION STUDIO</div></div>
   <div class="gradient" style="font-weight:bold;letter-spacing:4px">THE FUTURE OF PRESENTATIONS</div>
   <h1>Ideas deserve<br><span class="gradient">a bigger stage.</span></h1>
   <p>Create visual presentations, explore ideas through an infinite canvas, and bring your stories to life with VIZORA Studio.</p>
+
   <div class="create-box">
    <textarea id="prompt" placeholder="Describe the presentation you want VIZORA AI to create..."></textarea>
+
    <div class="ai-controls">
     <div><label for="language">LANGUAGE</label><select id="language"><option>English</option><option>Arabic</option></select></div>
     <div><label for="level">LANGUAGE LEVEL</label><select id="level"><option>Simple</option><option>Intermediate</option><option>Advanced</option></select></div>
     <div><label for="style">DESIGN STYLE</label><select id="style"><option>Modern Professional</option><option>Cinematic</option><option>Minimal</option><option>Creative Colorful</option><option>Academic</option><option>Dark Technology</option></select></div>
    </div>
+
    <div class="create-options">
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
      <button class="btn" onclick="document.getElementById('sourceUpload').click()">＋ Upload PDF / DOCX / PPTX / TXT</button>
@@ -805,6 +911,7 @@ header{
    <div id="aiProgress" class="ai-progress" role="status" aria-live="polite"></div>
    <p class="hint" style="margin:12px 0 0">Describe exactly what you need. VIZORA will choose a suitable slide count from your prompt and uploaded material. Never enter your Groq secret key here.</p>
   </div>
+
   <p style="font-size:12px;color:#71809e">VIZORA STUDIO · AI PRESENTATION GENERATOR · INFINITE CANVAS</p>
  </section>
 
@@ -821,6 +928,7 @@ header{
 <input type="file" id="sourceUpload" accept=".pdf,.docx,.pptx,.txt,.md" hidden>
 
 <!-- MODAL -->
+
 <div class="modal" id="welcomeModal">
  <div class="modal-box">
   <h2>Welcome to VIZORA</h2>
@@ -830,6 +938,7 @@ header{
 </div>
 
 <!-- PRESENTATION -->
+
 <div id="present">
  <div id="present-frame"></div>
  <div class="present-controls">
@@ -842,6 +951,7 @@ header{
 
 <script>
 /* STATE */
+
 let frames=[];
 let selected=null;
 let camera={x:100,y:80,scale:.65};
@@ -857,28 +967,34 @@ let pendingFileText='';
 const SUPABASE_URL='https://kmrklsltwpfiblmpkrli.supabase.co';
 const EDGE_FUNCTION_NAME='generate-presentation';
 const PUBLIC_KEY_STORAGE='vizora_supabase_public_key';
-const SUPABASE_PUBLIC_KEY='sb_publishable_d5PCXIzB6lClryDcApBPrg_xo90GiBO';
 
 /* HELPERS */
+
 const $=id=>document.getElementById(id);
+
 function uid(){
  return 'v'+Date.now()+Math.random().toString(36).slice(2,7);
 }
+
 function escapeHTML(str){
  return String(str).replace(/[&<>"']/g,c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;',
   '"':'&quot;',"'":'&#39;'
  }[c]));
 }
+
 function escapeAttr(str){
  return escapeHTML(str);
 }
+
 function setStatus(text){
  $('saveStatus').textContent=text;
 }
+
 function getFrame(id){
  return frames.find(f=>f.id===id);
 }
+
 function getElement(id){
  for(const f of frames){
   const el=f.elements.find(e=>e.id===id);
@@ -888,6 +1004,7 @@ function getElement(id){
 }
 
 /* PROJECT */
+
 function createBlankProject(){
  frames=[];
  frameCounter=0;
@@ -903,6 +1020,7 @@ function createBlankProject(){
  centerFrame(first);
  setStatus('New project');
 }
+
 function createProject(){
  const topic=$('prompt').value.trim();
  frames=[];
@@ -929,12 +1047,15 @@ function setAIProgress(message,show=true){
  box.textContent=message;
  box.style.display=show?'block':'none';
 }
+
 function formatApiError(value, depth=0){
+ // Never allow JavaScript's default "[object Object]" to reach the UI.
  if(value===null||value===undefined)return 'Unknown server error';
  if(depth>5){try{return JSON.stringify(value);}catch(_){return 'Unrecognized nested error';}}
  if(typeof value==='string'){
   const text=value.trim();
   if(!text)return 'Unknown server error';
+  // Some proxies/functions return a JSON object encoded as a string.
   if((text.startsWith('{')&&text.endsWith('}'))||(text.startsWith('[')&&text.endsWith(']'))){
    try{return formatApiError(JSON.parse(text),depth+1);}catch(_){}
   }
@@ -960,17 +1081,21 @@ function formatApiError(value, depth=0){
  }
  return String(value);
 }
+
 async function readApiResponse(response){
  const raw=await response.text();
  if(!raw)return {data:{},raw:''};
  try{return {data:JSON.parse(raw),raw};}
  catch(_){return {data:null,raw};}
 }
+
 function getPublicKey(){
- const saved=localStorage.getItem(PUBLIC_KEY_STORAGE);
- return saved || SUPABASE_PUBLIC_KEY;
+ // The connection key is stored locally; no key field is shown in the interface.
+ return localStorage.getItem(PUBLIC_KEY_STORAGE)||'';
 }
+
 function makeVisualURL(query,index=0){
+ // Reliable curated Unsplash photos as a fallback when an image API is blocked.
  const q=String(query||'').toLowerCase();
  const sets=[
   {words:['computer','technology','digital','software','program','internet','ai','artificial','data','cyber'],ids:['photo-1516321318423-f06f85e504b3','photo-1498050108023-c5249f4df085','photo-1550745165-9bc0b252726f','photo-1519389950473-47ba0277781c']},
@@ -983,6 +1108,7 @@ function makeVisualURL(query,index=0){
  const id=pool[Math.abs(index)%pool.length];
  return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=1600&q=85';
 }
+
 function addImageFallback(img,query,index=0){
  if(!img)return;
  img.dataset.fallback=makeVisualURL(query,index);
@@ -991,6 +1117,7 @@ function addImageFallback(img,query,index=0){
   else{this.style.display='none';}
  };
 }
+
 async function findRelevantImage(query,index=0){
  const q=String(query||'').trim().slice(0,110)||'technology education';
  const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*';
@@ -1010,6 +1137,7 @@ async function findRelevantImage(query,index=0){
   return makeVisualURL(q,index);
  }
 }
+
 async function callVizoraAI(payload,key){
  const response=await fetch(SUPABASE_URL+'/functions/v1/'+EDGE_FUNCTION_NAME,{
   method:'POST',
@@ -1026,14 +1154,15 @@ async function callVizoraAI(payload,key){
  }
  return data;
 }
+
 function convertAISlideToFrame(slide,index,topic,theme={}){
- const points=Array.isArray(slide.keyPoints)?slide.keyPoints:(Array.isArray(slide.bullets)?slide.bullets:[]);
- const rawBody=slide.body??slide.content??slide.text??slide.description??'';
+ const points=Array.isArray(slide.keyPoints)?slide.keyPoints:(Array.isArray(slide.bullets)?slide.bullets:(Array.isArray(slide.points)?slide.points:[]));
+ const rawBody=slide.body??slide.content??slide.text??slide.description??slide.summary??'';
  const content=Array.isArray(rawBody)?rawBody.map(point=>'• '+String(point)).join('\n'):String(rawBody||'');
  const description=[slide.subtitle||'',content,...points.map(point=>'• '+String(point))].filter(Boolean).join('\n\n');
  return {
   id:uid(),x:0,y:0,width:850,height:478,preziShape:'prezi-rounded',
-  title:slide.title||('Slide '+(index+1)),desc:description,
+  title:slide.title||slide.heading||('Slide '+(index+1)),desc:description,titleSize:48,bodySize:21,
   bg:slide.background||theme.background||'#142443',bgImage:'',
   titleColor:theme.text||'#ffffff',elements:[],
   speakerNotes:slide.speakerNotes||'',
@@ -1043,220 +1172,114 @@ function convertAISlideToFrame(slide,index,topic,theme={}){
   accentColor:slide.accentColor||theme.accent||'#25d9e8'
  };
 }
+
 async function generatePresentation(){
  const topic=$('prompt').value.trim();
  const key=getPublicKey();
  const button=$('generateButton');
  if(!topic){alert('Please describe the presentation topic first.');$('prompt').focus();return;}
  if(!key){alert('Supabase connection is not configured on this browser yet.');return;}
+
  const language=$('language').value;
  const level=$('level').value;
  const style=$('style').value;
-   const TOKEN_BUDGET=1000;
- const OUTLINE_TOKEN_BUDGET=120;
-
- const additionalInstructions=
- 'GLOBAL OUTPUT TOKEN LIMIT: The complete presentation must use at most 1000 generated output tokens across the outline and every slide combined. This is one shared budget, never 1000 tokens per slide. Keep the outline extremely compact (maximum 120 output tokens) and divide the remaining budget evenly across all slides. Use short titles and concise, meaningful bullets. Preserve essential facts; remove repetition, filler, long examples and unnecessary speaker notes. Do not exceed the per-request maxOutputTokens supplied by the application. Follow the user prompt closely: obey the requested subject, audience, tone, structure, sequence, examples and constraints. If the user explicitly requests a slide count in the prompt, follow it. Otherwise decide the appropriate number of slides based on topic complexity and source material. Never paste the prompt itself onto slides. Uploaded source material takes priority over outside assumptions.';
-
- const common={
-  prompt:topic,
-  language,
-  level,
-  style,
-  mode:'zoom',
-  fileText:pendingFileText||'',
-  additionalInstructions,
-  tokenBudget:TOKEN_BUDGET
- };
-
+ const additionalInstructions='Follow the user prompt closely: obey the requested subject, audience, tone, structure, sequence, examples and constraints. If the user explicitly requests a slide count in the prompt, follow it. Otherwise decide the appropriate number of slides based on topic complexity and source material. Do not use a fixed default slide count. Use concise but meaningful slide text, specific image search phrases, and useful speaker notes. Never paste the prompt itself onto slides. Uploaded source material takes priority over outside assumptions.';
+ const common={prompt:topic,language,level,style,mode:'zoom',fileText:pendingFileText||'',additionalInstructions};
  localStorage.setItem(PUBLIC_KEY_STORAGE,key);
- button.disabled=true;
- button.textContent='Planning…';
- setAIProgress('Step 1/2: Planning presentation…');
+ button.disabled=true;button.textContent='Planning…';
+ setAIProgress('Step 1/2: VIZORA is planning the presentation…');
 
  try{
-  const plan=await callVizoraAI({
-   ...common,
-   action:'create_outline',
-   maxOutputTokens:OUTLINE_TOKEN_BUDGET
-  },key);
-
-  if(!Array.isArray(plan.outline)||!plan.outline.length){
-   throw new Error('The AI did not return a presentation outline.');
+  // Request 1: create a compact outline only.
+  const plan=await callVizoraAI({...common,action:'create_outline'},key);
+  // Accept the supported response envelopes used by different deployed function versions.
+  const planData=plan.data||plan.result||plan.presentation||plan;
+  let outline=planData.outline||planData.slides||plan.outline||plan.slides;
+  if(typeof outline==='string'){try{outline=JSON.parse(outline)}catch(_){outline=[]}}
+  if(!Array.isArray(outline)||!outline.length){
+   const detail=formatApiError(planData.error||planData.message||'The AI response did not contain an outline or slides.');
+   throw new Error('The generation service returned an unexpected response. '+detail);
   }
-
-  const outline=plan.outline;
-  const theme=plan.theme||{};
+  const theme=planData.theme||plan.theme||{};
+  const planTitle=planData.title||plan.title||topic;
   const total=outline.length;
+  const alreadyGenerated=!!(outline[0]&&typeof outline[0]==='object'&&(outline[0].body||outline[0].content||outline[0].description||outline[0].keyPoints||outline[0].bullets));
 
-  frames=[];
-  frameCounter=0;
-  projectId=uid();
-
-  $('projectName').value=(plan.title||topic).slice(0,60);
+  // Start a new project only after the outline is valid.
+  frames=[];frameCounter=0;projectId=uid();
+  $('projectName').value=String(planTitle).slice(0,60);
   $('home').style.display='none';
   renderAll();
 
+  // Request 2+: one isolated Edge Function request per slide.
   for(let i=0;i<total;i++){
    button.textContent='Creating '+(i+1)+'/'+total+'…';
-
-   setAIProgress(
-    'Step 2/2: Creating slide '+(i+1)+' of '+total+
-    '. Completed slides are kept if a later slide fails.'
-   );
-
-   const result=await callVizoraAI({
-    ...common,
-    action:'generate_slide',
-    maxOutputTokens:Math.max(
-     1,
-     Math.floor((TOKEN_BUDGET-OUTLINE_TOKEN_BUDGET)/total)
-    ),
-    outlineItem:typeof outline[i]==='string'
-     ?outline[i]
-     :JSON.stringify(outline[i]),
-    slideNumber:i+1,
-    totalSlides:total,
-    previousSlideTitles:frames.map(f=>f.title)
-   },key);
-
-   const slide=result.slide||
-    (Array.isArray(result.slides)?result.slides[0]:null);
-
-   if(!slide){
-    throw new Error('The AI returned no content for slide '+(i+1)+'.');
+   setAIProgress('Step 2/2: Creating slide '+(i+1)+' of '+total+'. Completed slides are kept if a later slide fails.');
+   let slide;
+   if(alreadyGenerated){
+    slide=outline[i];
+   }else{
+    const result=await callVizoraAI({
+     ...common,
+     action:'generate_slide',
+     outlineItem:typeof outline[i]==='string'?outline[i]:JSON.stringify(outline[i]),
+     slideNumber:i+1,
+     totalSlides:total,
+     previousSlideTitles:frames.map(f=>f.title)
+    },key);
+    const resultData=result.data||result.result||result;
+    slide=resultData.slide||(Array.isArray(resultData.slides)?resultData.slides[0]:null);
    }
-
+   if(!slide)throw new Error('The AI returned no content for slide '+(i+1)+'.');
    const frame=convertAISlideToFrame(slide,i,topic,theme);
-
-   if(!frame.desc||frame.desc.trim().length<15){
-    throw new Error('Slide '+(i+1)+' did not contain enough explanation.');
-   }
-
-   frames.push(frame);
-   frameCounter=frames.length;
-
-   arrangePreziFrames();
-   renderAll();
-
-   if(i===0){
-    selectItem(frame.id);
-    centerFrame(frame);
-   }
-
+   if(frame.desc.trim().length<15)throw new Error('Slide '+(i+1)+' did not contain enough explanation.');
+   frames.push(frame);frameCounter=frames.length;
+   arrangePreziFrames();renderAll();
+   if(i===0){selectItem(frame.id);centerFrame(frame);}
    setStatus('Generated '+frames.length+' of '+total+' slides');
   }
 
+  // Retrieve visual assets in small batches to avoid overwhelming the browser.
   for(let i=0;i<frames.length;i+=3){
    const batch=frames.slice(i,i+3);
-
    await Promise.all(batch.map(async(f,offset)=>{
     const index=i+offset;
-
-    const query=[
-     f.imageSearchQuery,
-     f.visualDescription,
-     f.title,
-     topic
-    ].filter(Boolean).join(' ');
-
+    const query=[f.imageSearchQuery,f.visualDescription,f.title,topic].filter(Boolean).join(' ').slice(0,180);
     f.bgImage=await findRelevantImage(query,index);
-    f.sideImage=await findRelevantImage(
-     query+' related photo detail',
-     index+3
-    );
-
-    const node=document.querySelector(
-     '#frame-'+f.id+' .frame-bg'
-    );
-
+    f.sideImage=await findRelevantImage(query+' related photo detail',index+3);
+    const node=document.querySelector('#frame-'+f.id+' .frame-bg');
     if(node){
      let img=node.querySelector('img.auto-visual');
-
-     if(!img){
-      img=document.createElement('img');
-      img.className='auto-visual';
-      img.alt=f.title+' visual';
-      img.loading='lazy';
-      node.prepend(img);
-     }
-
-     addImageFallback(img,query,index);
-     img.src=f.bgImage;
-
+     if(!img){img=document.createElement('img');img.className='auto-visual';img.alt=f.title+' visual';img.loading='lazy';node.prepend(img);}
+     addImageFallback(img,query,index);img.src=f.bgImage;
      const frameNode=document.getElementById('frame-'+f.id);
-
      if(frameNode){
       frameNode.classList.add('has-side-photo');
-
       let side=frameNode.querySelector('.frame-side-photo');
-
-      if(!side){
-       side=document.createElement('img');
-       side.className='frame-side-photo';
-       side.alt='Related image: '+f.title;
-       frameNode.appendChild(side);
-      }
-
-      addImageFallback(
-       side,
-       query+' related photo detail',
-       index+3
-      );
-
-      side.src=f.sideImage||f.bgImage;
+      if(!side){side=document.createElement('img');side.className='frame-side-photo';side.alt='Related image: '+f.title;frameNode.appendChild(side);}
+      addImageFallback(side,query+' related photo detail',index+3);side.src=f.sideImage||f.bgImage;
      }
     }
    }));
   }
-
-  if(frames.length){
-   selectItem(frames[0].id);
-   centerFrame(frames[0]);
-  }
-
-  setAIProgress(
-   '✓ Presentation generated successfully: '+
-   frames.length+' slides. Edit, save, or present.',
-   true
-  );
-
-  setStatus('AI presentation ready');
-  saveProject();
-
+  if(frames.length){selectItem(frames[0].id);centerFrame(frames[0]);}
+  setAIProgress('✓ Presentation generated successfully: '+frames.length+' slides. Edit, save, or present.',true);
+  setStatus('AI presentation ready');saveProject();
  }catch(error){
   console.error('VIZORA generation error:',error);
-
-  const message=formatApiError(
-   error&&error.message?error.message:error
-  );
-
+  const message=formatApiError(error&&error.message?error.message:error);
   if(frames.length){
    renderAll();
-
-   setAIProgress(
-    'Generation paused after '+frames.length+
-    ' completed slide(s). Your completed slides are still available. Error: '+
-    message,
-    true
-   );
-
-   setStatus('Partial presentation — '+frames.length+' slides saved');
+   setAIProgress('Generation paused after '+frames.length+' completed slide(s). Your completed slides are still available. Error: '+message,true);
+   setStatus('Partial presentation — '+frames.length+' slides saved in workspace');
    saveProject();
-
-   alert(
-    'Generation paused. '+frames.length+
-    ' completed slide(s) were kept.\n\n'+message
-   );
-
+   alert('Generation paused. '+frames.length+' completed slide(s) were kept.\n\n'+message);
   }else{
    setAIProgress('Generation failed: '+message,true);
    alert('Could not generate the presentation.\n\n'+message);
   }
-
  }finally{
-  button.disabled=false;
-  button.textContent='✦ Generate with AI →';
+  button.disabled=false;button.textContent='✦ Generate with AI →';
  }
 }
 
@@ -1265,45 +1288,17 @@ async function applyAIEdit(){
  const key=getPublicKey();
  const button=$('applyAIEdit');
  const status=$('aiEditStatus');
-
- if(!instruction){
-  alert('Write the change you want first.');
-  $('aiEditInstruction').focus();
-  return;
- }
-
- if(!frames.length){
-  alert('Generate or open a presentation first.');
-  return;
- }
-
- if(!key){
-  alert('Supabase connection is not configured on this browser yet.');
-  return;
- }
-
- const original=frames.map(f=>({
-  ...f,
-  elements:Array.isArray(f.elements)?f.elements.slice():[]
- }));
-
- button.disabled=true;
- button.textContent='Applying changes…';
-
+ if(!instruction){alert('Write the change you want first.');$('aiEditInstruction').focus();return;}
+ if(!frames.length){alert('Generate or open a presentation first.');return;}
+ if(!key){alert('Supabase connection is not configured on this browser yet.');return;}
+ const original=frames.map(f=>({...f,elements:Array.isArray(f.elements)?f.elements.slice():[]}));
+ button.disabled=true;button.textContent='Applying changes…';
  try{
   for(let i=0;i<original.length;i++){
-   status.textContent=
-    'Applying your change to slide '+(i+1)+' of '+original.length+'…';
-
+   status.textContent='Applying your change to slide '+(i+1)+' of '+original.length+'…';
    const old=original[i];
-
    const result=await callVizoraAI({
     action:'generate_slide',
-    tokenBudget:1000,
-    maxOutputTokens:Math.max(
-     1,
-     Math.floor(1000/original.length)
-    ),
     editMode:true,
     prompt:'Edit the existing presentation slide. Preserve its subject and all content not affected by the instruction.',
     language:'English',
@@ -1312,79 +1307,31 @@ async function applyAIEdit(){
     totalSlides:original.length,
     outlineItem:old.title,
     editInstruction:instruction,
-    existingSlide:{
-     title:old.title,
-     body:old.desc,
-     speakerNotes:old.speakerNotes||'',
-     visualDescription:old.visualDescription||'',
-     imageSearchQuery:old.imageSearchQuery||''
-    },
+    existingSlide:{title:old.title,body:old.desc,speakerNotes:old.speakerNotes||'',visualDescription:old.visualDescription||'',imageSearchQuery:old.imageSearchQuery||''},
     previousSlideTitles:original.slice(0,i).map(x=>x.title),
-    additionalInstructions:
-     'Apply the requested change while preserving all unrelated content. Do not summarize or remove useful explanations.'
+    additionalInstructions:'Apply the requested change while preserving all unrelated content. Do not summarize or remove useful explanations.'
    },key);
-
    const slide=result.slide;
-
-   if(!slide){
-    throw new Error('No updated content returned for slide '+(i+1)+'.');
-   }
-
-   const updated=convertAISlideToFrame(slide,i,'',{});
+   if(!slide)throw new Error('No updated content returned for slide '+(i+1)+'.');
+   const updated=convertAISlideToFrame(slide,i,'',{}); 
    const previous=frames[i];
-
-   frames[i]={
-    ...previous,
-    title:updated.title||previous.title,
-    desc:updated.desc||previous.desc,
-    speakerNotes:slide.speakerNotes||previous.speakerNotes,
-    visualDescription:slide.visualDescription||previous.visualDescription,
-    imageSearchQuery:slide.imageSearchQuery||previous.imageSearchQuery,
-    accentColor:slide.accentColor||previous.accentColor
-   };
-
+   frames[i]={...previous,title:updated.title||previous.title,desc:updated.desc||previous.desc,speakerNotes:slide.speakerNotes||previous.speakerNotes,visualDescription:slide.visualDescription||previous.visualDescription,imageSearchQuery:slide.imageSearchQuery||previous.imageSearchQuery,accentColor:slide.accentColor||previous.accentColor};
    renderAll();
-   saveProject();
   }
-
-  frameCounter=frames.length;
-  arrangePreservingPositions();
-  renderAll();
-
-  if(frames.length){
-   selectItem(frames[0].id);
-   centerFrame(frames[0]);
-  }
-
-  saveProject();
-  $('aiEditInstruction').value='';
-  status.textContent='✓ Changes applied and project saved.';
-
+  frameCounter=frames.length;arrangePreservingPositions();renderAll();
+  if(frames.length){selectItem(frames[0].id);centerFrame(frames[0]);}
+  saveProject();$('aiEditInstruction').value='';
+  status.textContent='✓ Changes applied to all slides and project saved.';
  }catch(err){
   console.error(err);
-
   const message=formatApiError(err);
-
-  status.textContent='Edit paused. '+message;
-
-  alert(
-   'Could not finish all edits. Changes already applied were kept.\n\n'+
-   message
-  );
-
- }finally{
-  button.disabled=false;
-  button.textContent='✦ Apply AI Changes';
- }
+  status.textContent='Edit paused. Completed slide changes were kept. '+message;
+  alert('Could not finish all edits. Changes already applied were kept.\n\n'+message);
+ }finally{button.disabled=false;button.textContent='✦ Apply AI Changes';}
 }
 
 function arrangePreservingPositions(){
- frames.forEach((f,i)=>{
-  if(typeof f.x!=='number'||typeof f.y!=='number'){
-   f.x=(i%3)*1050;
-   f.y=Math.floor(i/3)*650;
-  }
- });
+ frames.forEach((f,i)=>{if(typeof f.x!=='number'||typeof f.y!=='number'){f.x=(i%3)*1050;f.y=Math.floor(i/3)*650;}});
 }
 
 function goHome(){
@@ -1405,43 +1352,31 @@ function saveProject(){
 
   projectId=data.id;
 
-  const all=JSON.parse(
-   localStorage.getItem('vizora_projects')||'[]'
-  );
-
+  const parsed=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
+  const all=Array.isArray(parsed)?parsed:[];
   const index=all.findIndex(p=>p.id===data.id);
 
   if(index>=0)all[index]=data;
   else all.unshift(data);
 
-  localStorage.setItem(
-   'vizora_projects',
-   JSON.stringify(all.slice(0,30))
-  );
+  localStorage.setItem('vizora_projects',JSON.stringify(all.slice(0,30)));
 
   setStatus('✓ Saved');
-
  }catch(e){
   setStatus('Storage error');
-  console.error('VIZORA save error:',e);
-  alert(
-   'Could not save. The project may contain images that exceed browser storage limits.'
-  );
+  alert('Could not save. The project may contain images that exceed browser storage limits.');
  }
 }
 
 function openProject(id){
- const all=JSON.parse(
-  localStorage.getItem('vizora_projects')||'[]'
- );
-
+ const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
  const data=all.find(p=>p.id===id);
+
  if(!data)return;
 
  frames=data.frames||[];
  projectId=data.id;
  frameCounter=frames.length;
-
  $('projectName').value=data.name||'Untitled Presentation';
  $('home').style.display='none';
  $('app').style.display='flex';
@@ -1456,66 +1391,107 @@ function openProject(id){
 
 function openRecent(){
  renderSavedProjects();
- $('home').scrollTo({
-  top:$('home').scrollHeight,
-  behavior:'smooth'
- });
+ $('home').scrollTo({top:$('home').scrollHeight,behavior:'smooth'});
 }
 
 function renderSavedProjects(){
- const all=JSON.parse(
-  localStorage.getItem('vizora_projects')||'[]'
- );
+ const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
 
- $('savedGrid').innerHTML=all.length
-  ?all.map(p=>`
-   <div class="saved-card" onclick="openProject('${escapeAttr(p.id)}')">
-    <div style="font-size:28px;margin-bottom:15px">▣</div>
-    <strong>${escapeHTML(p.name)}</strong>
-    <p><small>${(p.frames||[]).length} Frames</small></p>
-    <small>${new Date(p.savedAt).toLocaleDateString()}</small>
-   </div>
-  `).join('')
-  :'<p class="empty">No saved projects yet.</p>';
+ $('savedGrid').innerHTML=all.length?
+ all.map(p=>`
+ <div class="saved-card" onclick="openProject('${p.id}')">
+  <div style="font-size:28px;margin-bottom:15px">▣</div>
+  <strong>${escapeHTML(p.name)}</strong>
+  <p><small>${(p.frames||[]).length} Frames</small></p>
+  <small>${new Date(p.savedAt).toLocaleDateString()}</small>
+ </div>`).join(''):
+ '<p class="empty">No saved projects yet.</p>';
 }
-  /* FRAMES */
 
+/* FRAMES */
+
+// Place slides on a spatial path, rather than in a flat row, like a Prezi canvas.
 function arrangePreziFrames(){
+ const shapes=['prezi-wide','prezi-steps','prezi-circle','prezi-tilt','prezi-rounded','prezi-hex'];
  frames.forEach((f,i)=>{
-  if(typeof f.x!=='number'||typeof f.y!=='number'){
-   f.x=(i%3)*1050;
-   f.y=Math.floor(i/3)*650;
+  if(i===0){f.x=0;f.y=0;f.width=1050;f.height=590;}
+  else{
+   const angle=(i-1)*1.42;
+   const radius=760+Math.floor((i-1)/5)*420;
+   f.x=Math.round(Math.cos(angle)*radius + (i%2?220:-180));
+   f.y=Math.round(Math.sin(angle)*radius*.72 + (i%3-1)*170);
+   f.width=i%4===0?760:850;
+   f.height=Math.round(f.width*9/16);
   }
+  if(!f.preziShape)f.preziShape=shapes[i%shapes.length];
  });
 }
 
 function addFrame(){
+ frameCounter++;
+
  const f={
   id:uid(),
-  title:'New Topic',
-  desc:'Add your explanation here.',
-  x:frames.length*180,
-  y:frames.length*100,
-  width:760,
-  height:480,
-  bg:'#172554',
-  titleColor:'#ffffff',
+  x:0,
+  y:0,
+  width:850,
+  height:478,
   preziShape:'prezi-rounded',
+  title:'New Presentation Slide',
+  desc:'Add your content here.',
+  bg:'#142443',
   bgImage:'',
+  titleColor:'#ffffff',
   elements:[]
  };
 
  frames.push(f);
- frameCounter=frames.length;
- renderFrame(f);
+ arrangePreziFrames();
+ frames.forEach(renderFrame);
+
  selectItem(f.id);
- centerFrame(f);
- saveProject();
+
+ return f;
 }
 
-/* ZOOM SHAPES */
-
-const EXTRA_ZOOM_CLIPS={
+// Fifty extra frame masks. The selected value is stored in each frame and in saved projects.
+const EXTRA_ZOOM_CLIPS = {
+ 'zoom-01':'polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)',
+ 'zoom-02':'polygon(50% 0,100% 100%,0 100%)',
+ 'zoom-03':'polygon(20% 0,80% 0,100% 100%,0 100%)',
+ 'zoom-04':'polygon(15% 0,85% 0,100% 100%,0 100%)',
+ 'zoom-05':'polygon(0 0,82% 0,100% 18%,100% 100%,18% 100%,0 82%)',
+ 'zoom-06':'polygon(12% 0,88% 0,100% 12%,100% 88%,88% 100%,12% 100%,0 88%,0 12%)',
+ 'zoom-07':'polygon(0 0,82% 0,100% 18%,100% 82%,82% 100%,0 100%)',
+ 'zoom-08':'polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%)',
+ 'zoom-09':'polygon(0 0,75% 0,100% 50%,75% 100%,0 100%,18% 50%)',
+ 'zoom-10':'polygon(0 0,72% 0,100% 50%,72% 100%,0 100%,15% 50%)',
+ 'zoom-11':'polygon(0 0,100% 0,82% 50%,100% 100%,0 100%,18% 50%)',
+ 'zoom-12':'polygon(18% 0,82% 0,100% 50%,82% 100%,18% 100%,0 50%)',
+ 'zoom-13':'polygon(0 18%,50% 0,100% 18%,100% 100%,0 100%)',
+ 'zoom-14':'polygon(0 0,100% 0,100% 82%,50% 100%,0 82%)',
+ 'zoom-15':'polygon(25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%,0 25%,25% 25%)',
+ 'zoom-16':'polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)',
+ 'zoom-17':'polygon(50% 0,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%)',
+ 'zoom-18':'polygon(50% 0,62% 35%,100% 50%,62% 65%,50% 100%,38% 65%,0 50%,38% 35%)',
+ 'zoom-19':'polygon(50% 0,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0 50%,25% 39%,15% 15%,39% 25%)',
+ 'zoom-20':'polygon(50% 0,62% 27%,90% 10%,73% 38%,100% 50%,73% 62%,90% 90%,62% 73%,50% 100%,38% 73%,10% 90%,27% 62%,0 50%,27% 38%,10% 10%,38% 27%)',
+ 'zoom-21':'polygon(50% 0,62% 15%,80% 8%,84% 28%,100% 40%,86% 55%,90% 78%,68% 82%,50% 100%,32% 82%,10% 78%,14% 55%,0 40%,16% 28%,20% 8%,38% 15%)',
+ 'zoom-22':'polygon(50% 0,100% 25%,85% 100%,15% 100%,0 25%)',
+ 'zoom-23':'polygon(50% 0,100% 20%,90% 80%,50% 100%,10% 80%,0 20%)',
+ 'zoom-24':'polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)',
+ 'zoom-25':'polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)',
+ 'zoom-26':'polygon(0 0,100% 0,100% 100%,0 100%,10% 50%)',
+ 'zoom-27':'polygon(0 0,100% 0,90% 50%,100% 100%,0 100%)',
+ 'zoom-28':'polygon(0 18%,20% 0,80% 0,100% 18%,100% 82%,80% 100%,20% 100%,0 82%)',
+ 'zoom-29':'polygon(0 0,100% 0,90% 30%,100% 50%,90% 70%,100% 100%,0 100%,10% 70%,0 50%,10% 30%)',
+ 'zoom-30':'polygon(0 0,100% 0,100% 100%,0 100%,8% 50%)',
+ 'zoom-31':'polygon(0 0,100% 0,100% 100%,0 100%,0 70%,10% 60%,0 50%,10% 40%)',
+ 'zoom-32':'polygon(0 0,100% 0,90% 50%,100% 100%,0 100%,10% 50%)',
+ 'zoom-33':'polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%)',
+ 'zoom-34':'polygon(0 0,100% 0,85% 100%,15% 100%)',
+ 'zoom-35':'polygon(15% 0,100% 0,85% 100%,0 100%)',
+ 'zoom-36':'polygon(0 0,85% 0,100% 15%,100% 100%,15% 100%,0 85%)',
  'zoom-37':'polygon(15% 0,100% 0,100% 85%,85% 100%,0 100%,0 15%)',
  'zoom-38':'polygon(0 0,100% 0,100% 80%,80% 100%,0 100%)',
  'zoom-39':'polygon(0 0,80% 0,100% 20%,100% 100%,0 100%)',
@@ -1524,24 +1500,17 @@ const EXTRA_ZOOM_CLIPS={
  'zoom-42':'polygon(50% 0,100% 25%,75% 100%,25% 100%,0 25%)',
  'zoom-43':'polygon(0 25%,50% 0,100% 25%,75% 100%,25% 100%)',
  'zoom-44':'polygon(50% 0,100% 50%,50% 100%,0 50%,25% 50%)',
- 'zoom-45':'polygon(50% 0,90% 25%,100% 75%,50% 100%,0 75%,10% 25%)',
- 'zoom-46':'polygon(50% 0,100% 50%,50% 100%,0 50%,20% 20%)',
- 'zoom-47':'polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%)',
- 'zoom-48':'polygon(0 0,80% 0,100% 20%,100% 80%,80% 100%,0 100%,15% 50%)',
- 'zoom-49':'polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%)'
+ 'zoom-45':'polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)',
+ 'zoom-46':'polygon(50% 0,90% 25%,100% 75%,50% 100%,0 75%,10% 25%)',
+ 'zoom-47':'polygon(50% 0,100% 50%,50% 100%,0 50%,20% 20%)',
+ 'zoom-48':'polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%)',
+ 'zoom-49':'polygon(0 0,80% 0,100% 20%,100% 80%,80% 100%,0 100%,15% 50%)',
+ 'zoom-50':'polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%)',
 };
-
-function applyFrameMask(node,shape){
+function applyFrameMask(node, shape){
  if(!node)return;
-
- if(EXTRA_ZOOM_CLIPS[shape]){
-  node.style.clipPath=EXTRA_ZOOM_CLIPS[shape];
-  node.style.borderRadius='0';
-  return;
- }
-
+ if(EXTRA_ZOOM_CLIPS[shape]){node.style.clipPath=EXTRA_ZOOM_CLIPS[shape];node.style.borderRadius='0';return;}
  node.style.clipPath='';
-
  if(shape==='prezi-circle')node.style.borderRadius='50%';
  else if(shape==='prezi-oval')node.style.borderRadius='50% / 34%';
  else if(shape==='prezi-rounded')node.style.borderRadius='42px';
@@ -1550,118 +1519,84 @@ function applyFrameMask(node,shape){
  else if(shape==='prezi-diamond')node.style.clipPath='polygon(50% 0,100% 50%,50% 100%,0 50%)';
  else if(shape==='prezi-steps')node.style.clipPath='polygon(0 0,72% 0,72% 18%,82% 18%,82% 36%,92% 36%,92% 54%,100% 54%,100% 100%,0 100%)';
  else if(shape==='prezi-wide')node.style.borderRadius='24px';
+ else if(shape==='prezi-orbit'){node.style.borderRadius='50% / 38%';node.style.border='3px solid rgba(37,217,232,.8)';}
+ else if(shape==='prezi-journey'){node.style.clipPath='polygon(0 12%,88% 0,100% 50%,88% 100%,0 88%,12% 50%)';}
  else if(shape==='prezi-tilt')node.style.transform='rotate(-2deg)';
 }
 
-/* TEXT FIT */
-
-function autoFitText(element,options={}){
+// Automatically reduce text size until the complete text fits its available box.
+// Used in the editor and presentation mode, including after edits and resizing.
+function autoFitText(element, options={}){
  if(!element)return;
-
- const baseSize=Number(options.baseSize)||
-  parseFloat(getComputedStyle(element).fontSize)||20;
-
+ const baseSize=Number(options.baseSize)||parseFloat(getComputedStyle(element).fontSize)||20;
  const minSize=Number(options.minSize)||10;
  const step=Number(options.step)||0.5;
-
  element.style.fontSize=baseSize+'px';
  element.style.overflowX='hidden';
  element.style.overflowY='hidden';
-
  let size=baseSize;
-
  for(let i=0;i<100;i++){
-  if(
-   element.scrollHeight<=element.clientHeight+1&&
-   element.scrollWidth<=element.clientWidth+1
-  )break;
-
+  if(element.scrollHeight<=element.clientHeight+1 && element.scrollWidth<=element.clientWidth+1)break;
   if(size<=minSize)break;
-
   size=Math.max(minSize,size-step);
   element.style.fontSize=size+'px';
  }
-
- if(
-  element.scrollHeight>element.clientHeight+1||
-  element.scrollWidth>element.clientWidth+1
- ){
+ // If the text is exceptionally long, keep it accessible instead of hiding it.
+ if(element.scrollHeight>element.clientHeight+1 || element.scrollWidth>element.clientWidth+1){
   element.style.overflowY='auto';
   element.style.overflowX='hidden';
  }
 }
-
 function autoFitFrameText(frameNode){
  if(!frameNode)return;
-
  const title=frameNode.querySelector('.frame-title');
  const description=frameNode.querySelector('.frame-description');
-
  if(title)autoFitText(title,{baseSize:48,minSize:18});
  if(description)autoFitText(description,{baseSize:21,minSize:10});
 }
-
 function autoFitPresentationText(){
  const target=document.getElementById('present-frame');
  if(!target)return;
-
  const title=target.querySelector('.present-title');
  const description=target.querySelector('.present-description');
-
- if(title)autoFitText(title,{
-  baseSize:Math.min(65,Math.max(24,window.innerWidth*0.05)),
-  minSize:18
- });
-
- if(description)autoFitText(description,{
-  baseSize:Math.min(27,Math.max(13,window.innerWidth*0.02)),
-  minSize:11
- });
+ if(title)autoFitText(title,{baseSize:Math.min(65,Math.max(24,window.innerWidth*0.05)),minSize:18});
+ if(description)autoFitText(description,{baseSize:Math.min(27,Math.max(13,window.innerWidth*0.02)),minSize:11});
 }
-
 window.addEventListener('resize',()=>{
  document.querySelectorAll('.frame').forEach(autoFitFrameText);
  autoFitPresentationText();
 });
-
-/* RENDER FRAME */
 
 function renderFrame(f){
  const old=document.getElementById('frame-'+f.id);
  if(old)old.remove();
 
  const div=document.createElement('div');
-
- div.className='frame '+(f.preziShape||'prezi-rounded')+
-  (f.bgImage?' has-side-photo':'');
-
+ div.className='frame '+(f.preziShape||'prezi-rounded')+(f.bgImage?' has-side-photo':'');
  div.id='frame-'+f.id;
  div.style.left=f.x+'px';
  div.style.top=f.y+'px';
  div.style.width=f.width+'px';
  div.style.height=f.height+'px';
-
  applyFrameMask(div,f.preziShape||'prezi-rounded');
 
  div.innerHTML=`
- <div class="frame-bg" style="background-color:${escapeAttr(f.bg)}">
-  ${f.bgImage?'<img class="auto-visual" src="'+escapeAttr(f.bgImage)+'" alt="Slide visual" loading="lazy">':''}
- </div>
+ <div class="frame-bg" style="background-color:${escapeAttr(f.bg)}">${f.bgImage?'<img class=\"auto-visual\" src=\"'+escapeAttr(f.bgImage)+'\" alt=\"Slide visual\" loading=\"lazy\" onerror=\"this.style.display=\'none\'\">':''}</div>
  ${f.bgImage?'<img class="frame-side-photo" src="'+escapeAttr(f.bgImage)+'" alt="Related topic image" loading="lazy">':''}
  <div class="frame-content">
   <div class="tag">VIZORA PRESENTATION</div>
-  <h1 class="frame-title" style="color:${escapeAttr(f.titleColor)}">${escapeHTML(f.title)}</h1>
-  <p class="frame-description" style="white-space:pre-line">${escapeHTML(f.desc)}</p>
+  <h1 class="frame-title" style="color:${escapeAttr(f.titleColor)};font-size:${Number(f.titleSize)||48}px">${escapeHTML(f.title)}</h1>
+  <p class="frame-description" style="white-space:pre-line;font-size:${Number(f.bodySize)||21}px">${escapeHTML(f.desc)}</p>
  </div>
  <div class="frame-number">${frames.indexOf(f)+1}</div>
  `;
 
  $('world').appendChild(div);
-
  requestAnimationFrame(()=>autoFitFrameText(div));
 
  div.addEventListener('mousedown',e=>{
   if(e.button!==0)return;
+
   if(e.target.closest('.element'))return;
 
   if(tool==='select'){
@@ -1681,17 +1616,10 @@ function renderFrame(f){
  f.elements.forEach(el=>renderElement(f,el));
 }
 
-/* FRAME EDITING */
-
 function updateFrameShape(){
- const f=getFrame(selected);
- if(!f)return;
-
+ const f=getFrame(selected);if(!f)return;
  f.preziShape=$('editShape').value;
-
- renderFrame(f);
- selectItem(f.id);
- saveProject();
+ renderFrame(f);selectItem(f.id);saveProject();
 }
 
 function updateFrame(){
@@ -1702,6 +1630,8 @@ function updateFrame(){
  f.desc=$('editDesc').value;
  f.bg=$('editBg').value;
  f.titleColor=$('editTitleColor').value;
+ f.titleSize=Math.max(18,Math.min(100,Number($('editTitleSize')?.value)||48));
+ f.bodySize=Math.max(10,Math.min(48,Number($('editBodySize')?.value)||21));
 
  renderFrame(f);
  selectItem(f.id);
@@ -1733,11 +1663,11 @@ function addText(){
  f.elements.push(el);
  renderElement(f,el);
  selectItem(el.id);
- saveProject();
 }
 
 function addShape(){
  const f=getFrame(selected)||frames[0];
+
  if(!f)return;
 
  const el={
@@ -1755,7 +1685,6 @@ function addShape(){
  f.elements.push(el);
  renderElement(f,el);
  selectItem(el.id);
- saveProject();
 }
 
 function renderElement(f,el){
@@ -1763,7 +1692,6 @@ function renderElement(f,el){
  if(old)old.remove();
 
  const div=document.createElement('div');
-
  div.id='element-'+el.id;
  div.className='element';
  div.style.left=el.x+'px';
@@ -1778,11 +1706,9 @@ function renderElement(f,el){
   div.style.fontWeight='700';
   div.style.display='flex';
   div.style.alignItems='center';
-
  }else if(el.type==='shape'){
   div.style.background=el.color;
   div.style.borderRadius='15px';
-
  }else if(el.type==='image'){
   const img=document.createElement('img');
   img.src=el.src;
@@ -1810,17 +1736,14 @@ function renderElement(f,el){
  });
 
  div.addEventListener('dblclick',e=>{
-  if(el.type!=='text')return;
-
-  e.stopPropagation();
-
-  const value=prompt('Edit text:',el.text);
-
-  if(value!==null){
-   el.text=value;
-   renderElement(f,el);
-   selectItem(el.id);
-   saveProject();
+  if(el.type==='text'){
+   e.stopPropagation();
+   const value=prompt('Edit text:',el.text);
+   if(value!==null){
+    el.text=value;
+    renderElement(f,el);
+    selectItem(el.id);
+   }
   }
  });
 
@@ -1836,10 +1759,7 @@ function updateElement(){
  if(el.type==='text'){
   el.text=$('elementText').value;
   el.color=$('elementColor').value;
-  el.size=Math.max(
-   8,
-   Math.min(150,Number($('elementSize').value)||28)
-  );
+  el.size=Math.max(8,Math.min(150,Number($('elementSize').value)||28));
  }
 
  renderElement(result.frame,el);
@@ -1871,8 +1791,6 @@ $('imageUpload').addEventListener('change',async e=>{
  f.elements.push(el);
  renderElement(f,el);
  selectItem(el.id);
- saveProject();
-
  e.target.value='';
 });
 
@@ -1881,21 +1799,524 @@ $('bgUpload').addEventListener('change',async e=>{
  if(!file)return;
 
  const f=getFrame(selected);
-
  if(!f){
   alert('Select a frame first.');
   return;
  }
 
  f.bgImage=await fileToDataURL(file);
-
  renderFrame(f);
  selectItem(f.id);
- saveProject();
-
  e.target.value='';
 });
-  </script>
+
+function fileToDataURL(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+
+}
+
+/* FILE SOURCE */
+
+async function loadScriptOnce(src,globalName){
+ if(globalName&&window[globalName])return;
+ await new Promise((resolve,reject)=>{
+  const existing=[...document.scripts].find(s=>s.src===src);
+  if(existing){
+   existing.addEventListener('load',resolve,{once:true});
+   existing.addEventListener('error',reject,{once:true});
+   return;
+  }
+  const script=document.createElement('script');
+  script.src=src;
+  script.onload=resolve;
+  script.onerror=()=>reject(new Error('Could not load document reader library.'));
+  document.head.appendChild(script);
+ });
+}
+
+async function extractSourceText(file){
+ const ext=file.name.split('.').pop().toLowerCase();
+
+ if(ext==='txt'||ext==='md')return await file.text();
+
+ if(ext==='pdf'){
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let text='';
+  for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+   const page=await pdf.getPage(pageNo);
+   const content=await page.getTextContent();
+   text+=content.items.map(item=>item.str||'').join(' ')+'\n';
+   if(text.length>30000)break;
+  }
+  return text;
+ }
+
+ if(ext==='docx'){
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js','mammoth');
+  const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+  return result.value||'';
+ }
+
+ if(ext==='pptx'){
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');
+  const zip=await JSZip.loadAsync(await file.arrayBuffer());
+  const slidePaths=Object.keys(zip.files)
+   .filter(name=>/^ppt\/slides\/slide\d+\.xml$/.test(name))
+   .sort((a,b)=>Number(a.match(/slide(\d+)/)[1])-Number(b.match(/slide(\d+)/)[1]));
+  let text='';
+  for(const path of slidePaths){
+   const xml=await zip.files[path].async('text');
+   const doc=new DOMParser().parseFromString(xml,'application/xml');
+   const words=[...doc.getElementsByTagName('a:t')].map(node=>node.textContent||'');
+   text+='\n'+words.join(' ')+'\n';
+   if(text.length>30000)break;
+  }
+  return text;
+ }
+
+ throw new Error('Unsupported file type. Use PDF, DOCX, PPTX, TXT, or MD.');
+}
+
+$('sourceUpload').addEventListener('change',async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ pendingFile=file;
+ pendingFileText='';
+ $('fileName').textContent='Reading '+file.name+'...';
+ setAIProgress('Extracting text from '+file.name+'...');
+ try{
+  pendingFileText=(await extractSourceText(file)).slice(0,30000);
+  if(!pendingFileText.trim())throw new Error('No readable text was found. Scanned PDFs may need OCR before upload.');
+  $('fileName').textContent=file.name+' · '+pendingFileText.length.toLocaleString()+' characters';
+  setAIProgress('✓ Source file ready. Its text will be included in the AI request.',true);
+ }catch(error){
+  pendingFile=null;
+  pendingFileText='';
+  $('fileName').textContent='Could not read file';
+  setAIProgress(error.message,true);
+  alert(error.message);
+ }finally{
+  e.target.value='';
+ }
+});
+
+
+/* SELECTION */
+
+function selectItem(id){
+ selected=id;
+ renderSlideNavigator();
+
+ document.querySelectorAll('.frame').forEach(x=>x.classList.remove('selected'));
+ document.querySelectorAll('.element').forEach(x=>x.classList.remove('selected'));
+
+ const f=getFrame(id);
+ const result=getElement(id);
+
+ $('emptyProperties').style.display='none';
+ $('frameProperties').style.display='none';
+ $('elementProperties').style.display='none';
+
+ if(f){
+  $('frame-'+id)?.classList.add('selected');
+
+  $('frameProperties').style.display='block';
+  $('editTitle').value=f.title;
+  if($('editTitleSize'))$('editTitleSize').value=f.titleSize||48;
+  if($('editBodySize'))$('editBodySize').value=f.bodySize||21;
+ if($('editShape'))$('editShape').value=f.preziShape||'prezi-rounded';
+  $('editDesc').value=f.desc;
+  $('editBg').value=f.bg;
+  $('editTitleColor').value=f.titleColor;
+
+ }else if(result){
+  $('element-'+id)?.classList.add('selected');
+
+  $('elementProperties').style.display='block';
+
+  $('elementText').value=result.element.text||'';
+  $('elementColor').value=result.element.color||'#ffffff';
+  $('elementSize').value=result.element.size||28;
+
+ }else{
+  $('emptyProperties').style.display='block';
+ }
+}
+
+function deleteSelected(){
+ const f=getFrame(selected);
+
+ if(f){
+  frames=frames.filter(x=>x.id!==selected);
+  $('frame-'+selected)?.remove();
+  selected=null;
+  $('emptyProperties').style.display='block';
+  $('frameProperties').style.display='none';
+  $('elementProperties').style.display='none';
+  saveProject();
+  return;
+ }
+
+ const result=getElement(selected);
+
+ if(result){
+  result.frame.elements=result.frame.elements.filter(x=>x.id!==selected);
+  $('element-'+selected)?.remove();
+  selected=null;
+  $('emptyProperties').style.display='block';
+  $('elementProperties').style.display='none';
+  saveProject();
+ }
+}
+
+/* CAMERA */
+
+function applyCamera(){
+ $('world').style.transform=
+ `translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`;
+
+ $('zoomLevel').textContent=Math.round(camera.scale*100)+'%';
+}
+
+function zoom(amount,event){
+ const old=camera.scale;
+ const next=Math.min(3.5,Math.max(.12,old+amount));
+ const rect=$('canvas').getBoundingClientRect();
+ const cx=event?event.clientX-rect.left:$('canvas').clientWidth/2;
+ const cy=event?event.clientY-rect.top:$('canvas').clientHeight/2;
+ const worldX=(cx-camera.x)/old;
+ const worldY=(cy-camera.y)/old;
+ camera.scale=next;
+ camera.x=cx-worldX*next;
+ camera.y=cy-worldY*next;
+ applyCamera();
+}
+
+function resetCamera(){
+ camera={x:100,y:80,scale:.65};
+ applyCamera();
+}
+
+function fitCanvas(){
+ if(!frames.length)return;
+
+ const minX=Math.min(...frames.map(f=>f.x));
+ const minY=Math.min(...frames.map(f=>f.y));
+ const maxX=Math.max(...frames.map(f=>f.x+f.width));
+ const maxY=Math.max(...frames.map(f=>f.y+f.height));
+
+ const padding=100;
+
+ const scale=Math.min(
+  ($('canvas').clientWidth-padding*2)/(maxX-minX),
+  ($('canvas').clientHeight-padding*2)/(maxY-minY),
+  1
+ );
+
+ camera.scale=Math.max(.15,scale);
+ camera.x=($('canvas').clientWidth-(maxX-minX)*scale)/2-minX*scale;
+ camera.y=($('canvas').clientHeight-(maxY-minY)*scale)/2-minY*scale;
+
+ applyCamera();
+}
+
+function centerFrame(f){
+ camera.scale=.65;
+ camera.x=$('canvas').clientWidth/2-(f.x+f.width/2)*camera.scale;
+ camera.y=$('canvas').clientHeight/2-(f.y+f.height/2)*camera.scale;
+ applyCamera();
+}
+
+function centerSelected(){
+ const f=getFrame(selected);
+ if(f)centerFrame(f);
+}
+
+/* MOUSE CONTROL */
+
+$('canvas').addEventListener('mousedown',e=>{
+ if(e.button!==0)return;
+
+ if(e.target.closest('.frame'))return;
+ if(e.target.closest('.bottom'))return;
+
+ movingCamera=true;
+ $('canvas').classList.add('dragging');
+
+ cameraStart={
+  x:e.clientX,
+  y:e.clientY,
+  cx:camera.x,
+  cy:camera.y
+ };
+});
+
+window.addEventListener('mousemove',e=>{
+ if(drag){
+  const dx=(e.clientX-drag.startX)/camera.scale;
+  const dy=(e.clientY-drag.startY)/camera.scale;
+
+  if(drag.type==='frame'){
+   const f=getFrame(drag.id);
+   if(!f)return;
+
+   f.x=drag.origX+dx;
+   f.y=drag.origY+dy;
+
+   const div=$('frame-'+f.id);
+   div.style.left=f.x+'px';
+   div.style.top=f.y+'px';
+
+  }else{
+   const result=getElement(drag.id);
+   if(!result)return;
+
+   const el=result.element;
+   el.x=drag.origX+dx;
+   el.y=drag.origY+dy;
+
+   const div=$('element-'+el.id);
+   div.style.left=el.x+'px';
+   div.style.top=el.y+'px';
+  }
+ }
+
+ if(movingCamera&&cameraStart){
+  camera.x=cameraStart.cx+(e.clientX-cameraStart.x);
+  camera.y=cameraStart.cy+(e.clientY-cameraStart.y);
+  applyCamera();
+ }
+});
+
+window.addEventListener('mouseup',()=>{
+ drag=null;
+ movingCamera=false;
+ cameraStart=null;
+ $('canvas').classList.remove('dragging');
+});
+
+$('canvas').addEventListener('wheel',e=>{
+ e.preventDefault();
+ zoom(e.deltaY>0?-.09:.09,e);
+},{passive:false});
+
+$('canvas').addEventListener('click',e=>{
+ if(e.target.id==='canvas'||e.target.id==='world'){
+  selected=null;
+  $('emptyProperties').style.display='block';
+  $('frameProperties').style.display='none';
+  $('elementProperties').style.display='none';
+ }
+});
+
+/* TOOLS */
+
+function setTool(name,button){
+ tool=name;
+ document.querySelectorAll('.tool').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+
+/* PRESENTATION */
+
+function startPresentation(){
+ if(!frames.length){
+  alert('Add a frame first.');
+  return;
+ }
+
+ presentIndex=0;
+ showPresentationSlide();
+
+ $('present').style.display='flex';
+ $('present').style.pointerEvents='auto';
+
+ if($('present').requestFullscreen){
+  $('present').requestFullscreen().catch(()=>{});
+ }
+}
+
+function showPresentationSlide(){
+ const f=frames[presentIndex];
+ if(!f)return;
+
+ const target=$('present-frame');
+
+ target.style.background=f.bg||'#142443';
+ target.style.backgroundImage='linear-gradient(135deg,#172b52,#10162d,#253c69)';
+ target.style.backgroundSize='cover';
+ target.style.backgroundPosition='center';
+ target.style.animation='none';
+ void target.offsetWidth;
+ target.classList.remove('prezi-dive','zoom-transition','shape-circle','shape-hex','shape-diamond','shape-oval','shape-rounded','shape-steps');
+ /* Keep the presentation canvas rectangular: decorative editor shapes must not crop slide content. */
+ target.style.borderRadius='0';
+ target.style.clipPath='none';
+ target.style.transform='';
+ applyFrameMask(target,f.preziShape||'prezi-rounded');
+ void target.offsetWidth;
+ target.classList.add('zoom-transition');
+ target.style.transformOrigin=(presentIndex%2===0?'25% 50%':'75% 50%');
+
+ target.innerHTML=`
+ ${f.bgImage?'<img class="present-photo" src="'+escapeAttr(f.bgImage)+'" data-fallback="'+escapeAttr(makeVisualURL(f.title+' '+(f.imageSearchQuery||''),presentIndex))+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.style.display=\'none\'}" alt="">':''}
+ <div class="present-shade"></div>
+ ${(f.sideImage||f.bgImage)?'<img class="present-side-photo" src="'+escapeAttr(f.sideImage||f.bgImage)+'" data-fallback="'+escapeAttr(makeVisualURL(f.title+' related',presentIndex+3))+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.style.display=\'none\'}" alt="Related image">':''}
+ <div class="present-copy" style="padding:8% 40% 8% 8%;display:flex;flex-direction:column;justify-content:center">
+ <div style="font-size:clamp(10px,1.2vw,17px);letter-spacing:4px;color:#39d8ed;margin-bottom:4%;">VIZORA PRESENTATION</div>
+ <h1 class="present-title" style="font-size:clamp(24px,5vw,65px);line-height:1.1;color:${escapeAttr(f.titleColor)};max-width:90%;margin:0 0 3%">${escapeHTML(f.title)}</h1>
+ <div class="present-description" style="line-height:1.55;color:#d4def0;max-width:80%;white-space:pre-line;overflow-wrap:anywhere">${escapeHTML(String(f.desc||'').replace(/\r\n?/g,'\n'))}</div>
+ </div>
+ <div style="position:absolute;bottom:4%;right:4%;color:#ffffff80">${presentIndex+1}</div>
+ `;
+
+ f.elements.forEach(el=>{
+  const div=document.createElement('div');
+
+  div.style.position='absolute';
+  div.style.left=(el.x/f.width*100)+'%';
+  div.style.top=(el.y/f.height*100)+'%';
+  div.style.width=(el.width/f.width*100)+'%';
+  div.style.height=(el.height/f.height*100)+'%';
+
+  if(el.type==='text'){
+   div.textContent=el.text;
+   div.style.color=el.color;
+   div.style.fontSize=`clamp(10px,${el.size/850*100}vw,${el.size}px)`;
+   div.style.fontWeight='bold';
+  }
+
+  if(el.type==='shape'){
+   div.style.background=el.color;
+   div.style.borderRadius='12px';
+  }
+
+  if(el.type==='image'){
+   const img=document.createElement('img');
+   img.src=el.src;
+   img.style.width='100%';
+   img.style.height='100%';
+   img.style.objectFit='contain';
+   div.appendChild(img);
+  }
+
+  target.appendChild(div);
+ });
+
+ requestAnimationFrame(autoFitPresentationText);
+ $('presentCount').textContent=(presentIndex+1)+' / '+frames.length;
+}
+
+function nextSlide(){
+ if(presentIndex<frames.length-1){
+  presentIndex++;
+  showPresentationSlide();
+ }
+}
+
+function previousSlide(){
+ if(presentIndex>0){
+  presentIndex--;
+  showPresentationSlide();
+ }
+}
+
+function exitPresentation(){
+ $('present').style.display='none';
+
+ if(document.fullscreenElement){
+  document.exitFullscreen().catch(()=>{});
+ }
+}
+
+window.addEventListener('keydown',e=>{
+ if($('present').style.display==='flex'){
+  if(e.key==='ArrowRight'||e.key===' '){
+   e.preventDefault();
+   nextSlide();
+  }
+  if(e.key==='ArrowLeft'){
+   previousSlide();
+  }
+  if(e.key==='Escape'){
+   exitPresentation();
+  }
+  return;
+ }
+
+ if(e.key==='Delete'||e.key==='Backspace'){
+  if(!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
+   deleteSelected();
+  }
+ }
+
+ if(e.key==='Escape'){
+  selected=null;
+  $('emptyProperties').style.display='block';
+  $('frameProperties').style.display='none';
+  $('elementProperties').style.display='none';
+ }
+});
+
+/* INIT */
+
+function renderAll(){
+ $('world').innerHTML='';
+ frames.forEach(renderFrame);
+ renderSlideNavigator();
+ applyCamera();
+}
+
+function escapeSlideText(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function renderSlideNavigator(){
+ const list=$('slideList');if(!list)return;
+ list.innerHTML='';
+ frames.forEach((f,index)=>{
+  const card=document.createElement('div');card.className='slide-thumb'+(selected===f.id?' active':'');card.draggable=true;card.dataset.slideId=f.id;
+  const title=escapeSlideText(f.title||('Slide '+(index+1)));
+  const previewText=escapeSlideText(String(f.desc||'').replace(/\s+/g,' ').slice(0,105));
+  card.innerHTML=`<div class="slide-thumb-top"><span>SLIDE ${index+1}</span><span>⠿</span></div><div class="slide-thumb-preview" style="background:${escapeSlideText(f.bg||'#142443')}"><b>${title}</b><span>${previewText}</span></div><div class="slide-thumb-title">${title}</div><div class="slide-thumb-actions"><button type="button" data-act="up" title="Move up">↑</button><button type="button" data-act="down" title="Move down">↓</button><button type="button" data-act="duplicate" title="Duplicate">＋</button></div>`;
+  card.addEventListener('click',e=>{if(e.target.closest('button'))return;selectItem(f.id);centerFrame(f);renderSlideNavigator();});
+  card.addEventListener('dragstart',e=>{card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',f.id);});
+  card.addEventListener('dragend',()=>{card.classList.remove('dragging');list.querySelectorAll('.drag-over').forEach(x=>x.classList.remove('drag-over'));});
+  card.addEventListener('dragover',e=>{e.preventDefault();card.classList.add('drag-over');e.dataTransfer.dropEffect='move';});
+  card.addEventListener('dragleave',()=>card.classList.remove('drag-over'));
+  card.addEventListener('drop',e=>{e.preventDefault();card.classList.remove('drag-over');const from=e.dataTransfer.getData('text/plain');reorderSlides(from,f.id);});
+  card.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const act=btn.dataset.act;if(act==='up')moveSlide(index,index-1);if(act==='down')moveSlide(index,index+1);if(act==='duplicate')duplicateSlide(f.id);}));
+  list.appendChild(card);
+ });
+}
+function reorderSlides(fromId,toId){
+ const from=frames.findIndex(f=>f.id===fromId),to=frames.findIndex(f=>f.id===toId);if(from<0||to<0||from===to)return;
+ const [item]=frames.splice(from,1);frames.splice(to,0,item);
+ frames.forEach((f,i)=>{f.slideOrder=i;});renderAll();saveProject();
+}
+function moveSlide(from,to){if(to<0||to>=frames.length)return;const [item]=frames.splice(from,1);frames.splice(to,0,item);frames.forEach((f,i)=>f.slideOrder=i);renderAll();saveProject();}
+function duplicateSlide(id){
+ const index=frames.findIndex(f=>f.id===id);if(index<0)return;const source=frames[index];const copy=JSON.parse(JSON.stringify(source));copy.id=uid();copy.title=(source.title||'Slide')+' (Copy)';copy.x=(source.x||0)+80;copy.y=(source.y||0)+80;frames.splice(index+1,0,copy);frameCounter++;renderAll();selectItem(copy.id);centerFrame(copy);saveProject();
+}
+
+function closeModal(){
+ $('welcomeModal').style.display='none';
+}
+
+function init(){
+ $('app').style.display='flex';
+ $('home').style.display='flex';
+ renderSavedProjects();
+ applyCamera();
+}
+
+init();
+</script>
 </body>
 </html>
-  
