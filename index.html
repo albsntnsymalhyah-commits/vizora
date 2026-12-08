@@ -52,6 +52,7 @@ header{
 }
 
 .logo span{color:var(--cyan)}
+.logo-home{font:inherit;font-size:23px;font-weight:900;letter-spacing:2px;background:transparent;border:0;color:inherit;padding:0;cursor:pointer}.logo-home:hover{filter:brightness(1.2)}
 
 .header-left,.header-right{
  display:flex;
@@ -233,6 +234,11 @@ header{
  opacity:.82;animation:vizoraKenBurns 18s ease-in-out infinite alternate;
 }
 .frame-bg{isolation:isolate}
+.frame-bg.no-image{background:radial-gradient(ellipse at 18% 20%,rgba(37,217,232,.35),transparent 38%),radial-gradient(ellipse at 82% 78%,rgba(113,75,255,.42),transparent 42%),linear-gradient(125deg,#101a35,#142b50,#10162d);background-size:180% 180%;animation:vizoraGradient 11s ease-in-out infinite alternate}
+.frame-bg.no-image::after{background:linear-gradient(110deg,rgba(5,10,24,.22),rgba(5,10,24,.06))}
+.frame-bg.no-image::before{content:'';position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,rgba(37,217,232,.12),transparent,rgba(113,75,255,.15),transparent);animation:vizoraAura 22s linear infinite}
+@keyframes vizoraAura{to{transform:rotate(360deg)}}
+.frame-bg.no-image img{display:none!important}
 .frame-bg::after{z-index:1}
 .frame-content{z-index:2}
 #present-frame{background-size:cover!important}
@@ -679,7 +685,7 @@ header{
 
 <header>
  <div class="header-left">
-  <div class="logo">VIZORA<span>.</span></div>
+  <button class="logo logo-home" type="button" onclick="goHome()" aria-label="Go to VIZORA home">VIZORA<span>.</span></button>
   <input id="projectName" class="project-name" value="Untitled Presentation">
  </div>
 
@@ -714,6 +720,15 @@ header{
   <div id="world"></div>
 
   <div class="bottom">
+   <label for="networkLayoutSelect" style="color:#aab6ce;font-size:12px;padding:0 4px">NETWORK SHAPE</label>
+   <select id="networkLayoutSelect" aria-label="Change zoom network layout" onchange="setNetworkLayout(this.value)" style="max-width:150px;background:#1a2947;color:#fff;border:1px solid #405477;border-radius:7px;padding:7px">
+    <option value="radial">Radial Network</option>
+    <option value="orbit">Orbit Network</option>
+    <option value="staircase">Staircase Path</option>
+    <option value="journey">Journey Curve</option>
+    <option value="grid">Grid Network</option>
+    <option value="zigzag">Zigzag Network</option>
+   </select>
    <button onclick="zoom(-0.15)">−</button>
    <span class="zoom-level" id="zoomLevel">100%</span>
    <button onclick="zoom(0.15)">+</button>
@@ -743,7 +758,7 @@ header{
    </div>
 
    <div class="group">
-    <label>Zoom / Frame Shape</label>
+    <label>Individual Slide Frame Shape</label>
     <select id="editShape" onchange="updateFrameShape()">
      <optgroup label="Classic Zoom Shapes">
       <option value="prezi-rounded">Rounded Frame</option><option value="prezi-steps">Staircase / Steps</option><option value="prezi-wide">Wide Frame</option><option value="prezi-circle">Circle Zoom</option><option value="prezi-oval">Oval Zoom</option><option value="prezi-hex">Hexagon Zoom</option><option value="prezi-diamond">Diamond Zoom</option><option value="prezi-tilt">Tilted Frame</option><option value="prezi-card">Card Frame</option><option value="prezi-orbit">Orbit Focus</option><option value="prezi-journey">Journey Path</option>
@@ -879,7 +894,7 @@ header{
 
 <div id="home">
  <div class="home-header">
-  <div class="logo">VIZORA<span>.</span></div>
+  <button class="logo logo-home" type="button" onclick="goHome()" aria-label="Go to VIZORA home">VIZORA<span>.</span></button>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
    <button class="btn" type="button" onclick="openRecent()">Recent Projects</button>
    <button class="btn primary" type="button" onclick="createBlankProject()">Open Blank Editor →</button>
@@ -899,6 +914,7 @@ header{
     <div><label for="language">LANGUAGE</label><select id="language"><option>English</option><option>Arabic</option></select></div>
     <div><label for="level">LANGUAGE LEVEL</label><select id="level"><option>Simple</option><option>Intermediate</option><option>Advanced</option></select></div>
     <div><label for="style">DESIGN STYLE</label><select id="style"><option>Modern Professional</option><option>Cinematic</option><option>Minimal</option><option>Creative Colorful</option><option>Academic</option><option>Dark Technology</option></select></div>
+    <div><label for="imageMode">SLIDE VISUALS</label><select id="imageMode"><option value="auto" selected>Smart choice (recommended)</option><option value="images">Relevant topic images</option><option value="none">No images · animated backgrounds</option></select></div>
    </div>
 
    <div class="create-options">
@@ -906,7 +922,7 @@ header{
      <button class="btn" onclick="document.getElementById('sourceUpload').click()">＋ Upload PDF / DOCX / PPTX / TXT</button>
      <span id="fileName" class="status">No source file</span>
     </div>
-    <button id="generateButton" class="btn primary" onclick="generatePresentation()">✦ Generate with AI →</button>
+    <button id="generateButton" class="btn primary" type="button">✦ Generate with AI →</button>
    </div>
    <div id="aiProgress" class="ai-progress" role="status" aria-live="polite"></div>
    <p class="hint" style="margin:12px 0 0">Describe exactly what you need. VIZORA will choose a suitable slide count from your prompt and uploaded material. Never enter your Groq secret key here.</p>
@@ -954,6 +970,7 @@ header{
 
 let frames=[];
 let selected=null;
+let networkLayout='radial';
 let camera={x:100,y:80,scale:.65};
 let tool='select';
 let frameCounter=0;
@@ -967,6 +984,8 @@ let pendingFileText='';
 const SUPABASE_URL='https://kmrklsltwpfiblmpkrli.supabase.co';
 const EDGE_FUNCTION_NAME='generate-presentation';
 const PUBLIC_KEY_STORAGE='vizora_supabase_public_key';
+// Supabase publishable key (public client key; never use a service_role/secret key here).
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_d5PCXIzB6lClryDcApBPrg_xo90GiBO';
 
 /* HELPERS */
 
@@ -1090,52 +1109,61 @@ async function readApiResponse(response){
 }
 
 function getPublicKey(){
- // The connection key is stored locally; no key field is shown in the interface.
- return localStorage.getItem(PUBLIC_KEY_STORAGE)||'';
+ // Prefer a locally overridden public key; fall back to the configured publishable key.
+ return localStorage.getItem(PUBLIC_KEY_STORAGE)||SUPABASE_PUBLISHABLE_KEY;
 }
 
-function makeVisualURL(query,index=0){
- // Reliable curated Unsplash photos as a fallback when an image API is blocked.
- const q=String(query||'').toLowerCase();
- const sets=[
-  {words:['computer','technology','digital','software','program','internet','ai','artificial','data','cyber'],ids:['photo-1516321318423-f06f85e504b3','photo-1498050108023-c5249f4df085','photo-1550745165-9bc0b252726f','photo-1519389950473-47ba0277781c']},
-  {words:['student','school','education','learn','university','class','teacher','study'],ids:['photo-1522202176988-66273c2fd55f','photo-1503676260728-1c00da094a0b','photo-1427504494785-3a9ca7044f45']},
-  {words:['business','market','finance','company','econom','money','work','management'],ids:['photo-1497366754035-f200968a6e72','photo-1521737711867-e3b97375f902','photo-1556761175-b413da4baf72']},
-  {words:['science','biology','chemistry','physics','medical','health','space','research'],ids:['photo-1532094349884-543bc11b234d','photo-1530210124550-912dc1381cb8','photo-1517976487492-5750f3195933']},
-  {words:['nature','environment','climate','animal','plant','water','earth'],ids:['photo-1500530855697-b586d89ba3ee','photo-1470071459604-3b5ec3a7fe05','photo-1441974231531-c6227db76b6e']}
+function wantsNoImages(promptText){
+ const t=String(promptText||'').toLowerCase();
+ const patterns=[
+  /\b(no|without|dont use|do not use|don't use|do not include|don't include|avoid|exclude|remove)\b.{0,45}\b(images?|pictures?|photos?|visuals?)\b/,
+  /\b(images?|pictures?|photos?)\b.{0,35}\b(not wanted|not required|not needed|none|off)\b/,
+  /\b(no visual assets|text only|backgrounds? only)\b/,
+  /(بدون|من غير|بلا|لا تستخدم|عدم استخدام|احذف|ممنوع).{0,35}(صور|صورة)/,
+  /(مش عايز|مش عاوز|مش محتاج|مش محتاجه).{0,35}(صور|صورة)/
  ];
- let pool=sets.find(set=>set.words.some(word=>q.includes(word)))?.ids||['photo-1516321318423-f06f85e504b3','photo-1522202176988-66273c2fd55f','photo-1497366754035-f200968a6e72','photo-1532094349884-543bc11b234d'];
- const id=pool[Math.abs(index)%pool.length];
- return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=1600&q=85';
+ return patterns.some(re=>re.test(t));
 }
-
-function addImageFallback(img,query,index=0){
- if(!img)return;
- img.dataset.fallback=makeVisualURL(query,index);
- img.onerror=function(){
-  if(this.dataset.fallback && this.src!==this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback;}
-  else{this.style.display='none';}
- };
+function imageModeForPrompt(promptText){
+ const chosen=$('imageMode')?.value||'auto';
+ if(wantsNoImages(promptText))return 'none';
+ return chosen;
 }
-
+function imageTerms(value){
+ const stop=new Set(['the','and','for','with','from','about','into','overview','introduction','analysis','explained','related','photo','image','visual','background','slide','topic','presentation','modern','professional','how','what','why','theory','concept','of','in','on','to','a','an','من','في','عن','على','الى','إلى','و','مع','ما','هو','هي','مقدمة','شرح','تحليل','عرض','تقديمي','صور']);
+ return [...new Set(String(value||'').toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(x=>!stop.has(x));
+}
+function scoreImageTitle(title,terms){
+ const hay=String(title||'').toLowerCase();
+ const hits=terms.filter(term=>hay.includes(term)).length;
+ return terms.length?hits/Math.min(terms.length,5):0;
+}
 async function findRelevantImage(query,index=0){
- const q=String(query||'').trim().slice(0,110)||'technology education';
- const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*';
- try{
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),7000);
-  const r=await fetch(endpoint,{headers:{'Accept':'application/json'},signal:controller.signal});
-  clearTimeout(timer);
-  if(!r.ok)throw new Error('Image search unavailable');
-  const data=await r.json();
-  const pages=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url);
-  if(!pages.length)throw new Error('No matching image');
-  const page=pages[index%pages.length];
-  return page.imageinfo[0].thumburl||page.imageinfo[0].url;
- }catch(err){
-  console.warn('Relevant image lookup failed; using reliable image fallback.',err);
-  return makeVisualURL(q,index);
+ const terms=imageTerms(query).slice(0,8);
+ if(!terms.length)return '';
+ // Search the slide-specific visual first, then a shorter fallback phrase.
+ const phrases=[terms.slice(0,5).join(' '),terms.slice(0,3).join(' ')].filter((v,i,a)=>v&&a.indexOf(v)===i);
+ for(const phrase of phrases){
+  try{
+   const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+phrase)+'&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url&iiurlwidth=1400&format=json&origin=*';
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),9000);
+   let r;
+   try{r=await fetch(endpoint,{headers:{'Accept':'application/json'},signal:controller.signal});}
+   finally{clearTimeout(timer);}
+   if(!r.ok)continue;
+   const data=await r.json();
+   const pages=Object.values(data.query?.pages||{}).map(page=>({page,score:scoreImageTitle(page.title,terms)}))
+    .filter(x=>x.score>=0.30 && (x.page.imageinfo?.[0]?.thumburl||x.page.imageinfo?.[0]?.url))
+    .sort((a,b)=>b.score-a.score);
+   if(pages.length){
+    const chosen=pages[0].page;
+    return chosen.imageinfo[0].thumburl||chosen.imageinfo[0].url||'';
+   }
+  }catch(err){console.warn('Image search attempt failed:',err);}
  }
+ console.info('No sufficiently relevant image found for:',query,'; animated background retained.');
+ return '';
 }
 
 async function callVizoraAI(payload,key){
@@ -1158,8 +1186,14 @@ async function callVizoraAI(payload,key){
 function convertAISlideToFrame(slide,index,topic,theme={}){
  const points=Array.isArray(slide.keyPoints)?slide.keyPoints:(Array.isArray(slide.bullets)?slide.bullets:(Array.isArray(slide.points)?slide.points:[]));
  const rawBody=slide.body??slide.content??slide.text??slide.description??slide.summary??'';
- const content=Array.isArray(rawBody)?rawBody.map(point=>'• '+String(point)).join('\n'):String(rawBody||'');
- const description=[slide.subtitle||'',content,...points.map(point=>'• '+String(point))].filter(Boolean).join('\n\n');
+ let bodyLines=Array.isArray(rawBody)?rawBody.map(point=>String(point??'').trim()).filter(Boolean):String(rawBody||'').replace(/\r/g,'').split(/\n+/).map(line=>line.trim()).filter(Boolean);
+ if(bodyLines.length===1){
+  const sentences=bodyLines[0].split(/(?<=[.!?؟])\s+/u).map(line=>line.trim()).filter(Boolean);
+  if(sentences.length>1)bodyLines=sentences;
+ }
+ const content=bodyLines.map(line=>/^(?:[•●▪◦*-]|\d+[.)、])\s*/u.test(line)?line:'• '+line).join('\n');
+ const extraPoints=points.map(point=>String(point??'').trim()).filter(point=>point&&!bodyLines.includes(point));
+ const description=[slide.subtitle||'',content,...extraPoints.map(point=>'• '+point)].filter(Boolean).join('\n');
  return {
   id:uid(),x:0,y:0,width:850,height:478,preziShape:'prezi-rounded',
   title:slide.title||slide.heading||('Slide '+(index+1)),desc:description,titleSize:48,bodySize:21,
@@ -1173,6 +1207,50 @@ function convertAISlideToFrame(slide,index,topic,theme={}){
  };
 }
 
+
+async function loadPresentationImages(frameList,topic){
+ let completed=0;
+ let found=0;
+ const queue=[...frameList];
+ const workers=Array.from({length:4},async()=>{
+  while(queue.length){
+   const f=queue.shift();
+   if(!f) return;
+   try{
+    const specific=f.imageSearchQuery||f.visualDescription||f.title;
+    const query=String(specific||f.title||topic).slice(0,180);
+    const imageUrl=await findRelevantImage(query,completed);
+    if(imageUrl){
+     found++;
+     f.sideImage=imageUrl;
+     const frameNode=document.getElementById('frame-'+f.id);
+     if(frameNode){
+      frameNode.classList.add('has-side-photo');
+      const bgNode=frameNode.querySelector('.frame-bg');
+      if(bgNode){bgNode.classList.remove('no-image');const old=bgNode.querySelector('img.auto-visual');if(old)old.remove();}
+      let side=frameNode.querySelector('.frame-side-photo');
+      if(!side){side=document.createElement('img');side.className='frame-side-photo';side.alt='Relevant visual for '+f.title;frameNode.appendChild(side);}
+      side.src=imageUrl;
+      side.onerror=()=>{
+       side.remove();
+       f.sideImage='';
+       frameNode.classList.remove('has-side-photo');
+       const bg=frameNode.querySelector('.frame-bg');
+       if(bg)bg.classList.add('no-image');
+       saveProject();
+      };
+     }
+    }
+   }catch(err){console.warn('Image enhancement skipped for',f.title,err);}
+   completed++;
+  }
+ });
+ await Promise.all(workers);
+ saveProject();
+ const status=$('aiProgress');
+ if(status && frames.length) status.textContent='✓ Presentation ready. '+completed+' image checks completed; unmatched slides keep their animated backgrounds.';
+}
+
 async function generatePresentation(){
  const topic=$('prompt').value.trim();
  const key=getPublicKey();
@@ -1183,8 +1261,9 @@ async function generatePresentation(){
  const language=$('language').value;
  const level=$('level').value;
  const style=$('style').value;
+ const imageMode=imageModeForPrompt(topic);
  const additionalInstructions='Follow the user prompt closely: obey the requested subject, audience, tone, structure, sequence, examples and constraints. If the user explicitly requests a slide count in the prompt, follow it. Otherwise decide the appropriate number of slides based on topic complexity and source material. Do not use a fixed default slide count. Use concise but meaningful slide text, specific image search phrases, and useful speaker notes. Never paste the prompt itself onto slides. Uploaded source material takes priority over outside assumptions.';
- const common={prompt:topic,language,level,style,mode:'zoom',fileText:pendingFileText||'',additionalInstructions};
+ const common={prompt:topic,language,level,style,mode:'zoom',imageMode,imagesAllowed:imageMode!=='none',fileText:pendingFileText||'',additionalInstructions:additionalInstructions+' Visual rule: '+(imageMode==='none'?'Do not request, create, search for, or include any images. Use animated abstract gradient backgrounds only.':imageMode==='images'?'Use only directly relevant images whose subject matches the individual slide.':'Use images only when clearly relevant to the individual slide; otherwise use animated abstract backgrounds.')};
  localStorage.setItem(PUBLIC_KEY_STORAGE,key);
  button.disabled=true;button.textContent='Planning…';
  setAIProgress('Step 1/2: VIZORA is planning the presentation…');
@@ -1239,32 +1318,12 @@ async function generatePresentation(){
    setStatus('Generated '+frames.length+' of '+total+' slides');
   }
 
-  // Retrieve visual assets in small batches to avoid overwhelming the browser.
-  for(let i=0;i<frames.length;i+=3){
-   const batch=frames.slice(i,i+3);
-   await Promise.all(batch.map(async(f,offset)=>{
-    const index=i+offset;
-    const query=[f.imageSearchQuery,f.visualDescription,f.title,topic].filter(Boolean).join(' ').slice(0,180);
-    f.bgImage=await findRelevantImage(query,index);
-    f.sideImage=await findRelevantImage(query+' related photo detail',index+3);
-    const node=document.querySelector('#frame-'+f.id+' .frame-bg');
-    if(node){
-     let img=node.querySelector('img.auto-visual');
-     if(!img){img=document.createElement('img');img.className='auto-visual';img.alt=f.title+' visual';img.loading='lazy';node.prepend(img);}
-     addImageFallback(img,query,index);img.src=f.bgImage;
-     const frameNode=document.getElementById('frame-'+f.id);
-     if(frameNode){
-      frameNode.classList.add('has-side-photo');
-      let side=frameNode.querySelector('.frame-side-photo');
-      if(!side){side=document.createElement('img');side.className='frame-side-photo';side.alt='Related image: '+f.title;frameNode.appendChild(side);}
-      addImageFallback(side,query+' related photo detail',index+3);side.src=f.sideImage||f.bgImage;
-     }
-    }
-   }));
-  }
   if(frames.length){selectItem(frames[0].id);centerFrame(frames[0]);}
-  setAIProgress('✓ Presentation generated successfully: '+frames.length+' slides. Edit, save, or present.',true);
+  setAIProgress('✓ '+frames.length+' slides generated. Relevant images are being matched to each slide in the background; unmatched slides keep the animated background.',true);
   setStatus('AI presentation ready');saveProject();
+  // Image lookup is deliberately non-blocking: slow image services must not hold up
+  // the usable presentation. Missing matches keep the animated background.
+  if(imageMode!=='none') loadPresentationImages(frames.slice(),topic);
  }catch(error){
   console.error('VIZORA generation error:',error);
   const message=formatApiError(error&&error.message?error.message:error);
@@ -1346,6 +1405,7 @@ function saveProject(){
   const data={
    id:projectId||uid(),
    name:$('projectName').value,
+   networkLayout:networkLayout,
    frames:frames,
    savedAt:new Date().toISOString()
   };
@@ -1375,6 +1435,7 @@ function openProject(id){
  if(!data)return;
 
  frames=data.frames||[];
+ networkLayout=data.networkLayout||'radial';
  projectId=data.id;
  frameCounter=frames.length;
  $('projectName').value=data.name||'Untitled Presentation';
@@ -1382,6 +1443,7 @@ function openProject(id){
  $('app').style.display='flex';
 
  renderAll();
+ if($('networkLayoutSelect'))$('networkLayoutSelect').value=networkLayout;
 
  if(frames.length){
   selectItem(frames[0].id);
@@ -1410,21 +1472,34 @@ function renderSavedProjects(){
 
 /* FRAMES */
 
-// Place slides on a spatial path, rather than in a flat row, like a Prezi canvas.
+// Network layout controls the spatial map/camera path. It does NOT change individual slide/frame shapes.
 function arrangePreziFrames(){
- const shapes=['prezi-wide','prezi-steps','prezi-circle','prezi-tilt','prezi-rounded','prezi-hex'];
+ const frameShapes=['prezi-rounded','prezi-wide','prezi-hex','prezi-tilt','prezi-circle','prezi-card'];
+ const count=frames.length;
  frames.forEach((f,i)=>{
   if(i===0){f.x=0;f.y=0;f.width=1050;f.height=590;}
   else{
-   const angle=(i-1)*1.42;
-   const radius=760+Math.floor((i-1)/5)*420;
-   f.x=Math.round(Math.cos(angle)*radius + (i%2?220:-180));
-   f.y=Math.round(Math.sin(angle)*radius*.72 + (i%3-1)*170);
-   f.width=i%4===0?760:850;
-   f.height=Math.round(f.width*9/16);
+   const n=i-1, angle=(n/Math.max(1,count-1))*Math.PI*2;
+   const ring=Math.floor(n/8), radius=1050+ring*650;
+   f.width=i%4===0?760:850; f.height=Math.round(f.width*9/16);
+   if(networkLayout==='radial'){f.x=Math.round(Math.cos(angle)*radius);f.y=Math.round(Math.sin(angle)*radius*.72);}
+   else if(networkLayout==='orbit'){const a=n*1.05;const r=900+n*105;f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.62);}
+   else if(networkLayout==='staircase'){f.x=n*760;f.y=-n*390;}
+   else if(networkLayout==='journey'){f.x=n*850;f.y=Math.round(Math.sin(n*.82)*650+n*35);}
+   else if(networkLayout==='grid'){const col=(n%3),row=Math.floor(n/3);f.x=(col-1)*1120;f.y=(row+1)*700;}
+   else {f.x=n*850;f.y=(n%2===0?1:-1)*(520+Math.floor(n/2)*110);}
   }
-  if(!f.preziShape)f.preziShape=shapes[i%shapes.length];
+  if(!f.preziShape)f.preziShape=frameShapes[i%frameShapes.length];
  });
+}
+function setNetworkLayout(layout){
+ const allowed=['radial','orbit','staircase','journey','grid','zigzag'];
+ if(!allowed.includes(layout))return;
+ networkLayout=layout;
+ arrangePreziFrames();
+ renderAll();
+ if(frames.length){const active=frames.find(f=>f.id===selected)||frames[0];centerFrame(active);}
+ saveProject();
 }
 
 function addFrame(){
@@ -1572,7 +1647,7 @@ function renderFrame(f){
  if(old)old.remove();
 
  const div=document.createElement('div');
- div.className='frame '+(f.preziShape||'prezi-rounded')+(f.bgImage?' has-side-photo':'');
+ div.className='frame '+(f.preziShape||'prezi-rounded')+(f.sideImage?' has-side-photo':'');
  div.id='frame-'+f.id;
  div.style.left=f.x+'px';
  div.style.top=f.y+'px';
@@ -1581,8 +1656,8 @@ function renderFrame(f){
  applyFrameMask(div,f.preziShape||'prezi-rounded');
 
  div.innerHTML=`
- <div class="frame-bg" style="background-color:${escapeAttr(f.bg)}">${f.bgImage?'<img class=\"auto-visual\" src=\"'+escapeAttr(f.bgImage)+'\" alt=\"Slide visual\" loading=\"lazy\" onerror=\"this.style.display=\'none\'\">':''}</div>
- ${f.bgImage?'<img class="frame-side-photo" src="'+escapeAttr(f.bgImage)+'" alt="Related topic image" loading="lazy">':''}
+ <div class="frame-bg ${f.sideImage?'':'no-image'}" style="background-color:${escapeAttr(f.bg)}"></div>
+ ${f.sideImage?'<img class="frame-side-photo" src="'+escapeAttr(f.sideImage)+'" alt="Relevant topic image" loading="lazy">':''}
  <div class="frame-content">
   <div class="tag">VIZORA PRESENTATION</div>
   <h1 class="frame-title" style="color:${escapeAttr(f.titleColor)};font-size:${Number(f.titleSize)||48}px">${escapeHTML(f.title)}</h1>
@@ -1791,6 +1866,7 @@ $('imageUpload').addEventListener('change',async e=>{
  f.elements.push(el);
  renderElement(f,el);
  selectItem(el.id);
+ saveProject();
  e.target.value='';
 });
 
@@ -1807,6 +1883,7 @@ $('bgUpload').addEventListener('change',async e=>{
  f.bgImage=await fileToDataURL(file);
  renderFrame(f);
  selectItem(f.id);
+ saveProject();
  e.target.value='';
 });
 
@@ -2166,13 +2243,13 @@ function showPresentationSlide(){
  target.style.transformOrigin=(presentIndex%2===0?'25% 50%':'75% 50%');
 
  target.innerHTML=`
- ${f.bgImage?'<img class="present-photo" src="'+escapeAttr(f.bgImage)+'" data-fallback="'+escapeAttr(makeVisualURL(f.title+' '+(f.imageSearchQuery||''),presentIndex))+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.style.display=\'none\'}" alt="">':''}
+ 
  <div class="present-shade"></div>
- ${(f.sideImage||f.bgImage)?'<img class="present-side-photo" src="'+escapeAttr(f.sideImage||f.bgImage)+'" data-fallback="'+escapeAttr(makeVisualURL(f.title+' related',presentIndex+3))+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.style.display=\'none\'}" alt="Related image">':''}
- <div class="present-copy" style="padding:8% 40% 8% 8%;display:flex;flex-direction:column;justify-content:center">
+ ${f.sideImage?'<img class="present-side-photo" src="'+escapeAttr(f.sideImage)+'" alt="Relevant slide visual">':''}
+ <div class="present-copy" style="padding:${f.sideImage?'8% 40% 8% 8%':'8%'};display:flex;flex-direction:column;justify-content:center">
  <div style="font-size:clamp(10px,1.2vw,17px);letter-spacing:4px;color:#39d8ed;margin-bottom:4%;">VIZORA PRESENTATION</div>
  <h1 class="present-title" style="font-size:clamp(24px,5vw,65px);line-height:1.1;color:${escapeAttr(f.titleColor)};max-width:90%;margin:0 0 3%">${escapeHTML(f.title)}</h1>
- <div class="present-description" style="line-height:1.55;color:#d4def0;max-width:80%;white-space:pre-line;overflow-wrap:anywhere">${escapeHTML(String(f.desc||'').replace(/\r\n?/g,'\n'))}</div>
+ <div class="present-description" style="line-height:1.55;color:#d4def0;max-width:${f.sideImage?'80%':'92%'};white-space:pre-line;overflow-wrap:anywhere">${escapeHTML(String(f.desc||'').replace(/\r\n?/g,'\n'))}</div>
  </div>
  <div style="position:absolute;bottom:4%;right:4%;color:#ffffff80">${presentIndex+1}</div>
  `;
@@ -2269,6 +2346,7 @@ window.addEventListener('keydown',e=>{
 
 function renderAll(){
  $('world').innerHTML='';
+ if($('networkLayoutSelect'))$('networkLayoutSelect').value=networkLayout;
  frames.forEach(renderFrame);
  renderSlideNavigator();
  applyCamera();
@@ -2315,6 +2393,27 @@ function init(){
  renderSavedProjects();
  applyCamera();
 }
+
+// Bind the AI action directly after the page elements exist. This avoids
+// relying on an inline onclick attribute and gives immediate visible feedback.
+window.generatePresentation = generatePresentation;
+window.addEventListener('DOMContentLoaded',()=>{
+ const generateBtn=$('generateButton');
+ if(!generateBtn)return;
+ generateBtn.type='button';
+ generateBtn.addEventListener('click',async(event)=>{
+  event.preventDefault();
+  if(generateBtn.disabled)return;
+  setAIProgress('Starting VIZORA AI…',true);
+  try{
+   await generatePresentation();
+  }catch(err){
+   console.error('Generate button handler error:',err);
+   setAIProgress('Could not start generation: '+formatApiError(err),true);
+   alert('Could not start generation.\n\n'+formatApiError(err));
+  }
+ });
+});
 
 init();
 </script>
