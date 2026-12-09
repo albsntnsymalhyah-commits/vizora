@@ -231,8 +231,21 @@ header{
 }
 .frame-bg img.auto-visual{
  position:absolute;inset:-7%;width:114%;height:114%;object-fit:cover;
- opacity:.82;animation:vizoraKenBurns 18s ease-in-out infinite alternate;
+ opacity:.30;z-index:0;animation:vizoraKenBurns 18s ease-in-out infinite alternate;
 }
+/* Decorative slide graphics used when no verified topic image is found. */
+.vizora-slide-ornaments{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.vizora-slide-ornaments i{position:absolute;display:block;border:1px solid rgba(75,220,245,.34);box-shadow:0 0 35px rgba(45,190,235,.10);}
+.vizora-slide-ornaments i:nth-child(1){width:22%;aspect-ratio:1;right:7%;top:12%;border-radius:50%;background:radial-gradient(circle,rgba(49,205,230,.15),transparent 68%);}
+.vizora-slide-ornaments i:nth-child(2){width:15%;aspect-ratio:1;right:24%;bottom:8%;border-radius:28%;transform:rotate(35deg);border-color:rgba(153,115,255,.42)}
+.vizora-slide-ornaments i:nth-child(3){width:34%;height:1px;right:3%;top:50%;border:0;background:linear-gradient(90deg,transparent,rgba(55,215,235,.55),transparent);box-shadow:none}
+.vizora-slide-ornaments i:nth-child(4){width:13%;aspect-ratio:1;left:4%;bottom:8%;border-radius:50%;border-style:dashed;opacity:.55}
+.frame-content{z-index:2}
+.frame-side-photo{z-index:3}
+#present-frame .vizora-slide-ornaments{z-index:1}
+#present-frame .present-photo{z-index:0;opacity:.28}
+#present-frame .present-shade{z-index:1}
+#present-frame .present-copy{z-index:2}
 .frame-bg{isolation:isolate}
 .frame-bg.no-image{background:radial-gradient(ellipse at 18% 20%,rgba(37,217,232,.35),transparent 38%),radial-gradient(ellipse at 82% 78%,rgba(113,75,255,.42),transparent 42%),linear-gradient(125deg,#101a35,#142b50,#10162d);background-size:180% 180%;animation:vizoraGradient 11s ease-in-out infinite alternate}
 .frame-bg.no-image::after{background:linear-gradient(110deg,rgba(5,10,24,.22),rgba(5,10,24,.06))}
@@ -1218,7 +1231,7 @@ async function loadPresentationImages(frameList,topic){
    if(!f) return;
    try{
     const specific=f.imageSearchQuery||f.visualDescription||f.title;
-    const query=String(specific||f.title||topic).slice(0,180);
+    const query=String(specific||f.title||topic).replace(/[\n\r]+/g,' ').slice(0,180);
     const imageUrl=await findRelevantImage(query,completed);
     if(imageUrl){
      found++;
@@ -1227,7 +1240,12 @@ async function loadPresentationImages(frameList,topic){
      if(frameNode){
       frameNode.classList.add('has-side-photo');
       const bgNode=frameNode.querySelector('.frame-bg');
-      if(bgNode){bgNode.classList.remove('no-image');const old=bgNode.querySelector('img.auto-visual');if(old)old.remove();}
+      if(bgNode){
+       bgNode.classList.remove('no-image');
+       let ambient=bgNode.querySelector('img.auto-visual');
+       if(!ambient){ambient=document.createElement('img');ambient.className='auto-visual';ambient.alt='';ambient.setAttribute('aria-hidden','true');bgNode.prepend(ambient);}
+       ambient.src=imageUrl;
+      }
       let side=frameNode.querySelector('.frame-side-photo');
       if(!side){side=document.createElement('img');side.className='frame-side-photo';side.alt='Relevant visual for '+f.title;frameNode.appendChild(side);}
       side.src=imageUrl;
@@ -1273,7 +1291,8 @@ async function generatePresentation(){
   const plan=await callVizoraAI({...common,action:'create_outline'},key);
   // Accept the supported response envelopes used by different deployed function versions.
   const planData=plan.data||plan.result||plan.presentation||plan;
-  let outline=planData.outline||planData.slides||plan.outline||plan.slides;
+  if(planData.protocol!=='vizora-two-stage-v1') throw new Error('The connected Edge Function is not the matching VIZORA two-stage version. Deploy the paired index.ts file first.');
+  let outline=planData.outline||plan.outline;
   if(typeof outline==='string'){try{outline=JSON.parse(outline)}catch(_){outline=[]}}
   if(!Array.isArray(outline)||!outline.length){
    const detail=formatApiError(planData.error||planData.message||'The AI response did not contain an outline or slides.');
@@ -1282,7 +1301,8 @@ async function generatePresentation(){
   const theme=planData.theme||plan.theme||{};
   const planTitle=planData.title||plan.title||topic;
   const total=outline.length;
-  const alreadyGenerated=!!(outline[0]&&typeof outline[0]==='object'&&(outline[0].body||outline[0].content||outline[0].description||outline[0].keyPoints||outline[0].bullets));
+  // Outline entries are planning metadata only. Always generate each slide separately.
+  const alreadyGenerated=false;
 
   // Start a new project only after the outline is valid.
   frames=[];frameCounter=0;projectId=uid();
@@ -1307,6 +1327,7 @@ async function generatePresentation(){
      previousSlideTitles:frames.map(f=>f.title)
     },key);
     const resultData=result.data||result.result||result;
+    if(resultData.protocol!=='vizora-two-stage-v1') throw new Error('The Edge Function returned an incompatible slide response. Deploy the paired index.ts file.');
     slide=resultData.slide||(Array.isArray(resultData.slides)?resultData.slides[0]:null);
    }
    if(!slide)throw new Error('The AI returned no content for slide '+(i+1)+'.');
@@ -1656,7 +1677,8 @@ function renderFrame(f){
  applyFrameMask(div,f.preziShape||'prezi-rounded');
 
  div.innerHTML=`
- <div class="frame-bg ${f.sideImage?'':'no-image'}" style="background-color:${escapeAttr(f.bg)}"></div>
+ <div class="frame-bg ${f.sideImage?'':'no-image'}" style="background-color:${escapeAttr(f.bg)}">${f.sideImage?'<img class="auto-visual" src="'+escapeAttr(f.sideImage)+'" alt="" aria-hidden="true" loading="lazy">':''}</div>
+ <div class="vizora-slide-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  ${f.sideImage?'<img class="frame-side-photo" src="'+escapeAttr(f.sideImage)+'" alt="Relevant topic image" loading="lazy">':''}
  <div class="frame-content">
   <div class="tag">VIZORA PRESENTATION</div>
@@ -2243,7 +2265,8 @@ function showPresentationSlide(){
  target.style.transformOrigin=(presentIndex%2===0?'25% 50%':'75% 50%');
 
  target.innerHTML=`
- 
+ ${f.sideImage?'<img class="present-photo" src="'+escapeAttr(f.sideImage)+'" alt="" aria-hidden="true">':''}
+ <div class="vizora-slide-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div class="present-shade"></div>
  ${f.sideImage?'<img class="present-side-photo" src="'+escapeAttr(f.sideImage)+'" alt="Relevant slide visual">':''}
  <div class="present-copy" style="padding:${f.sideImage?'8% 40% 8% 8%':'8%'};display:flex;flex-direction:column;justify-content:center">
