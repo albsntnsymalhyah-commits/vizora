@@ -259,8 +259,7 @@ header{
 #present-frame .present-copy{white-space:normal;min-height:0;box-sizing:border-box}
 #present-frame .present-copy h1{max-height:24%;overflow:hidden;overflow-wrap:anywhere;flex:0 1 auto}
 #present-frame .present-side-photo{z-index:3}
-
-#present-frame .present-photo{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.78;animation:vizoraKenBurns 18s ease-in-out infinite alternate;z-index:0}
+ #present-frame .present-photo{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.78;animation:vizoraKenBurns 18s ease-in-out infinite alternate;z-index:0}
 #present-frame .present-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,9,22,.88),rgba(4,9,22,.42) 65%,rgba(4,9,22,.18))}
 #present-frame .present-copy{position:absolute;inset:0;z-index:2}
 @keyframes vizoraGradient{
@@ -671,333 +670,6 @@ header{
 }
 </style>
 </head>
-
-<body>
-<div id="app">
-
-<header>
- <div class="header-left">
-  <button class="logo logo-home" type="button" onclick="goHome()" aria-label="Go to VIZORA home">VIZORA<span>.</span></button>
-  <input id="projectName" class="project-name" value="Untitled Presentation">
- </div>
-
- <div class="header-right">
-  <span id="saveStatus" class="status">Ready</span>
-  <button class="btn" onclick="goHome()">My Projects</button>
-  <button class="btn" onclick="saveProject()">Save</button>
-  <button class="btn primary" onclick="startPresentation()">Present ▶</button>
- </div>
-</header>
-
-<div class="workspace">
-
- <aside class="sidebar">
-  <button class="tool active" title="Select" onclick="setTool('select',this)">↖</button>
-  <button class="tool" title="Add Frame" onclick="addFrame()">▣</button>
-  <button class="tool" title="Add Text" onclick="addText()">T</button>
-  <button class="tool" title="Add Shape" onclick="addShape()">◇</button>
-  <button class="tool" title="Add Image" onclick="document.getElementById('imageUpload').click()">▧</button>
-  <button class="tool" title="Upload Background" onclick="document.getElementById('bgUpload').click()">▤</button>
-  <button class="tool" title="Delete Selected" onclick="deleteSelected()">⌫</button>
-  <button class="tool" title="Home" onclick="goHome()">⌂</button>
- </aside>
-
- <aside class="slide-navigator" aria-label="Presentation slides">
-  <div class="slide-nav-head"><strong>SLIDES</strong><button type="button" title="Add slide" onclick="addFrame()">+</button></div>
-  <div id="slideList"></div>
-  <div class="slide-nav-foot">Drag slides to reorder · Click to select</div>
- </aside>
-
- <main class="canvas-area" id="canvas">
-  <div id="world"></div>
-
-  <div class="bottom">
-   <label for="networkLayoutSelect" style="color:#aab6ce;font-size:12px;padding:0 4px">NETWORK SHAPE</label>
-   <select id="networkLayoutSelect" aria-label="Change zoom network layout" onchange="setNetworkLayout(this.value)" style="max-width:150px;background:#1a2947;color:#fff;border:1px solid #405477;border-radius:7px;padding:7px">
-    <optgroup label="Classic layouts">
-    <option value="radial">Radial Network</option><option value="orbit">Orbit Network</option><option value="staircase">Staircase Path</option><option value="journey">Journey Curve</option><option value="grid">Grid Network</option><option value="zigzag">Zigzag Network</option>
-    </optgroup>
-    <optgroup label="50 additional network layouts">
-    <option value="double-ring">Double Ring</option>
-    <option value="triple-ring">Triple Ring</option>
-    <option value="spiral">Spiral</option>
-    <option value="wide-spiral">Wide Spiral</option>
-    <option value="tight-spiral">Tight Spiral</option>
-    <option value="helix">Helix</option>
-    <option value="vertical-helix">Vertical Helix</option>
-    <option value="horizontal-wave">Horizontal Wave</option>
-    <option value="vertical-wave">Vertical Wave</option>
-    <option value="sine-river">Sine River</option>
-    <option value="cosine-wave">Cosine Wave</option>
-    <option value="serpentine">Serpentine</option>
-    <option value="snake-path">Snake Path</option>
-    <option value="switchback">Switchback</option>
-    <option value="diagonal-flow">Diagonal Flow</option>
-    <option value="ascending">Ascending Steps</option>
-    <option value="descending">Descending Steps</option>
-    <option value="zigzag-wide">Wide Zigzag</option>
-    <option value="zigzag-tall">Tall Zigzag</option>
-    <option value="honeycomb">Honeycomb</option>
-    <option value="hex-grid">Hex Grid</option>
-    <option value="diamond-grid">Diamond Grid</option>
-    <option value="triangle-grid">Triangle Grid</option>
-    <option value="isometric-grid">Isometric Grid</option>
-    <option value="circular-grid">Circular Grid</option>
-    <option value="concentric">Concentric Rings</option>
-    <option value="sunburst">Sunburst</option>
-    <option value="flower">Flower Petals</option>
-    <option value="clover">Clover</option>
-    <option value="starburst">Starburst</option>
-    <option value="orbit-3">Three Orbits</option>
-    <option value="orbit-5">Five Orbits</option>
-    <option value="satellite">Satellite System</option>
-    <option value="planetary">Planetary System</option>
-    <option value="comet-trail">Comet Trail</option>
-    <option value="tree">Branching Tree</option>
-    <option value="binary-tree">Binary Tree</option>
-    <option value="radial-tree">Radial Tree</option>
-    <option value="fan">Fan Layout</option>
-    <option value="arc-fan">Arc Fan</option>
-    <option value="bridge">Bridge Layout</option>
-    <option value="archipelago">Archipelago</option>
-    <option value="constellation">Constellation</option>
-    <option value="scattered">Organic Scatter</option>
-    <option value="wave-grid">Wave Grid</option>
-    <option value="stairs-left">Left Staircase</option>
-    <option value="stairs-right">Right Staircase</option>
-    <option value="loop">Loop Path</option>
-    <option value="figure-eight">Figure Eight</option>
-    <option value="infinity">Infinity Path</option>
-    </optgroup>
-   </select>
-   <button onclick="zoom(-0.15)">−</button>
-   <span class="zoom-level" id="zoomLevel">100%</span>
-   <button onclick="zoom(0.15)">+</button>
-   <button onclick="fitCanvas()">Fit</button>
-   <button onclick="resetCamera()">Reset</button>
-  </div>
-
-  <div class="help">Drag to move camera · Scroll to zoom · Select elements to edit</div>
- </main>
-
- <aside class="right-panel">
-  <div class="panel-title">PROPERTIES</div>
-
-  <div id="emptyProperties">
-   <p class="hint">Select a frame or element to edit its properties.</p>
-  </div>
-
-  <div id="frameProperties" style="display:none">
-   <div class="group">
-    <label>Slide Title</label>
-    <input id="editTitle" oninput="updateFrame()">
-   </div>
-
-   <div class="group">
-    <label>Description</label>
-    <textarea id="editDesc" oninput="updateFrame()"></textarea>
-   </div>
-
-   <div class="group">
-    <label>Individual Slide Frame Shape</label>
-    <select id="editShape" onchange="updateFrameShape()">
-     <optgroup label="Classic Zoom Shapes">
-      <option value="prezi-rounded">Rounded Frame</option><option value="prezi-steps">Staircase / Steps</option><option value="prezi-wide">Wide Frame</option><option value="prezi-circle">Circle Zoom</option><option value="prezi-oval">Oval Zoom</option><option value="prezi-hex">Hexagon Zoom</option><option value="prezi-diamond">Diamond Zoom</option><option value="prezi-tilt">Tilted Frame</option><option value="prezi-card">Card Frame</option><option value="prezi-orbit">Orbit Focus</option><option value="prezi-journey">Journey Path</option>
-     </optgroup>
-     <optgroup label="50 Additional Zoom Shapes">
-      <option value="zoom-01">01. Octagon</option>
-      <option value="zoom-02">02. Pentagon</option>
-      <option value="zoom-03">03. Triangle</option>
-      <option value="zoom-04">04. Trapezoid</option>
-      <option value="zoom-05">05. Parallelogram</option>
-      <option value="zoom-06">06. Beveled Rectangle</option>
-      <option value="zoom-07">07. Cut Corners</option>
-      <option value="zoom-08">08. Ticket Frame</option>
-      <option value="zoom-09">09. Chevron Frame</option>
-      <option value="zoom-10">10. Arrow Frame</option>
-      <option value="zoom-11">11. Left Point</option>
-      <option value="zoom-12">12. Right Point</option>
-      <option value="zoom-13">13. Top Point</option>
-      <option value="zoom-14">14. Bottom Point</option>
-      <option value="zoom-15">15. Cross Frame</option>
-      <option value="zoom-16">16. Plus Frame</option>
-      <option value="zoom-17">17. Star Frame</option>
-      <option value="zoom-18">18. Four-Point Star</option>
-      <option value="zoom-19">19. Six-Point Star</option>
-      <option value="zoom-20">20. Eight-Point Star</option>
-      <option value="zoom-21">21. Heart Frame</option>
-      <option value="zoom-22">22. Shield Frame</option>
-      <option value="zoom-23">23. Crest Frame</option>
-      <option value="zoom-24">24. Tag Frame</option>
-      <option value="zoom-25">25. Ribbon Frame</option>
-      <option value="zoom-26">26. Wave Frame</option>
-      <option value="zoom-27">27. Soft Wave</option>
-      <option value="zoom-28">28. Cloud Frame</option>
-      <option value="zoom-29">29. Burst Frame</option>
-      <option value="zoom-30">30. Sun Frame</option>
-      <option value="zoom-31">31. Arch Frame</option>
-      <option value="zoom-32">32. Dome Frame</option>
-      <option value="zoom-33">33. Capsule Frame</option>
-      <option value="zoom-34">34. Pill Frame</option>
-      <option value="zoom-35">35. Slanted Left</option>
-      <option value="zoom-36">36. Slanted Right</option>
-      <option value="zoom-37">37. Double Slant</option>
-      <option value="zoom-38">38. Notched Frame</option>
-      <option value="zoom-39">39. Corner Brackets</option>
-      <option value="zoom-40">40. Inset Corners</option>
-      <option value="zoom-41">41. Hexagon Tall</option>
-      <option value="zoom-42">42. Hexagon Wide</option>
-      <option value="zoom-43">43. Diamond Tall</option>
-      <option value="zoom-44">44. Diamond Wide</option>
-      <option value="zoom-45">45. Kite Frame</option>
-      <option value="zoom-46">46. Gem Frame</option>
-      <option value="zoom-47">47. Leaf Frame</option>
-      <option value="zoom-48">48. Petal Frame</option>
-      <option value="zoom-49">49. Rounded Hexagon</option>
-      <option value="zoom-50">50. Asymmetric Frame</option>
-      <option value="zoom-51">51. Pentagon Inset</option>
-      <option value="zoom-52">52. Long Hexagon</option>
-      <option value="zoom-53">53. Chevron Left</option>
-      <option value="zoom-54">54. Chevron Right</option>
-      <option value="zoom-55">55. Double Arrow</option>
-      <option value="zoom-56">56. Side Notch</option>
-      <option value="zoom-57">57. Corner Fold</option>
-      <option value="zoom-58">58. Top Ribbon</option>
-      <option value="zoom-59">59. Bottom Ribbon</option>
-      <option value="zoom-60">60. Wave Top</option>
-      <option value="zoom-61">61. Wave Bottom</option>
-      <option value="zoom-62">62. Scallop</option>
-      <option value="zoom-63">63. Cloud Wide</option>
-      <option value="zoom-64">64. Cloud Compact</option>
-      <option value="zoom-65">65. Burst 12</option>
-      <option value="zoom-66">66. Burst 16</option>
-      <option value="zoom-67">67. Compass</option>
-      <option value="zoom-68">68. Cross Diamond</option>
-      <option value="zoom-69">69. Four Petal</option>
-      <option value="zoom-70">70. Six Petal</option>
-      <option value="zoom-71">71. Eight Petal</option>
-      <option value="zoom-72">72. Shield Rounded</option>
-      <option value="zoom-73">73. Badge</option>
-      <option value="zoom-74">74. Medallion</option>
-      <option value="zoom-75">75. Ticket Notched</option>
-      <option value="zoom-76">76. Label Point</option>
-      <option value="zoom-77">77. Bookmark</option>
-      <option value="zoom-78">78. House</option>
-      <option value="zoom-79">79. Roof Peak</option>
-      <option value="zoom-80">80. Arch Tall</option>
-      <option value="zoom-81">81. Arch Double</option>
-      <option value="zoom-82">82. Bridge</option>
-      <option value="zoom-83">83. Tunnel</option>
-      <option value="zoom-84">84. Trapezoid Inverted</option>
-      <option value="zoom-85">85. Parallelogram Reverse</option>
-      <option value="zoom-86">86. Slanted Capsule</option>
-      <option value="zoom-87">87. Rounded Diamond</option>
-      <option value="zoom-88">88. Kite Wide</option>
-      <option value="zoom-89">89. Kite Tall</option>
-      <option value="zoom-90">90. Gem Cut</option>
-      <option value="zoom-91">91. Crystal</option>
-      <option value="zoom-92">92. Leaf Wide</option>
-      <option value="zoom-93">93. Leaf Tall</option>
-      <option value="zoom-94">94. Droplet</option>
-      <option value="zoom-95">95. Flame</option>
-      <option value="zoom-96">96. Crescent</option>
-      <option value="zoom-97">97. Half Circle</option>
-      <option value="zoom-98">98. Quarter Cut</option>
-      <option value="zoom-99">99. Bracket Frame</option>
-      <option value="zoom-100">100. Stepped Corners</option>
-     </optgroup>
-    </select>
-   </div>
-   <div class="group">
-    <label>Background Color</label>
-    <input type="color" id="editBg" value="#142443" oninput="updateFrame()">
-   </div>
-
-   <div class="group">
-    <label>Title Font Size</label>
-    <input type="number" id="editTitleSize" min="18" max="100" value="48" oninput="updateFrame()">
-   </div>
-   <div class="group">
-    <label>Body Font Size</label>
-    <input type="number" id="editBodySize" min="10" max="48" value="21" oninput="updateFrame()">
-   </div>
-   <div class="group">
-    <label>Title Color</label>
-    <input type="color" id="editTitleColor" value="#ffffff" oninput="updateFrame()">
-   </div>
-
-   <div class="group">
-    <label>Background Image</label>
-    <button class="btn action-btn" onclick="document.getElementById('bgUpload').click()">Upload Image</button>
-   </div>
-
-   <button class="btn action-btn" onclick="centerSelected()">Focus on Frame</button>
-   <button class="btn action-btn" onclick="deleteSelected()">Delete Frame</button>
-  </div>
-
-  <div id="elementProperties" style="display:none">
-   <div class="group">
-    <label>Text Content</label>
-    <textarea id="elementText" oninput="updateElement()"></textarea>
-   </div>
-
-   <div class="group">
-    <label>Text Color</label>
-    <input type="color" id="elementColor" oninput="updateElement()">
-   </div>
-
-   <div class="group">
-    <label>Font Size</label>
-    <input type="number" id="elementSize" min="8" max="150" oninput="updateElement()">
-   </div>
-
-   <button class="btn action-btn" onclick="deleteSelected()">Delete Element</button>
-  </div>
-
-  <div class="divider"></div>
-  <div class="panel-title">AI PRESENTATION EDITOR</div>
-  <div class="group">
-   <label for="aiEditInstruction">Describe what you want to change</label>
-   <textarea id="aiEditInstruction" rows="5" placeholder="Example: Make slide 3 simpler, add an example to slide 5, change the visual style to cinematic..."></textarea>
-   <p class="hint">The AI receives your current presentation and your instruction. It should preserve content you did not ask to change.</p>
-   <button id="applyAIEdit" class="btn primary" style="width:100%" onclick="applyAIEdit()">✦ Apply AI Changes</button>
-   <div id="aiEditStatus" class="status" style="margin-top:8px"></div>
-  </div>
-
-  <div class="divider"></div>
-  <div class="panel-title">QUICK ACTIONS</div>
-  <button class="btn action-btn" onclick="addFrame()">＋ New Frame</button>
-  <button class="btn action-btn" onclick="addText()">＋ Add Text</button>
-  <button class="btn action-btn" onclick="addShape()">＋ Add Shape</button>
-
-  <div class="divider"></div>
-  <p class="hint">
-   VIZORA STUDIO<br>
-   Phase 1 — Canvas Engine<br><br>
-   Projects are saved locally in your browser.
-  </p>
- </aside>
-
-</div>
-</div>
-
-<!-- HOME -->
-
-<div id="home">
- <div class="home-header">
-  <button class="logo logo-home" type="button" onclick="goHome()" aria-label="Go to VIZORA home">VIZORA<span>.</span></button>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-   <button class="btn" type="button" onclick="openRecent()">Recent Projects</button>
-   <button class="btn primary" type="button" onclick="createBlankProject()">Open Blank Editor →</button>
-  </div>
- </div>
-
- <section class="hero">
-  <div class="hero-brand-art" aria-label="VIZORA presentation studio visual"><div class="brand-orbit orbit-a"></div><div class="brand-orbit orbit-b"></div><div class="brand-core">V</div><div class="brand-caption">AI PRESENTATION STUDIO</div></div>
-  <div class="gradient" style="font-weight:bold;letter-spacing:4px">THE FUTURE OF PRESENTATIONS</div>
-  <h1>Ideas deserve<br><span class="gradient">a bigger stage.</span></h1>
-  <p>Create visual presentations, explore ideas through an infinite canvas, and bring your stories to life with VIZORA Studio.</p>
-
   <div class="create-box">
    <textarea id="prompt" placeholder="Describe the presentation you want VIZORA AI to create..."></textarea>
 
@@ -1300,6 +972,8 @@ function convertAISlideToFrame(slide,index,topic,theme={}){
   accentColor:slide.accentColor||theme.accent||'#25d9e8'
  };
 }
+  };
+}
 
 
 async function loadPresentationImages(frameList,topic){
@@ -1324,11 +998,22 @@ async function loadPresentationImages(frameList,topic){
       if(bgNode){
        bgNode.classList.remove('no-image');
        let ambient=bgNode.querySelector('img.auto-visual');
-       if(!ambient){ambient=document.createElement('img');ambient.className='auto-visual';ambient.alt='';ambient.setAttribute('aria-hidden','true');bgNode.prepend(ambient);}
+       if(!ambient){
+        ambient=document.createElement('img');
+        ambient.className='auto-visual';
+        ambient.alt='';
+        ambient.setAttribute('aria-hidden','true');
+        bgNode.prepend(ambient);
+       }
        ambient.src=imageUrl;
       }
       let side=frameNode.querySelector('.frame-side-photo');
-      if(!side){side=document.createElement('img');side.className='frame-side-photo';side.alt='Relevant visual for '+f.title;frameNode.appendChild(side);}
+      if(!side){
+       side=document.createElement('img');
+       side.className='frame-side-photo';
+       side.alt='Relevant visual for '+f.title;
+       frameNode.appendChild(side);
+      }
       side.src=imageUrl;
       side.onerror=()=>{
        side.remove();
@@ -1340,7 +1025,9 @@ async function loadPresentationImages(frameList,topic){
       };
      }
     }
-   }catch(err){console.warn('Image enhancement skipped for',f.title,err);}
+   }catch(err){
+    console.warn('Image enhancement skipped for',f.title,err);
+   }
    completed++;
   }
  });
@@ -1354,27 +1041,46 @@ async function generatePresentation(){
  const topic=$('prompt').value.trim();
  const key=getPublicKey();
  const button=$('generateButton');
- if(!topic){alert('Please describe the presentation topic first.');$('prompt').focus();return;}
- if(!key){alert('Supabase connection is not configured on this browser yet.');return;}
+ if(!topic){
+  alert('Please describe the presentation topic first.');
+  $('prompt').focus();
+  return;
+ }
+ if(!key){
+  alert('Supabase connection is not configured on this browser yet.');
+  return;
+ }
 
  const language=$('language').value;
  const level=$('level').value;
  const style=$('style').value;
  const imageMode=imageModeForPrompt(topic);
  const additionalInstructions='Follow the user prompt closely: obey the requested subject, audience, tone, structure, sequence, examples and constraints. If the user explicitly requests a slide count in the prompt, follow it. Otherwise decide the appropriate number of slides based on topic complexity and source material. Do not use a fixed default slide count. Use concise but meaningful slide text, specific image search phrases, and useful speaker notes. Never paste the prompt itself onto slides. Uploaded source material takes priority over outside assumptions.';
- const common={prompt:topic,language,level,style,mode:'zoom',imageMode,imagesAllowed:imageMode!=='none',fileText:pendingFileText||'',additionalInstructions:additionalInstructions+' Visual rule: '+(imageMode==='none'?'Do not request, create, search for, or include any images. Use animated abstract gradient backgrounds only.':imageMode==='images'?'Use only directly relevant images whose subject matches the individual slide.':'Use images only when clearly relevant to the individual slide; otherwise use animated abstract backgrounds.')};
+ const common={
+  prompt:topic,
+  language,
+  level,
+  style,
+  mode:'zoom',
+  imageMode,
+  imagesAllowed:imageMode!=='none',
+  fileText:pendingFileText||'',
+  additionalInstructions:additionalInstructions+' Visual rule: '+(imageMode==='none'?'Do not request, create, search for, or include any images. Use animated abstract gradient backgrounds only.':imageMode==='images'?'Use only directly relevant images whose subject matches the individual slide.':'Use images only when clearly relevant to the individual slide; otherwise use animated abstract backgrounds.')
+ };
  localStorage.setItem(PUBLIC_KEY_STORAGE,key);
- button.disabled=true;button.textContent='Planning…';
+ button.disabled=true;
+ button.textContent='Planning…';
  setAIProgress('Step 1/2: VIZORA is planning the presentation…');
 
  try{
   // Request 1: create a compact outline only.
   const plan=await callVizoraAI({...common,action:'create_outline'},key);
-  // Accept the supported response envelopes used by different deployed function versions.
   const planData=plan.data||plan.result||plan.presentation||plan;
   if(planData.protocol!=='vizora-two-stage-v1') throw new Error('The connected Edge Function is not the matching VIZORA two-stage version. Deploy the paired index.ts file first.');
   let outline=planData.outline||plan.outline;
-  if(typeof outline==='string'){try{outline=JSON.parse(outline)}catch(_){outline=[]}}
+  if(typeof outline==='string'){
+   try{outline=JSON.parse(outline)}catch(_){outline=[]}
+  }
   if(!Array.isArray(outline)||!outline.length){
    const detail=formatApiError(planData.error||planData.message||'The AI response did not contain an outline or slides.');
    throw new Error('The generation service returned an unexpected response. '+detail);
@@ -1382,11 +1088,12 @@ async function generatePresentation(){
   const theme=planData.theme||plan.theme||{};
   const planTitle=planData.title||plan.title||topic;
   const total=outline.length;
-  // Outline entries are planning metadata only. Always generate each slide separately.
   const alreadyGenerated=false;
 
   // Start a new project only after the outline is valid.
-  frames=[];frameCounter=0;projectId=uid();
+  frames=[];
+  frameCounter=0;
+  projectId=uid();
   $('projectName').value=String(planTitle).slice(0,60);
   $('home').style.display='none';
   renderAll();
@@ -1414,18 +1121,26 @@ async function generatePresentation(){
    if(!slide)throw new Error('The AI returned no content for slide '+(i+1)+'.');
    const frame=convertAISlideToFrame(slide,i,topic,theme);
    if(frame.desc.trim().length<15)throw new Error('Slide '+(i+1)+' did not contain enough explanation.');
-   frames.push(frame);frameCounter=frames.length;
-   arrangePreziFrames();renderAll();
-   if(i===0){selectItem(frame.id);centerFrame(frame);}
+   frames.push(frame);
+   frameCounter=frames.length;
+   arrangePreziFrames();
+   renderAll();
+   if(i===0){
+    selectItem(frame.id);
+    centerFrame(frame);
+   }
    setStatus('Generated '+frames.length+' of '+total+' slides');
   }
 
-  if(frames.length){selectItem(frames[0].id);centerFrame(frames[0]);}
+  if(frames.length){
+   selectItem(frames[0].id);
+   centerFrame(frames[0]);
+  }
   setAIProgress('✓ '+frames.length+' slides generated. Relevant images are being matched to each slide in the background; unmatched slides keep the animated background.',true);
-  setStatus('AI presentation ready');saveProject();
-  // Image lookup is deliberately non-blocking: slow image services must not hold up
-  // the usable presentation. Missing matches keep the animated background.
+  setStatus('AI presentation ready');
+  saveProject();
   if(imageMode!=='none') loadPresentationImages(frames.slice(),topic);
+
  }catch(error){
   console.error('VIZORA generation error:',error);
   const message=formatApiError(error&&error.message?error.message:error);
@@ -1440,7 +1155,8 @@ async function generatePresentation(){
    alert('Could not generate the presentation.\n\n'+message);
   }
  }finally{
-  button.disabled=false;button.textContent='✦ Generate with AI →';
+  button.disabled=false;
+  button.textContent='✦ Generate with AI →';
  }
 }
 
@@ -1449,11 +1165,22 @@ async function applyAIEdit(){
  const key=getPublicKey();
  const button=$('applyAIEdit');
  const status=$('aiEditStatus');
- if(!instruction){alert('Write the change you want first.');$('aiEditInstruction').focus();return;}
- if(!frames.length){alert('Generate or open a presentation first.');return;}
- if(!key){alert('Supabase connection is not configured on this browser yet.');return;}
+ if(!instruction){
+  alert('Write the change you want first.');
+  $('aiEditInstruction').focus();
+  return;
+ }
+ if(!frames.length){
+  alert('Generate or open a presentation first.');
+  return;
+ }
+ if(!key){
+  alert('Supabase connection is not configured on this browser yet.');
+  return;
+ }
  const original=frames.map(f=>({...f,elements:Array.isArray(f.elements)?f.elements.slice():[]}));
- button.disabled=true;button.textContent='Applying changes…';
+ button.disabled=true;
+ button.textContent='Applying changes…';
  try{
   for(let i=0;i<original.length;i++){
    status.textContent='Applying your change to slide '+(i+1)+' of '+original.length+'…';
@@ -1468,31 +1195,59 @@ async function applyAIEdit(){
     totalSlides:original.length,
     outlineItem:old.title,
     editInstruction:instruction,
-    existingSlide:{title:old.title,body:old.desc,speakerNotes:old.speakerNotes||'',visualDescription:old.visualDescription||'',imageSearchQuery:old.imageSearchQuery||''},
+    existingSlide:{
+     title:old.title,
+     body:old.desc,
+     speakerNotes:old.speakerNotes||'',
+     visualDescription:old.visualDescription||'',
+     imageSearchQuery:old.imageSearchQuery||''
+    },
     previousSlideTitles:original.slice(0,i).map(x=>x.title),
     additionalInstructions:'Apply the requested change while preserving all unrelated content. Do not summarize or remove useful explanations.'
    },key);
    const slide=result.slide;
    if(!slide)throw new Error('No updated content returned for slide '+(i+1)+'.');
-   const updated=convertAISlideToFrame(slide,i,'',{}); 
+   const updated=convertAISlideToFrame(slide,i,'',{});
    const previous=frames[i];
-   frames[i]={...previous,title:updated.title||previous.title,desc:updated.desc||previous.desc,speakerNotes:slide.speakerNotes||previous.speakerNotes,visualDescription:slide.visualDescription||previous.visualDescription,imageSearchQuery:slide.imageSearchQuery||previous.imageSearchQuery,accentColor:slide.accentColor||previous.accentColor};
+   frames[i]={
+    ...previous,
+    title:updated.title||previous.title,
+    desc:updated.desc||previous.desc,
+    speakerNotes:slide.speakerNotes||previous.speakerNotes,
+    visualDescription:slide.visualDescription||previous.visualDescription,
+    imageSearchQuery:slide.imageSearchQuery||previous.imageSearchQuery,
+    accentColor:slide.accentColor||previous.accentColor
+   };
    renderAll();
   }
-  frameCounter=frames.length;arrangePreservingPositions();renderAll();
-  if(frames.length){selectItem(frames[0].id);centerFrame(frames[0]);}
-  saveProject();$('aiEditInstruction').value='';
+  frameCounter=frames.length;
+  arrangePreservingPositions();
+  renderAll();
+  if(frames.length){
+   selectItem(frames[0].id);
+   centerFrame(frames[0]);
+  }
+  saveProject();
+  $('aiEditInstruction').value='';
   status.textContent='✓ Changes applied to all slides and project saved.';
  }catch(err){
   console.error(err);
   const message=formatApiError(err);
   status.textContent='Edit paused. Completed slide changes were kept. '+message;
   alert('Could not finish all edits. Changes already applied were kept.\n\n'+message);
- }finally{button.disabled=false;button.textContent='✦ Apply AI Changes';}
+ }finally{
+  button.disabled=false;
+  button.textContent='✦ Apply AI Changes';
+ }
 }
 
 function arrangePreservingPositions(){
- frames.forEach((f,i)=>{if(typeof f.x!=='number'||typeof f.y!=='number'){f.x=(i%3)*1050;f.y=Math.floor(i/3)*650;}});
+ frames.forEach((f,i)=>{
+  if(typeof f.x!=='number'||typeof f.y!=='number'){
+   f.x=(i%3)*1050;
+   f.y=Math.floor(i/3)*650;
+  }
+ });
 }
 
 function goHome(){
@@ -1511,18 +1266,13 @@ function saveProject(){
    frames:frames,
    savedAt:new Date().toISOString()
   };
-
   projectId=data.id;
-
   const parsed=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
   const all=Array.isArray(parsed)?parsed:[];
   const index=all.findIndex(p=>p.id===data.id);
-
   if(index>=0)all[index]=data;
   else all.unshift(data);
-
   localStorage.setItem('vizora_projects',JSON.stringify(all.slice(0,30)));
-
   setStatus('✓ Saved');
  }catch(e){
   setStatus('Storage error');
@@ -1533,9 +1283,7 @@ function saveProject(){
 function openProject(id){
  const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
  const data=all.find(p=>p.id===id);
-
  if(!data)return;
-
  frames=data.frames||[];
  networkLayout=data.networkLayout||'radial';
  projectId=data.id;
@@ -1543,10 +1291,8 @@ function openProject(id){
  $('projectName').value=data.name||'Untitled Presentation';
  $('home').style.display='none';
  $('app').style.display='flex';
-
  renderAll();
  if($('networkLayoutSelect'))$('networkLayoutSelect').value=networkLayout;
-
  if(frames.length){
   selectItem(frames[0].id);
   centerFrame(frames[0]);
@@ -1560,7 +1306,6 @@ function openRecent(){
 
 function renderSavedProjects(){
  const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
-
  $('savedGrid').innerHTML=all.length?
  all.map(p=>`
  <div class="saved-card" onclick="openProject('${p.id}')">
@@ -1571,91 +1316,114 @@ function renderSavedProjects(){
  </div>`).join(''):
  '<p class="empty">No saved projects yet.</p>';
 }
-
-/* FRAMES */
-
-// Network layout controls the spatial map/camera path. It does NOT change individual slide/frame shapes.
-// Network layout registry: each option controls the complete spatial map, not frame borders.
-const EXTRA_NETWORK_LAYOUTS={
- 'double-ring':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+0.00; return [Math.cos(ang)*(520+ring*390),Math.sin(ang)*(520+ring*390)*.72];},
- 'triple-ring':(n,count)=>{const t=n*.72+0.35, r=615+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
- 'spiral':(n,count)=>{const cols=5, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*710,(row-(Math.ceil(count/cols)-1)/2)*600];},
- 'wide-spiral':(n,count)=>{const t=n*1.66+1.05; return [n*805,Math.sin(t)*705+n*35];},
- 'tight-spiral':(n,count)=>{const t=n*1.00+1.40,r=900+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
- 'helix':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*995+(n%2)*497.5,side*(390+row*130.0)];},
- 'vertical-helix':(n,count)=>{const t=n*1.44+0.00; return [Math.cos(t)*1090*1.8,Math.sin(t)*495*1.5];},
- 'horizontal-wave':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*520+row*173.3,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
- 'vertical-wave':(n,count)=>{const t=n*1.00+0.70; return [n*410.0,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
- 'sine-river':(n,count)=>{const t=n*.45+1.05; return [Math.sin(t)*710*1.7+n*177.5,Math.cos(t*1.4)*810*1.6];},
- 'cosine-wave':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+1.40; return [Math.cos(ang)*(805+ring*390),Math.sin(ang)*(805+ring*390)*.72];},
- 'serpentine':(n,count)=>{const t=n*.72+1.75, r=900+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
- 'snake-path':(n,count)=>{const cols=3, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*995,(row-(Math.ceil(count/cols)-1)/2)*600];},
- 'switchback':(n,count)=>{const t=n*1.22+0.35; return [n*1090,Math.sin(t)*705+n*35];},
- 'diagonal-flow':(n,count)=>{const t=n*1.44+0.70,r=520+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
- 'ascending':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*615+(n%2)*307.5,side*(390+row*130.0)];},
- 'descending':(n,count)=>{const t=n*1.00+1.40; return [Math.cos(t)*710*1.8,Math.sin(t)*495*1.5];},
- 'zigzag-wide':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*805+row*268.3,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
- 'zigzag-tall':(n,count)=>{const t=n*1.44+0.00; return [n*600.0,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
- 'honeycomb':(n,count)=>{const t=n*.45+0.35; return [Math.sin(t)*995*1.7+n*248.8,Math.cos(t*1.4)*810*1.6];},
- 'hex-grid':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+0.70; return [Math.cos(ang)*(1090+ring*390),Math.sin(ang)*(1090+ring*390)*.72];},
- 'diamond-grid':(n,count)=>{const t=n*.72+1.05, r=520+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
- 'triangle-grid':(n,count)=>{const cols=5, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*615,(row-(Math.ceil(count/cols)-1)/2)*600];},
- 'isometric-grid':(n,count)=>{const t=n*1.66+1.75; return [n*710,Math.sin(t)*705+n*35];},
- 'circular-grid':(n,count)=>{const t=n*1.00+0.00,r=805+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
- 'concentric':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*900+(n%2)*450.0,side*(390+row*130.0)];},
- 'sunburst':(n,count)=>{const t=n*1.44+0.70; return [Math.cos(t)*995*1.8,Math.sin(t)*495*1.5];},
- 'flower':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*1090+row*363.3,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
- 'clover':(n,count)=>{const t=n*1.00+1.40; return [n*346.7,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
- 'starburst':(n,count)=>{const t=n*.45+1.75; return [Math.sin(t)*615*1.7+n*153.8,Math.cos(t*1.4)*810*1.6];},
- 'orbit-3':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+0.00; return [Math.cos(ang)*(710+ring*390),Math.sin(ang)*(710+ring*390)*.72];},
- 'orbit-5':(n,count)=>{const t=n*.72+0.35, r=805+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
- 'satellite':(n,count)=>{const cols=3, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*900,(row-(Math.ceil(count/cols)-1)/2)*600];},
- 'planetary':(n,count)=>{const t=n*1.22+1.05; return [n*995,Math.sin(t)*705+n*35];},
- 'comet-trail':(n,count)=>{const t=n*1.44+1.40,r=1090+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
- 'tree':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*520+(n%2)*260.0,side*(390+row*130.0)];},
- 'binary-tree':(n,count)=>{const t=n*1.00+0.00; return [Math.cos(t)*615*1.8,Math.sin(t)*495*1.5];},
- 'radial-tree':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*710+row*236.7,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
- 'fan':(n,count)=>{const t=n*1.44+0.70; return [n*536.7,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
- 'arc-fan':(n,count)=>{const t=n*.45+1.05; return [Math.sin(t)*900*1.7+n*225.0,Math.cos(t*1.4)*810*1.6];},
- 'bridge':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+1.40; return [Math.cos(ang)*(995+ring*390),Math.sin(ang)*(995+ring*390)*.72];},
- 'archipelago':(n,count)=>{const t=n*.72+1.75, r=1090+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
- 'constellation':(n,count)=>{const cols=5, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*520,(row-(Math.ceil(count/cols)-1)/2)*600];},
- 'scattered':(n,count)=>{const t=n*1.66+0.35; return [n*615,Math.sin(t)*705+n*35];},
- 'wave-grid':(n,count)=>{const t=n*1.00+0.70,r=710+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
- 'stairs-left':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*805+(n%2)*402.5,side*(390+row*130.0)];},
- 'stairs-right':(n,count)=>{const t=n*1.44+1.40; return [Math.cos(t)*900*1.8,Math.sin(t)*495*1.5];},
- 'loop':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*995+row*331.7,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
- 'figure-eight':(n,count)=>{const t=n*1.00+0.00; return [n*726.7,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
- 'infinity':(n,count)=>{const t=n*.45+0.35; return [Math.sin(t)*520*1.7+n*130.0,Math.cos(t*1.4)*810*1.6];}
+  'bridge':(n,count)=>{
+  const ring=Math.floor(n/2),slot=n%2,ang=slot/2*Math.PI*2+1.40;
+  return [Math.cos(ang)*(995+ring*390),Math.sin(ang)*(995+ring*390)*.72];
+ },
+ 'archipelago':(n,count)=>{
+  const t=n*.72+1.75,r=1090+n*165.0;
+  return [Math.cos(t)*r,Math.sin(t)*r*.68];
+ },
+ 'constellation':(n,count)=>{
+  const cols=5,col=n%cols,row=Math.floor(n/cols);
+  return [(col-(cols-1)/2)*520,(row-(Math.ceil(count/cols)-1)/2)*600];
+ },
+ 'scattered':(n,count)=>{
+  const t=n*1.66+0.35;
+  return [n*615,Math.sin(t)*705+n*35];
+ },
+ 'wave-grid':(n,count)=>{
+  const t=n*1.00+0.70,r=710+Math.sin(n*.7)*405.0;
+  return [Math.cos(t)*r,Math.sin(t)*r*.7];
+ },
+ 'stairs-left':(n,count)=>{
+  const row=Math.floor(n/2),side=n%2?1:-1;
+  return [row*805+(n%2)*402.5,side*(390+row*130.0)];
+ },
+ 'stairs-right':(n,count)=>{
+  const t=n*1.44+1.40;
+  return [Math.cos(t)*900*1.8,Math.sin(t)*495*1.5];
+ },
+ 'loop':(n,count)=>{
+  const cols=4,col=n%cols,row=Math.floor(n/cols);
+  return [(col-1.5)*995+row*331.7,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];
+ },
+ 'figure-eight':(n,count)=>{
+  const t=n*1.00+0.00;
+  return [n*726.7,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];
+ },
+ 'infinity':(n,count)=>{
+  const t=n*.45+0.35;
+  return [Math.sin(t)*520*1.7+n*130.0,Math.cos(t*1.4)*810*1.6];
+ }
 };
+
 function arrangePreziFrames(){
  const frameShapes=['prezi-rounded','prezi-wide','prezi-hex','prezi-tilt','prezi-circle','prezi-card'];
  const count=frames.length;
+
  frames.forEach((f,i)=>{
-  if(i===0){f.x=0;f.y=0;f.width=1050;f.height=590;}
-  else{
-   const n=i-1; let pos;
-   if(networkLayout==='radial'){const a=n/Math.max(1,count-1)*Math.PI*2,r=1050+Math.floor(n/8)*650;pos=[Math.cos(a)*r,Math.sin(a)*r*.72];}
-   else if(networkLayout==='orbit'){const a=n*1.05,r=900+n*105;pos=[Math.cos(a)*r,Math.sin(a)*r*.62];}
-   else if(networkLayout==='staircase')pos=[n*760,-n*390];
-   else if(networkLayout==='journey')pos=[n*850,Math.sin(n*.82)*650+n*35];
-   else if(networkLayout==='grid'){const col=n%3,row=Math.floor(n/3);pos=[(col-1)*1120,(row+1)*700];}
-   else if(networkLayout==='zigzag')pos=[n*850,(n%2===0?1:-1)*(520+Math.floor(n/2)*110)];
-   else if(EXTRA_NETWORK_LAYOUTS[networkLayout])pos=EXTRA_NETWORK_LAYOUTS[networkLayout](n,count);
-   else pos=[n*850,(n%2?1:-1)*520];
-   f.x=Math.round(pos[0]); f.y=Math.round(pos[1]);
-   f.width=i%4===0?760:850; f.height=Math.round(f.width*9/16);
+  if(i===0){
+   f.x=0;
+   f.y=0;
+   f.width=1050;
+   f.height=590;
+  }else{
+   const n=i-1;
+   let pos;
+
+   if(networkLayout==='radial'){
+    const a=n/Math.max(1,count-1)*Math.PI*2;
+    const r=1050+Math.floor(n/8)*650;
+    pos=[Math.cos(a)*r,Math.sin(a)*r*.72];
+   }
+   else if(networkLayout==='orbit'){
+    const a=n*1.05,r=900+n*105;
+    pos=[Math.cos(a)*r,Math.sin(a)*r*.62];
+   }
+   else if(networkLayout==='staircase'){
+    pos=[n*760,-n*390];
+   }
+   else if(networkLayout==='journey'){
+    pos=[n*850,Math.sin(n*.82)*650+n*35];
+   }
+   else if(networkLayout==='grid'){
+    const col=n%3,row=Math.floor(n/3);
+    pos=[(col-1)*1120,(row+1)*700];
+   }
+   else if(networkLayout==='zigzag'){
+    pos=[n*850,(n%2===0?1:-1)*(520+Math.floor(n/2)*110)];
+   }
+   else if(EXTRA_NETWORK_LAYOUTS[networkLayout]){
+    pos=EXTRA_NETWORK_LAYOUTS[networkLayout](n,count);
+   }
+   else{
+    pos=[n*850,(n%2?1:-1)*520];
+   }
+
+   f.x=Math.round(pos[0]);
+   f.y=Math.round(pos[1]);
+   f.width=i%4===0?760:850;
+   f.height=Math.round(f.width*9/16);
   }
+
   if(!f.preziShape)f.preziShape=frameShapes[i%frameShapes.length];
  });
 }
+
 function setNetworkLayout(layout){
  const allowed=['radial','orbit','staircase','journey','grid','zigzag',...Object.keys(EXTRA_NETWORK_LAYOUTS)];
  if(!allowed.includes(layout))return;
+
  networkLayout=layout;
  arrangePreziFrames();
  renderAll();
- if(frames.length){const active=frames.find(f=>f.id===selected)||frames[0];centerFrame(active);}
+
+ if(frames.length){
+  const active=frames.find(f=>f.id===selected)||frames[0];
+  centerFrame(active);
+ }
+
  saveProject();
 }
 
@@ -1680,7 +1448,6 @@ function addFrame(){
  frames.push(f);
  arrangePreziFrames();
  frames.forEach(renderFrame);
-
  selectItem(f.id);
 
  return f;
@@ -1732,7 +1499,7 @@ const EXTRA_ZOOM_CLIPS = {
  'zoom-42':'polygon(50% 0,100% 25%,75% 100%,25% 100%,0 25%)',
  'zoom-43':'polygon(0 25%,50% 0,100% 25%,75% 100%,25% 100%)',
  'zoom-44':'polygon(50% 0,100% 50%,50% 100%,0 50%,25% 50%)',
- 'zoom-45':'polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)',
+ 'zoom-45':'polygon(50% 0,90% 25%,100% 75%,50% 100%,0 75%,10% 25%)',
  'zoom-46':'polygon(50% 0,90% 25%,100% 75%,50% 100%,0 75%,10% 25%)',
  'zoom-47':'polygon(50% 0,100% 50%,50% 100%,0 50%,20% 20%)',
  'zoom-48':'polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%)',
@@ -1787,12 +1554,20 @@ const EXTRA_ZOOM_CLIPS = {
  'zoom-97':'polygon(0 0,100% 0,100% 100%,0 100%,0 78%,18% 78%,18% 58%,0 58%,0 42%,18% 42%,18% 22%,0 22%)',
  'zoom-98':'polygon(50% 0,100% 50%,50% 100%,0 50%)',
  'zoom-99':'polygon(0 0,100% 0,82% 50%,100% 100%,0 100%)',
- 'zoom-100':'polygon(0 0,100% 0,100% 100%,0 100%,0 70%,15% 70%,15% 30%,0 30%)',
+ 'zoom-100':'polygon(0 0,100% 0,100% 100%,0 100%,0 70%,15% 70%,15% 30%,0 30%)'
 };
-function applyFrameMask(node, shape){
+
+function applyFrameMask(node,shape){
  if(!node)return;
- if(EXTRA_ZOOM_CLIPS[shape]){node.style.clipPath=EXTRA_ZOOM_CLIPS[shape];node.style.borderRadius='0';return;}
+
+ if(EXTRA_ZOOM_CLIPS[shape]){
+  node.style.clipPath=EXTRA_ZOOM_CLIPS[shape];
+  node.style.borderRadius='0';
+  return;
+ }
+
  node.style.clipPath='';
+
  if(shape==='prezi-circle')node.style.borderRadius='50%';
  else if(shape==='prezi-oval')node.style.borderRadius='50% / 34%';
  else if(shape==='prezi-rounded')node.style.borderRadius='42px';
@@ -1801,49 +1576,72 @@ function applyFrameMask(node, shape){
  else if(shape==='prezi-diamond')node.style.clipPath='polygon(50% 0,100% 50%,50% 100%,0 50%)';
  else if(shape==='prezi-steps')node.style.clipPath='polygon(0 0,72% 0,72% 18%,82% 18%,82% 36%,92% 36%,92% 54%,100% 54%,100% 100%,0 100%)';
  else if(shape==='prezi-wide')node.style.borderRadius='24px';
- else if(shape==='prezi-orbit'){node.style.borderRadius='50% / 38%';node.style.border='3px solid rgba(37,217,232,.8)';}
- else if(shape==='prezi-journey'){node.style.clipPath='polygon(0 12%,88% 0,100% 50%,88% 100%,0 88%,12% 50%)';}
+ else if(shape==='prezi-orbit'){
+  node.style.borderRadius='50% / 38%';
+  node.style.border='3px solid rgba(37,217,232,.8)';
+ }
+ else if(shape==='prezi-journey'){
+  node.style.clipPath='polygon(0 12%,88% 0,100% 50%,88% 100%,0 88%,12% 50%)';
+ }
  else if(shape==='prezi-tilt')node.style.transform='rotate(-2deg)';
 }
 
 // Automatically reduce text size until the complete text fits its available box.
-// Used in the editor and presentation mode, including after edits and resizing.
-function autoFitText(element, options={}){
+function autoFitText(element,options={}){
  if(!element)return;
+
  const baseSize=Number(options.baseSize)||parseFloat(getComputedStyle(element).fontSize)||20;
  const minSize=Number(options.minSize)||10;
  const step=Number(options.step)||0.5;
+
  element.style.fontSize=baseSize+'px';
  element.style.overflowX='hidden';
  element.style.overflowY='hidden';
+
  let size=baseSize;
+
  for(let i=0;i<100;i++){
   if(element.scrollHeight<=element.clientHeight+1 && element.scrollWidth<=element.clientWidth+1)break;
   if(size<=minSize)break;
+
   size=Math.max(minSize,size-step);
   element.style.fontSize=size+'px';
  }
- // If the text is exceptionally long, keep it accessible instead of hiding it.
+
  if(element.scrollHeight>element.clientHeight+1 || element.scrollWidth>element.clientWidth+1){
   element.style.overflowY='auto';
   element.style.overflowX='hidden';
  }
 }
+
 function autoFitFrameText(frameNode){
  if(!frameNode)return;
+
  const title=frameNode.querySelector('.frame-title');
  const description=frameNode.querySelector('.frame-description');
+
  if(title)autoFitText(title,{baseSize:48,minSize:18});
  if(description)autoFitText(description,{baseSize:21,minSize:10});
 }
+
 function autoFitPresentationText(){
  const target=document.getElementById('present-frame');
  if(!target)return;
+
  const title=target.querySelector('.present-title');
  const description=target.querySelector('.present-description');
- if(title)autoFitText(title,{baseSize:Math.min(65,Math.max(24,window.innerWidth*0.05)),minSize:18});
- if(description)autoFitText(description,{baseSize:Math.min(27,Math.max(13,window.innerWidth*0.02)),minSize:11});
+
+ if(title)autoFitText(title,{
+  baseSize:Math.min(65,Math.max(24,window.innerWidth*0.05)),
+  minSize:18
+ });
+
+ if(description)autoFitText(description,{
+  baseSize:Math.min(27,Math.max(13,window.innerWidth*0.02)),
+  minSize:11
+ });
 }
+
 window.addEventListener('resize',()=>{
  document.querySelectorAll('.frame').forEach(autoFitFrameText);
  autoFitPresentationText();
@@ -1860,6 +1658,7 @@ function renderFrame(f){
  div.style.top=f.y+'px';
  div.style.width=f.width+'px';
  div.style.height=f.height+'px';
+
  applyFrameMask(div,f.preziShape||'prezi-rounded');
 
  div.innerHTML=`
@@ -1879,7 +1678,6 @@ function renderFrame(f){
 
  div.addEventListener('mousedown',e=>{
   if(e.button!==0)return;
-
   if(e.target.closest('.element'))return;
 
   if(tool==='select'){
@@ -1900,9 +1698,13 @@ function renderFrame(f){
 }
 
 function updateFrameShape(){
- const f=getFrame(selected);if(!f)return;
+ const f=getFrame(selected);
+ if(!f)return;
+
  f.preziShape=$('editShape').value;
- renderFrame(f);selectItem(f.id);saveProject();
+ renderFrame(f);
+ selectItem(f.id);
+ saveProject();
 }
 
 function updateFrame(){
@@ -1917,7 +1719,7 @@ function updateFrame(){
  f.bodySize=Math.max(10,Math.min(48,Number($('editBodySize')?.value)||21));
 
  renderFrame(f);
- selectItem(f.id);
+  selectItem(f.id);
  saveProject();
 }
 
@@ -2437,7 +2239,7 @@ function buildPresentationWorld(){
   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
   path.setAttribute('d',`M ${x1} ${y1} C ${x1+dx*.32} ${y1+dy*.08}, ${x1+dx*.68} ${y1+dy*.92}, ${x2} ${y2}`);
   path.setAttribute('fill','none');path.setAttribute('stroke','url(#vizoraRouteGradient)');
-  path.setAttribute('stroke-width','5');path.setAttribute('stroke-linecap','round');path.setAttribute('opacity','.52');
+    path.setAttribute('stroke-width','5');path.setAttribute('stroke-linecap','round');path.setAttribute('opacity','.52');
   path.setAttribute('stroke-dasharray','12 18');svg.appendChild(path);
  }
  world.appendChild(svg);
@@ -2476,7 +2278,6 @@ function applyPresentationCamera(camera,instant=false){
 }
 function startPresentation(){
  if(!frames.length){alert('Add a frame first.');return;}
- // Preserve the user's current spatial positions; arrange only missing positions.
  arrangePreservingPositions();
  buildPresentationWorld();
  presentIndex=0;presentationOverview=false;
@@ -2593,8 +2394,6 @@ function init(){
  applyCamera();
 }
 
-// Bind the AI action directly after the page elements exist. This avoids
-// relying on an inline onclick attribute and gives immediate visible feedback.
 window.generatePresentation = generatePresentation;
 window.addEventListener('DOMContentLoaded',()=>{
  const generateBtn=$('generateButton');
