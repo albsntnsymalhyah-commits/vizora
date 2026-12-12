@@ -625,49 +625,28 @@ header{
  margin:12px 0;
 }
 
-/* PRESENTATION */
-
-#present{
- position:fixed;
- inset:0;
- background:#080c18;
- z-index:200;
- display:none;
- align-items:center;
- justify-content:center;
-}
-
-#present-frame{
- width:min(95vw,calc(95vh * 1.7778));
- aspect-ratio:16/9;
- position:relative;
- overflow:hidden;
- background:#132344;
- box-shadow:0 20px 100px #000;
-}
-
-.present-controls{
- position:fixed;
- bottom:20px;
- left:50%;
- transform:translateX(-50%);
- display:flex;
- gap:10px;
- z-index:500;
- pointer-events:auto;
- background:#111a2ddd;
- padding:10px;
- border-radius:12px;
-}
-
-.present-controls button{
- cursor:pointer;
- pointer-events:auto;
- color:white;
- background:#253454;
- border:0;
- border-radius:7px;
- padding:10px 15px;
+/* PREZI-LIKE PRESENTATION: one spatial canvas, animated camera */
+#present{position:fixed;inset:0;background:#070b16;z-index:200;display:none;overflow:hidden;}
+#present::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(46,91,180,.18),transparent 58%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,42px 42px,42px 42px;}
+#present-world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform;transition:transform 1.15s cubic-bezier(.2,.78,.18,1);}
+#present-world .frame{pointer-events:none;box-shadow:0 28px 90px rgba(0,0,0,.55);}
+#present-world .frame.selected{outline:0;}
+#present-world .frame-number{display:none;}
+.present-controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;z-index:500;background:rgba(12,19,36,.88);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);padding:10px 12px;border-radius:14px;box-shadow:0 12px 45px #0008;}
+.present-controls button{cursor:pointer;color:white;background:#253454;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px 14px;}
+.present-controls button:hover{background:#354b78;border-color:var(--cyan);}
+#presentCount{min-width:70px;text-align:center;color:#cbd8f3;font-size:12px;}
+#presentTitle{position:fixed;top:20px;left:24px;z-index:500;color:#cbd8f3;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8;pointer-events:none;}
+#presentHint{position:fixed;top:20px;right:24px;z-index:500;color:#9aa9c6;font-size:11px;pointer-events:none;}
+@media(max-width:600px){
+ #present{height:100vh;height:100dvh;overscroll-behavior:none;}
+ #present::before{background-size:auto,28px 28px,28px 28px;}
+ .present-controls{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;width:auto;max-width:none;justify-content:center;gap:6px;padding:8px 7px;border-radius:13px;flex-wrap:wrap;}
+ .present-controls button{padding:10px 11px;font-size:12px;min-height:40px;touch-action:manipulation;}
+ #presentCount{min-width:52px;font-size:11px;}
+ #presentTitle{top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;font-size:10px;letter-spacing:1px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ #presentHint{display:none;}
+ #present-world .frame{max-width:none;}
 }
 
 @media(max-width:800px){
@@ -735,12 +714,61 @@ header{
   <div class="bottom">
    <label for="networkLayoutSelect" style="color:#aab6ce;font-size:12px;padding:0 4px">NETWORK SHAPE</label>
    <select id="networkLayoutSelect" aria-label="Change zoom network layout" onchange="setNetworkLayout(this.value)" style="max-width:150px;background:#1a2947;color:#fff;border:1px solid #405477;border-radius:7px;padding:7px">
-    <option value="radial">Radial Network</option>
-    <option value="orbit">Orbit Network</option>
-    <option value="staircase">Staircase Path</option>
-    <option value="journey">Journey Curve</option>
-    <option value="grid">Grid Network</option>
-    <option value="zigzag">Zigzag Network</option>
+    <optgroup label="Classic layouts">
+    <option value="radial">Radial Network</option><option value="orbit">Orbit Network</option><option value="staircase">Staircase Path</option><option value="journey">Journey Curve</option><option value="grid">Grid Network</option><option value="zigzag">Zigzag Network</option>
+    </optgroup>
+    <optgroup label="50 additional network layouts">
+    <option value="double-ring">Double Ring</option>
+    <option value="triple-ring">Triple Ring</option>
+    <option value="spiral">Spiral</option>
+    <option value="wide-spiral">Wide Spiral</option>
+    <option value="tight-spiral">Tight Spiral</option>
+    <option value="helix">Helix</option>
+    <option value="vertical-helix">Vertical Helix</option>
+    <option value="horizontal-wave">Horizontal Wave</option>
+    <option value="vertical-wave">Vertical Wave</option>
+    <option value="sine-river">Sine River</option>
+    <option value="cosine-wave">Cosine Wave</option>
+    <option value="serpentine">Serpentine</option>
+    <option value="snake-path">Snake Path</option>
+    <option value="switchback">Switchback</option>
+    <option value="diagonal-flow">Diagonal Flow</option>
+    <option value="ascending">Ascending Steps</option>
+    <option value="descending">Descending Steps</option>
+    <option value="zigzag-wide">Wide Zigzag</option>
+    <option value="zigzag-tall">Tall Zigzag</option>
+    <option value="honeycomb">Honeycomb</option>
+    <option value="hex-grid">Hex Grid</option>
+    <option value="diamond-grid">Diamond Grid</option>
+    <option value="triangle-grid">Triangle Grid</option>
+    <option value="isometric-grid">Isometric Grid</option>
+    <option value="circular-grid">Circular Grid</option>
+    <option value="concentric">Concentric Rings</option>
+    <option value="sunburst">Sunburst</option>
+    <option value="flower">Flower Petals</option>
+    <option value="clover">Clover</option>
+    <option value="starburst">Starburst</option>
+    <option value="orbit-3">Three Orbits</option>
+    <option value="orbit-5">Five Orbits</option>
+    <option value="satellite">Satellite System</option>
+    <option value="planetary">Planetary System</option>
+    <option value="comet-trail">Comet Trail</option>
+    <option value="tree">Branching Tree</option>
+    <option value="binary-tree">Binary Tree</option>
+    <option value="radial-tree">Radial Tree</option>
+    <option value="fan">Fan Layout</option>
+    <option value="arc-fan">Arc Fan</option>
+    <option value="bridge">Bridge Layout</option>
+    <option value="archipelago">Archipelago</option>
+    <option value="constellation">Constellation</option>
+    <option value="scattered">Organic Scatter</option>
+    <option value="wave-grid">Wave Grid</option>
+    <option value="stairs-left">Left Staircase</option>
+    <option value="stairs-right">Right Staircase</option>
+    <option value="loop">Loop Path</option>
+    <option value="figure-eight">Figure Eight</option>
+    <option value="infinity">Infinity Path</option>
+    </optgroup>
    </select>
    <button onclick="zoom(-0.15)">−</button>
    <span class="zoom-level" id="zoomLevel">100%</span>
@@ -827,6 +855,56 @@ header{
       <option value="zoom-48">48. Petal Frame</option>
       <option value="zoom-49">49. Rounded Hexagon</option>
       <option value="zoom-50">50. Asymmetric Frame</option>
+      <option value="zoom-51">51. Pentagon Inset</option>
+      <option value="zoom-52">52. Long Hexagon</option>
+      <option value="zoom-53">53. Chevron Left</option>
+      <option value="zoom-54">54. Chevron Right</option>
+      <option value="zoom-55">55. Double Arrow</option>
+      <option value="zoom-56">56. Side Notch</option>
+      <option value="zoom-57">57. Corner Fold</option>
+      <option value="zoom-58">58. Top Ribbon</option>
+      <option value="zoom-59">59. Bottom Ribbon</option>
+      <option value="zoom-60">60. Wave Top</option>
+      <option value="zoom-61">61. Wave Bottom</option>
+      <option value="zoom-62">62. Scallop</option>
+      <option value="zoom-63">63. Cloud Wide</option>
+      <option value="zoom-64">64. Cloud Compact</option>
+      <option value="zoom-65">65. Burst 12</option>
+      <option value="zoom-66">66. Burst 16</option>
+      <option value="zoom-67">67. Compass</option>
+      <option value="zoom-68">68. Cross Diamond</option>
+      <option value="zoom-69">69. Four Petal</option>
+      <option value="zoom-70">70. Six Petal</option>
+      <option value="zoom-71">71. Eight Petal</option>
+      <option value="zoom-72">72. Shield Rounded</option>
+      <option value="zoom-73">73. Badge</option>
+      <option value="zoom-74">74. Medallion</option>
+      <option value="zoom-75">75. Ticket Notched</option>
+      <option value="zoom-76">76. Label Point</option>
+      <option value="zoom-77">77. Bookmark</option>
+      <option value="zoom-78">78. House</option>
+      <option value="zoom-79">79. Roof Peak</option>
+      <option value="zoom-80">80. Arch Tall</option>
+      <option value="zoom-81">81. Arch Double</option>
+      <option value="zoom-82">82. Bridge</option>
+      <option value="zoom-83">83. Tunnel</option>
+      <option value="zoom-84">84. Trapezoid Inverted</option>
+      <option value="zoom-85">85. Parallelogram Reverse</option>
+      <option value="zoom-86">86. Slanted Capsule</option>
+      <option value="zoom-87">87. Rounded Diamond</option>
+      <option value="zoom-88">88. Kite Wide</option>
+      <option value="zoom-89">89. Kite Tall</option>
+      <option value="zoom-90">90. Gem Cut</option>
+      <option value="zoom-91">91. Crystal</option>
+      <option value="zoom-92">92. Leaf Wide</option>
+      <option value="zoom-93">93. Leaf Tall</option>
+      <option value="zoom-94">94. Droplet</option>
+      <option value="zoom-95">95. Flame</option>
+      <option value="zoom-96">96. Crescent</option>
+      <option value="zoom-97">97. Half Circle</option>
+      <option value="zoom-98">98. Quarter Cut</option>
+      <option value="zoom-99">99. Bracket Frame</option>
+      <option value="zoom-100">100. Stepped Corners</option>
      </optgroup>
     </select>
    </div>
@@ -968,13 +1046,16 @@ header{
 
 <!-- PRESENTATION -->
 
-<div id="present">
- <div id="present-frame"></div>
+<div id="present" aria-label="VIZORA spatial presentation">
+ <div id="presentTitle">VIZORA · SPATIAL PRESENTATION</div>
+ <div id="presentHint">← → Navigate · O Overview · Esc Exit</div>
+ <div id="present-world"></div>
  <div class="present-controls">
-  <button onclick="previousSlide()">←</button>
-  <span id="presentCount" style="padding:10px">1 / 1</span>
-  <button onclick="nextSlide()">→</button>
-  <button onclick="exitPresentation()">✕</button>
+  <button type="button" onclick="previousSlide()" aria-label="Previous topic">←</button>
+  <span id="presentCount">1 / 1</span>
+  <button type="button" onclick="nextSlide()" aria-label="Next topic">→</button>
+  <button type="button" onclick="showPresentationOverview()">Overview</button>
+  <button type="button" onclick="exitPresentation()" aria-label="Exit presentation">✕</button>
  </div>
 </div>
 
@@ -1494,27 +1575,82 @@ function renderSavedProjects(){
 /* FRAMES */
 
 // Network layout controls the spatial map/camera path. It does NOT change individual slide/frame shapes.
+// Network layout registry: each option controls the complete spatial map, not frame borders.
+const EXTRA_NETWORK_LAYOUTS={
+ 'double-ring':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+0.00; return [Math.cos(ang)*(520+ring*390),Math.sin(ang)*(520+ring*390)*.72];},
+ 'triple-ring':(n,count)=>{const t=n*.72+0.35, r=615+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
+ 'spiral':(n,count)=>{const cols=5, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*710,(row-(Math.ceil(count/cols)-1)/2)*600];},
+ 'wide-spiral':(n,count)=>{const t=n*1.66+1.05; return [n*805,Math.sin(t)*705+n*35];},
+ 'tight-spiral':(n,count)=>{const t=n*1.00+1.40,r=900+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
+ 'helix':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*995+(n%2)*497.5,side*(390+row*130.0)];},
+ 'vertical-helix':(n,count)=>{const t=n*1.44+0.00; return [Math.cos(t)*1090*1.8,Math.sin(t)*495*1.5];},
+ 'horizontal-wave':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*520+row*173.3,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
+ 'vertical-wave':(n,count)=>{const t=n*1.00+0.70; return [n*410.0,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
+ 'sine-river':(n,count)=>{const t=n*.45+1.05; return [Math.sin(t)*710*1.7+n*177.5,Math.cos(t*1.4)*810*1.6];},
+ 'cosine-wave':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+1.40; return [Math.cos(ang)*(805+ring*390),Math.sin(ang)*(805+ring*390)*.72];},
+ 'serpentine':(n,count)=>{const t=n*.72+1.75, r=900+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
+ 'snake-path':(n,count)=>{const cols=3, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*995,(row-(Math.ceil(count/cols)-1)/2)*600];},
+ 'switchback':(n,count)=>{const t=n*1.22+0.35; return [n*1090,Math.sin(t)*705+n*35];},
+ 'diagonal-flow':(n,count)=>{const t=n*1.44+0.70,r=520+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
+ 'ascending':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*615+(n%2)*307.5,side*(390+row*130.0)];},
+ 'descending':(n,count)=>{const t=n*1.00+1.40; return [Math.cos(t)*710*1.8,Math.sin(t)*495*1.5];},
+ 'zigzag-wide':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*805+row*268.3,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
+ 'zigzag-tall':(n,count)=>{const t=n*1.44+0.00; return [n*600.0,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
+ 'honeycomb':(n,count)=>{const t=n*.45+0.35; return [Math.sin(t)*995*1.7+n*248.8,Math.cos(t*1.4)*810*1.6];},
+ 'hex-grid':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+0.70; return [Math.cos(ang)*(1090+ring*390),Math.sin(ang)*(1090+ring*390)*.72];},
+ 'diamond-grid':(n,count)=>{const t=n*.72+1.05, r=520+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
+ 'triangle-grid':(n,count)=>{const cols=5, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*615,(row-(Math.ceil(count/cols)-1)/2)*600];},
+ 'isometric-grid':(n,count)=>{const t=n*1.66+1.75; return [n*710,Math.sin(t)*705+n*35];},
+ 'circular-grid':(n,count)=>{const t=n*1.00+0.00,r=805+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
+ 'concentric':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*900+(n%2)*450.0,side*(390+row*130.0)];},
+ 'sunburst':(n,count)=>{const t=n*1.44+0.70; return [Math.cos(t)*995*1.8,Math.sin(t)*495*1.5];},
+ 'flower':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*1090+row*363.3,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
+ 'clover':(n,count)=>{const t=n*1.00+1.40; return [n*346.7,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
+ 'starburst':(n,count)=>{const t=n*.45+1.75; return [Math.sin(t)*615*1.7+n*153.8,Math.cos(t*1.4)*810*1.6];},
+ 'orbit-3':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+0.00; return [Math.cos(ang)*(710+ring*390),Math.sin(ang)*(710+ring*390)*.72];},
+ 'orbit-5':(n,count)=>{const t=n*.72+0.35, r=805+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
+ 'satellite':(n,count)=>{const cols=3, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*900,(row-(Math.ceil(count/cols)-1)/2)*600];},
+ 'planetary':(n,count)=>{const t=n*1.22+1.05; return [n*995,Math.sin(t)*705+n*35];},
+ 'comet-trail':(n,count)=>{const t=n*1.44+1.40,r=1090+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
+ 'tree':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*520+(n%2)*260.0,side*(390+row*130.0)];},
+ 'binary-tree':(n,count)=>{const t=n*1.00+0.00; return [Math.cos(t)*615*1.8,Math.sin(t)*495*1.5];},
+ 'radial-tree':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*710+row*236.7,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
+ 'fan':(n,count)=>{const t=n*1.44+0.70; return [n*536.7,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
+ 'arc-fan':(n,count)=>{const t=n*.45+1.05; return [Math.sin(t)*900*1.7+n*225.0,Math.cos(t*1.4)*810*1.6];},
+ 'bridge':(n,count)=>{const ring=Math.floor(n/2), slot=n%2, ang=slot/2*Math.PI*2+1.40; return [Math.cos(ang)*(995+ring*390),Math.sin(ang)*(995+ring*390)*.72];},
+ 'archipelago':(n,count)=>{const t=n*.72+1.75, r=1090+n*165.0; return [Math.cos(t)*r,Math.sin(t)*r*.68];},
+ 'constellation':(n,count)=>{const cols=5, col=n%cols,row=Math.floor(n/cols); return [(col-(cols-1)/2)*520,(row-(Math.ceil(count/cols)-1)/2)*600];},
+ 'scattered':(n,count)=>{const t=n*1.66+0.35; return [n*615,Math.sin(t)*705+n*35];},
+ 'wave-grid':(n,count)=>{const t=n*1.00+0.70,r=710+Math.sin(n*.7)*405.0; return [Math.cos(t)*r,Math.sin(t)*r*.7];},
+ 'stairs-left':(n,count)=>{const row=Math.floor(n/2),side=n%2?1:-1; return [row*805+(n%2)*402.5,side*(390+row*130.0)];},
+ 'stairs-right':(n,count)=>{const t=n*1.44+1.40; return [Math.cos(t)*900*1.8,Math.sin(t)*495*1.5];},
+ 'loop':(n,count)=>{const cols=4,col=n%cols,row=Math.floor(n/cols); return [(col-1.5)*995+row*331.7,(row-(Math.ceil(count/cols)-1)/2)*600+(col%2)*300.0];},
+ 'figure-eight':(n,count)=>{const t=n*1.00+0.00; return [n*726.7,(n%2?1:-1)*(705+Math.floor(n/2)*235.0)+Math.sin(t)*100];},
+ 'infinity':(n,count)=>{const t=n*.45+0.35; return [Math.sin(t)*520*1.7+n*130.0,Math.cos(t*1.4)*810*1.6];}
+};
 function arrangePreziFrames(){
  const frameShapes=['prezi-rounded','prezi-wide','prezi-hex','prezi-tilt','prezi-circle','prezi-card'];
  const count=frames.length;
  frames.forEach((f,i)=>{
   if(i===0){f.x=0;f.y=0;f.width=1050;f.height=590;}
   else{
-   const n=i-1, angle=(n/Math.max(1,count-1))*Math.PI*2;
-   const ring=Math.floor(n/8), radius=1050+ring*650;
+   const n=i-1; let pos;
+   if(networkLayout==='radial'){const a=n/Math.max(1,count-1)*Math.PI*2,r=1050+Math.floor(n/8)*650;pos=[Math.cos(a)*r,Math.sin(a)*r*.72];}
+   else if(networkLayout==='orbit'){const a=n*1.05,r=900+n*105;pos=[Math.cos(a)*r,Math.sin(a)*r*.62];}
+   else if(networkLayout==='staircase')pos=[n*760,-n*390];
+   else if(networkLayout==='journey')pos=[n*850,Math.sin(n*.82)*650+n*35];
+   else if(networkLayout==='grid'){const col=n%3,row=Math.floor(n/3);pos=[(col-1)*1120,(row+1)*700];}
+   else if(networkLayout==='zigzag')pos=[n*850,(n%2===0?1:-1)*(520+Math.floor(n/2)*110)];
+   else if(EXTRA_NETWORK_LAYOUTS[networkLayout])pos=EXTRA_NETWORK_LAYOUTS[networkLayout](n,count);
+   else pos=[n*850,(n%2?1:-1)*520];
+   f.x=Math.round(pos[0]); f.y=Math.round(pos[1]);
    f.width=i%4===0?760:850; f.height=Math.round(f.width*9/16);
-   if(networkLayout==='radial'){f.x=Math.round(Math.cos(angle)*radius);f.y=Math.round(Math.sin(angle)*radius*.72);}
-   else if(networkLayout==='orbit'){const a=n*1.05;const r=900+n*105;f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.62);}
-   else if(networkLayout==='staircase'){f.x=n*760;f.y=-n*390;}
-   else if(networkLayout==='journey'){f.x=n*850;f.y=Math.round(Math.sin(n*.82)*650+n*35);}
-   else if(networkLayout==='grid'){const col=(n%3),row=Math.floor(n/3);f.x=(col-1)*1120;f.y=(row+1)*700;}
-   else {f.x=n*850;f.y=(n%2===0?1:-1)*(520+Math.floor(n/2)*110);}
   }
   if(!f.preziShape)f.preziShape=frameShapes[i%frameShapes.length];
  });
 }
 function setNetworkLayout(layout){
- const allowed=['radial','orbit','staircase','journey','grid','zigzag'];
+ const allowed=['radial','orbit','staircase','journey','grid','zigzag',...Object.keys(EXTRA_NETWORK_LAYOUTS)];
  if(!allowed.includes(layout))return;
  networkLayout=layout;
  arrangePreziFrames();
@@ -1602,6 +1738,56 @@ const EXTRA_ZOOM_CLIPS = {
  'zoom-48':'polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%)',
  'zoom-49':'polygon(0 0,80% 0,100% 20%,100% 80%,80% 100%,0 100%,15% 50%)',
  'zoom-50':'polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%)',
+ 'zoom-51':'polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%)',
+ 'zoom-52':'polygon(20% 0,80% 0,100% 18%,100% 82%,80% 100%,20% 100%,0 82%,0 18%)',
+ 'zoom-53':'polygon(0 0,100% 0,72% 50%,100% 100%,0 100%,28% 50%)',
+ 'zoom-54':'polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)',
+ 'zoom-55':'polygon(0 0,72% 0,100% 50%,72% 100%,0 100%,28% 50%)',
+ 'zoom-56':'polygon(0 0,100% 0,100% 82%,82% 82%,82% 100%,0 100%)',
+ 'zoom-57':'polygon(0 0,82% 0,100% 18%,100% 100%,0 100%)',
+ 'zoom-58':'polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%)',
+ 'zoom-59':'polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)',
+ 'zoom-60':'polygon(0 12%,25% 0,50% 12%,75% 0,100% 12%,100% 100%,0 100%)',
+ 'zoom-61':'polygon(0 0,100% 0,100% 88%,75% 100%,50% 88%,25% 100%,0 88%)',
+ 'zoom-62':'polygon(0 12%,12% 0,25% 12%,37% 0,50% 12%,62% 0,75% 12%,87% 0,100% 12%,100% 88%,87% 100%,75% 88%,62% 100%,50% 88%,37% 100%,25% 88%,12% 100%,0 88%)',
+ 'zoom-63':'polygon(0 20%,12% 8%,28% 12%,40% 0,58% 8%,72% 0,88% 12%,100% 20%,94% 42%,100% 62%,88% 82%,70% 88%,58% 100%,40% 92%,24% 100%,10% 82%,0 62%,6% 42%)',
+ 'zoom-64':'polygon(10% 0,90% 0,100% 20%,100% 80%,90% 100%,10% 100%,0 80%,0 20%)',
+ 'zoom-65':'polygon(50% 0,62% 16%,82% 8%,84% 28%,100% 40%,88% 58%,94% 78%,70% 82%,50% 100%,30% 82%,6% 78%,12% 58%,0 40%,16% 28%,18% 8%,38% 16%)',
+ 'zoom-66':'polygon(50% 0,59% 24%,82% 8%,76% 34%,100% 50%,76% 66%,82% 92%,59% 76%,50% 100%,41% 76%,18% 92%,24% 66%,0 50%,24% 34%,18% 8%,41% 24%)',
+ 'zoom-67':'polygon(50% 0,58% 35%,100% 50%,58% 65%,50% 100%,42% 65%,0 50%,42% 35%)',
+ 'zoom-68':'polygon(50% 0,100% 50%,50% 100%,0 50%,25% 50%)',
+ 'zoom-69':'polygon(50% 0,65% 30%,100% 25%,75% 50%,100% 75%,65% 70%,50% 100%,35% 70%,0 75%,25% 50%,0 25%,35% 30%)',
+ 'zoom-70':'polygon(50% 0,70% 18%,100% 50%,70% 82%,50% 100%,30% 82%,0 50%,30% 18%)',
+ 'zoom-71':'polygon(50% 0,66% 20%,90% 10%,82% 38%,100% 50%,82% 62%,90% 90%,66% 80%,50% 100%,34% 80%,10% 90%,18% 62%,0 50%,18% 38%,10% 10%,34% 20%)',
+ 'zoom-72':'polygon(50% 0,100% 22%,88% 100%,12% 100%,0 22%)',
+ 'zoom-73':'polygon(50% 0,100% 20%,100% 70%,50% 100%,0 70%,0 20%)',
+ 'zoom-74':'polygon(50% 0,90% 12%,100% 50%,90% 88%,50% 100%,10% 88%,0 50%,10% 12%)',
+ 'zoom-75':'polygon(0 0,88% 0,100% 12%,100% 88%,88% 100%,0 100%,12% 50%)',
+ 'zoom-76':'polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)',
+ 'zoom-77':'polygon(15% 0,85% 0,85% 72%,50% 100%,15% 72%)',
+ 'zoom-78':'polygon(0 28%,50% 0,100% 28%,100% 100%,0 100%)',
+ 'zoom-79':'polygon(0 22%,50% 0,100% 22%,82% 100%,18% 100%)',
+ 'zoom-80':'polygon(10% 0,90% 0,100% 18%,100% 82%,90% 100%,10% 100%,0 82%,0 18%)',
+ 'zoom-81':'polygon(0 0,100% 0,100% 18%,82% 18%,82% 82%,100% 82%,100% 100%,0 100%,0 82%,18% 82%,18% 18%,0 18%)',
+ 'zoom-82':'polygon(0 0,100% 0,100% 100%,0 100%,0 80%,12% 80%,12% 20%,0 20%)',
+ 'zoom-83':'polygon(0 0,100% 0,85% 100%,15% 100%)',
+ 'zoom-84':'polygon(15% 0,100% 0,85% 100%,0 100%)',
+ 'zoom-85':'polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)',
+ 'zoom-86':'polygon(50% 0,100% 50%,50% 100%,0 50%)',
+ 'zoom-87':'polygon(50% 0,100% 30%,85% 100%,15% 100%,0 30%)',
+ 'zoom-88':'polygon(50% 0,90% 25%,100% 75%,50% 100%,0 75%,10% 25%)',
+ 'zoom-89':'polygon(50% 0,100% 40%,80% 100%,20% 100%,0 40%)',
+ 'zoom-90':'polygon(50% 0,80% 18%,100% 50%,80% 82%,50% 100%,20% 82%,0 50%,20% 18%)',
+ 'zoom-91':'polygon(50% 0,100% 50%,50% 100%,0 50%,18% 25%)',
+ 'zoom-92':'polygon(50% 0,85% 18%,100% 50%,85% 82%,50% 100%,15% 82%,0 50%,15% 18%)',
+ 'zoom-93':'polygon(50% 0,90% 35%,75% 100%,25% 100%,10% 35%)',
+ 'zoom-94':'polygon(50% 0,100% 25%,85% 75%,50% 100%,15% 75%,0 25%)',
+ 'zoom-95':'polygon(0 0,100% 0,100% 100%,0 100%,0 50%,35% 50%,35% 0)',
+ 'zoom-96':'polygon(0 0,100% 0,100% 100%,0 100%,0 18%,18% 18%,18% 82%,82% 82%,82% 18%,0 18%)',
+ 'zoom-97':'polygon(0 0,100% 0,100% 100%,0 100%,0 78%,18% 78%,18% 58%,0 58%,0 42%,18% 42%,18% 22%,0 22%)',
+ 'zoom-98':'polygon(50% 0,100% 50%,50% 100%,0 50%)',
+ 'zoom-99':'polygon(0 0,100% 0,82% 50%,100% 100%,0 100%)',
+ 'zoom-100':'polygon(0 0,100% 0,100% 100%,0 100%,0 70%,15% 70%,15% 30%,0 30%)',
 };
 function applyFrameMask(node, shape){
  if(!node)return;
@@ -2223,140 +2409,130 @@ function setTool(name,button){
  if(button)button.classList.add('active');
 }
 
-/* PRESENTATION */
+/* PREZI-LIKE SPATIAL PRESENTATION */
+let presentationOverview=false;
+let presentationCameraTimer=null;
 
-function startPresentation(){
- if(!frames.length){
-  alert('Add a frame first.');
-  return;
+function buildPresentationWorld(){
+ const world=$('present-world');
+ world.innerHTML='';
+ if(!frames.length)return;
+ // Add a curved route behind the frames to make the journey legible.
+ const minX=Math.min(...frames.map(f=>f.x));
+ const minY=Math.min(...frames.map(f=>f.y));
+ const maxX=Math.max(...frames.map(f=>f.x+f.width));
+ const maxY=Math.max(...frames.map(f=>f.y+f.height));
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('width',String(Math.max(1,maxX-minX+300)));
+ svg.setAttribute('height',String(Math.max(1,maxY-minY+300)));
+ svg.style.cssText=`position:absolute;left:${minX-150}px;top:${minY-150}px;overflow:visible;pointer-events:none;opacity:.72`;
+ const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+ defs.innerHTML='<linearGradient id="vizoraRouteGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#25d9e8"/><stop offset="55%" stop-color="#6377ff"/><stop offset="100%" stop-color="#a77aff"/></linearGradient>';
+ svg.appendChild(defs);
+ for(let i=0;i<frames.length-1;i++){
+  const a=frames[i],b=frames[i+1];
+  const x1=a.x+a.width/2-(minX-150),y1=a.y+a.height/2-(minY-150);
+  const x2=b.x+b.width/2-(minX-150),y2=b.y+b.height/2-(minY-150);
+  const dx=x2-x1,dy=y2-y1;
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',`M ${x1} ${y1} C ${x1+dx*.32} ${y1+dy*.08}, ${x1+dx*.68} ${y1+dy*.92}, ${x2} ${y2}`);
+  path.setAttribute('fill','none');path.setAttribute('stroke','url(#vizoraRouteGradient)');
+  path.setAttribute('stroke-width','5');path.setAttribute('stroke-linecap','round');path.setAttribute('opacity','.52');
+  path.setAttribute('stroke-dasharray','12 18');svg.appendChild(path);
  }
-
- presentIndex=0;
- showPresentationSlide();
-
- $('present').style.display='flex';
- $('present').style.pointerEvents='auto';
-
- if($('present').requestFullscreen){
-  $('present').requestFullscreen().catch(()=>{});
- }
-}
-
-function showPresentationSlide(){
- const f=frames[presentIndex];
- if(!f)return;
-
- const target=$('present-frame');
-
- target.style.background=f.bg||'#142443';
- target.style.backgroundImage='linear-gradient(135deg,#172b52,#10162d,#253c69)';
- target.style.backgroundSize='cover';
- target.style.backgroundPosition='center';
- target.style.animation='none';
- void target.offsetWidth;
- target.classList.remove('prezi-dive','zoom-transition','shape-circle','shape-hex','shape-diamond','shape-oval','shape-rounded','shape-steps');
- /* Keep the presentation canvas rectangular: decorative editor shapes must not crop slide content. */
- target.style.borderRadius='0';
- target.style.clipPath='none';
- target.style.transform='';
- applyFrameMask(target,f.preziShape||'prezi-rounded');
- void target.offsetWidth;
- target.classList.add('zoom-transition');
- target.style.transformOrigin=(presentIndex%2===0?'25% 50%':'75% 50%');
-
- target.innerHTML=`
- ${f.sideImage?'<img class="present-photo" src="'+escapeAttr(f.sideImage)+'" alt="" aria-hidden="true">':''}
- <div class="vizora-slide-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
- <div class="present-shade"></div>
- ${f.sideImage?'<img class="present-side-photo" src="'+escapeAttr(f.sideImage)+'" alt="Relevant slide visual">':''}
- <div class="present-copy" style="padding:${f.sideImage?'8% 40% 8% 8%':'8%'};display:flex;flex-direction:column;justify-content:center">
- <div style="font-size:clamp(10px,1.2vw,17px);letter-spacing:4px;color:#39d8ed;margin-bottom:4%;">VIZORA PRESENTATION</div>
- <h1 class="present-title" style="font-size:clamp(24px,5vw,65px);line-height:1.1;color:${escapeAttr(f.titleColor)};max-width:90%;margin:0 0 3%">${escapeHTML(f.title)}</h1>
- <div class="present-description" style="line-height:1.55;color:#d4def0;max-width:${f.sideImage?'80%':'92%'};white-space:pre-line;overflow-wrap:anywhere">${escapeHTML(String(f.desc||'').replace(/\r\n?/g,'\n'))}</div>
- </div>
- <div style="position:absolute;bottom:4%;right:4%;color:#ffffff80">${presentIndex+1}</div>
- `;
-
- f.elements.forEach(el=>{
-  const div=document.createElement('div');
-
-  div.style.position='absolute';
-  div.style.left=(el.x/f.width*100)+'%';
-  div.style.top=(el.y/f.height*100)+'%';
-  div.style.width=(el.width/f.width*100)+'%';
-  div.style.height=(el.height/f.height*100)+'%';
-
-  if(el.type==='text'){
-   div.textContent=el.text;
-   div.style.color=el.color;
-   div.style.fontSize=`clamp(10px,${el.size/850*100}vw,${el.size}px)`;
-   div.style.fontWeight='bold';
-  }
-
-  if(el.type==='shape'){
-   div.style.background=el.color;
-   div.style.borderRadius='12px';
-  }
-
-  if(el.type==='image'){
-   const img=document.createElement('img');
-   img.src=el.src;
-   img.style.width='100%';
-   img.style.height='100%';
-   img.style.objectFit='contain';
-   div.appendChild(img);
-  }
-
-  target.appendChild(div);
+ world.appendChild(svg);
+ frames.forEach((f,index)=>{
+  const source=document.getElementById('frame-'+f.id);
+  if(!source)return;
+  const clone=source.cloneNode(true);
+  clone.id='present-frame-'+f.id;
+  clone.classList.remove('selected');
+  clone.style.left=f.x+'px';clone.style.top=f.y+'px';
+  clone.style.width=f.width+'px';clone.style.height=f.height+'px';
+  clone.style.pointerEvents='none';
+  const number=document.createElement('div');
+  number.className='frame-number';number.textContent=String(index+1);
+  clone.appendChild(number);
+  world.appendChild(clone);
  });
+}
 
- requestAnimationFrame(autoFitPresentationText);
+function presentationCameraForFrame(f){
+ const viewportW=window.innerWidth,viewportH=window.innerHeight;
+ const mobile=viewportW<=600;
+ const marginW=viewportW*(mobile?.94:.72);
+ const usableHeight=mobile?Math.max(220,viewportH-150):viewportH*.68;
+ const marginH=usableHeight*(mobile?.90:1);
+ const scale=Math.min(marginW/f.width,marginH/f.height,mobile?1.1:1.45);
+ const x=viewportW/2-(f.x+f.width/2)*scale;
+ const y=viewportH/2-(f.y+f.height/2)*scale;
+ return {x,y,scale};
+}
+function applyPresentationCamera(camera,instant=false){
+ const world=$('present-world');if(!world)return;
+ world.style.transition=instant?'none':'transform 1.15s cubic-bezier(.2,.78,.18,1)';
+ world.style.transform=`translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`;
+ if(instant)requestAnimationFrame(()=>world.style.transition='transform 1.15s cubic-bezier(.2,.78,.18,1)');
+}
+function startPresentation(){
+ if(!frames.length){alert('Add a frame first.');return;}
+ // Preserve the user's current spatial positions; arrange only missing positions.
+ arrangePreservingPositions();
+ buildPresentationWorld();
+ presentIndex=0;presentationOverview=false;
+ $('present').style.display='block';
+ $('present').style.pointerEvents='auto';
+ showPresentationSlide(true);
+ if($('present').requestFullscreen)$('present').requestFullscreen().catch(()=>{});
+}
+function showPresentationSlide(instant=false){
+ const f=frames[presentIndex];if(!f)return;
+ presentationOverview=false;
+ applyPresentationCamera(presentationCameraForFrame(f),instant);
  $('presentCount').textContent=(presentIndex+1)+' / '+frames.length;
+ const title=$('presentTitle');
+ if(title)title.textContent='VIZORA · '+(f.title||'Presentation');
 }
-
-function nextSlide(){
- if(presentIndex<frames.length-1){
-  presentIndex++;
-  showPresentationSlide();
- }
+function showPresentationOverview(){
+ if(!frames.length)return;
+ presentationOverview=true;
+ const minX=Math.min(...frames.map(f=>f.x));
+ const minY=Math.min(...frames.map(f=>f.y));
+ const maxX=Math.max(...frames.map(f=>f.x+f.width));
+ const maxY=Math.max(...frames.map(f=>f.y+f.height));
+ const mobile=window.innerWidth<=600;
+ const pad=mobile?28:150;
+ const availableH=mobile?Math.max(220,window.innerHeight-155):window.innerHeight-pad*2;
+ const scale=Math.min((window.innerWidth-pad*2)/(maxX-minX+pad*2),availableH/(maxY-minY+pad*2),mobile?.42:.8);
+ const x=(window.innerWidth-(maxX-minX)*scale)/2-minX*scale;
+ const y=(window.innerHeight-(maxY-minY)*scale)/2-minY*scale;
+ applyPresentationCamera({x,y,scale});
+ $('presentCount').textContent='OVERVIEW';
+ $('presentTitle').textContent='VIZORA · COMPLETE IDEA MAP';
 }
-
-function previousSlide(){
- if(presentIndex>0){
-  presentIndex--;
-  showPresentationSlide();
- }
-}
-
+function nextSlide(){if(presentIndex<frames.length-1){presentIndex++;showPresentationSlide();}}
+function previousSlide(){if(presentIndex>0){presentIndex--;showPresentationSlide();}}
 function exitPresentation(){
  $('present').style.display='none';
-
- if(document.fullscreenElement){
-  document.exitFullscreen().catch(()=>{});
- }
+ $('present-world').innerHTML='';
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
 }
-
+window.addEventListener('resize',()=>{
+ if($('present').style.display==='block'){
+  if(presentationOverview)showPresentationOverview();else showPresentationSlide(true);
+ }
+});
 window.addEventListener('keydown',e=>{
- if($('present').style.display==='flex'){
-  if(e.key==='ArrowRight'||e.key===' '){
-   e.preventDefault();
-   nextSlide();
-  }
-  if(e.key==='ArrowLeft'){
-   previousSlide();
-  }
-  if(e.key==='Escape'){
-   exitPresentation();
-  }
+ if($('present').style.display==='block'){
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextSlide();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();previousSlide();}
+  else if(e.key.toLowerCase()==='o'){e.preventDefault();showPresentationOverview();}
+  else if(e.key==='Escape'){exitPresentation();}
   return;
  }
-
  if(e.key==='Delete'||e.key==='Backspace'){
-  if(!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
-   deleteSelected();
-  }
+  if(!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))deleteSelected();
  }
-
  if(e.key==='Escape'){
   selected=null;
   $('emptyProperties').style.display='block';
