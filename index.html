@@ -707,6 +707,7 @@ header{
   <span id="saveStatus" class="status">Ready</span>
   <button class="btn" onclick="goHome()">My Projects</button>
   <button class="btn" onclick="saveProject()">Save</button>
+  <button class="btn" id="exportPdfButton" onclick="exportPresentationPDF()">⇩ Export PDF</button>
   <button class="btn primary" onclick="startPresentation()">Present ▶</button>
  </div>
 </header>
@@ -2300,6 +2301,62 @@ function setTool(name,button){
  tool=name;
  document.querySelectorAll('.tool').forEach(b=>b.classList.remove('active'));
  if(button)button.classList.add('active');
+}
+
+/* PDF EXPORT — one landscape 16:9 page per presentation frame. */
+async function loadPDFLibraries(){
+ if(!window.html2canvas){
+  await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('Could not load the PDF rendering library. Check your internet connection.'));document.head.appendChild(s);});
+ }
+ if(!(window.jspdf&&window.jspdf.jsPDF)){
+  await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('Could not load the PDF export library. Check your internet connection.'));document.head.appendChild(s);});
+ }
+}
+
+async function exportPresentationPDF(){
+ if(!frames.length){alert('Generate or open a presentation first.');return;}
+ const button=$('exportPdfButton');
+ const previousText=button?button.textContent:'';
+ const oldIndex=presentIndex;
+ const present=$('present');
+ const oldDisplay=present.style.display;
+ const oldPointer=present.style.pointerEvents;
+ try{
+  if(button){button.disabled=true;button.textContent='Preparing PDF…';}
+  setStatus('Preparing PDF export…');
+  await loadPDFLibraries();
+  present.style.display='flex';present.style.pointerEvents='none';
+  present.style.position='fixed';present.style.inset='0';present.style.zIndex='99999';
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({orientation:'landscape',unit:'in',format:[13.333333,7.5],compress:true});
+  const target=$('present-frame');
+  for(let i=0;i<frames.length;i++){
+   presentIndex=i;
+   showPresentationSlide();
+   await new Promise(resolve=>setTimeout(resolve,180));
+   const imgs=Array.from(target.querySelectorAll('img'));
+   await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;setTimeout(resolve,2500);} )));
+   const canvas=await html2canvas(target,{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#10162d',logging:false,width:target.clientWidth,height:target.clientHeight,windowWidth:window.innerWidth,windowHeight:window.innerHeight});
+   const image=canvas.toDataURL('image/jpeg',0.94);
+   if(i>0)pdf.addPage([13.333333,7.5],'landscape');
+   pdf.addImage(image,'JPEG',0,0,13.333333,7.5,undefined,'FAST');
+   if(button)button.textContent=`PDF ${i+1}/${frames.length}`;
+  }
+  const safeName=String($('projectName').value||'VIZORA-Presentation').replace(/[\\/:*?"<>|]+/g,'-').trim()||'VIZORA-Presentation';
+  pdf.save(safeName+'.pdf');
+  setStatus('✓ PDF exported');
+ }catch(error){
+  console.error('PDF export failed:',error);
+  setStatus('PDF export failed');
+  alert('Could not export the PDF. '+(error&&error.message?error.message:'Please try again.'));
+ }finally{
+  presentIndex=oldIndex;
+  present.style.display=oldDisplay;
+  present.style.pointerEvents=oldPointer;
+  present.style.position='';present.style.inset='';present.style.zIndex='';
+  if(oldDisplay!=='none'&&frames.length)showPresentationSlide();
+  if(button){button.disabled=false;button.textContent=previousText;}
+ }
 }
 
 /* PRESENTATION */
