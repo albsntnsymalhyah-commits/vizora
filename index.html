@@ -1511,18 +1511,41 @@ function openRecent(){
  $('home').scrollTo({top:$('home').scrollHeight,behavior:'smooth'});
 }
 
+function deleteProject(id){
+ const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
+ const project=all.find(p=>String(p.id)===String(id));
+ if(!project)return;
+ const label=project.name||'Untitled Presentation';
+ if(!confirm(`Delete "${label}" from My Projects? This cannot be undone.`))return;
+ const updated=all.filter(p=>String(p.id)!==String(id));
+ localStorage.setItem('vizora_projects',JSON.stringify(updated));
+ // If this is the currently open project, keep the canvas open but make the next save create a new project.
+ if(String(projectId)===String(id))projectId=null;
+ renderSavedProjects();
+}
+
 function renderSavedProjects(){
  const all=JSON.parse(localStorage.getItem('vizora_projects')||'[]');
-
- $('savedGrid').innerHTML=all.length?
+ const grid=$('savedGrid');
+ grid.innerHTML=all.length?
  all.map(p=>`
- <div class="saved-card" onclick="openProject('${p.id}')">
+ <div class="saved-card" data-project-id="${escapeHTML(String(p.id))}">
   <div style="font-size:28px;margin-bottom:15px">▣</div>
-  <strong>${escapeHTML(p.name)}</strong>
+  <strong>${escapeHTML(p.name||'Untitled Presentation')}</strong>
   <p><small>${(p.frames||[]).length} Frames</small></p>
-  <small>${new Date(p.savedAt).toLocaleDateString()}</small>
+  <small>${p.savedAt?new Date(p.savedAt).toLocaleDateString():'Saved project'}</small>
+  <button class="project-delete" type="button" data-delete-project="${escapeHTML(String(p.id))}">🗑 Delete</button>
  </div>`).join(''):
  '<p class="empty">No saved projects yet.</p>';
+ grid.querySelectorAll('.saved-card').forEach(card=>{
+  card.addEventListener('click',()=>openProject(card.dataset.projectId));
+ });
+ grid.querySelectorAll('[data-delete-project]').forEach(button=>{
+  button.addEventListener('click',event=>{
+   event.stopPropagation();
+   deleteProject(button.dataset.deleteProject);
+  });
+ });
 }
 
 /* FRAMES */
