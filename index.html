@@ -670,6 +670,22 @@ header{
  padding:10px 15px;
 }
 
+/* TRUE SPATIAL PRESENT MODE — one shared world and a moving camera */
+#present{display:none;align-items:stretch;justify-content:stretch;overflow:hidden}
+#present-stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#172b4b 0%,#090f20 58%,#050914 100%);}
+#present-stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 85%)}
+#present-world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform;transition:transform 1250ms cubic-bezier(.2,.78,.18,1)}
+#present-world .frame{pointer-events:none;cursor:default;outline:0!important;box-shadow:0 28px 90px #0009;border:1px solid #ffffff35}
+#present-world .present-connector{position:absolute;height:3px;transform-origin:0 50%;border-radius:99px;background:linear-gradient(90deg,rgba(37,217,232,.7),rgba(99,119,255,.36),rgba(167,122,255,.18));box-shadow:0 0 14px rgba(37,217,232,.32);pointer-events:none}
+#present-world .frame .element{cursor:default}
+#present .present-controls{bottom:24px;z-index:600;background:rgba(10,17,34,.82);border:1px solid #ffffff20;backdrop-filter:blur(18px);box-shadow:0 12px 40px #0008}
+#present .present-controls button{min-width:42px}
+#present .present-controls button:hover{background:#4263ff}
+#present-count-label{color:#dbe8ff}
+/* PDF export surface stays mounted but outside the visible screen. */
+#present-frame{position:fixed!important;left:-200vw!important;top:0!important;width:min(95vw,calc(95vh * 1.7778))!important;aspect-ratio:16/9!important;pointer-events:none!important;z-index:-1!important}
+@media(max-width:600px){#present .present-controls{bottom:10px;gap:4px;padding:7px}#present .present-controls button{padding:9px 10px;font-size:12px}#presentCount{font-size:12px;padding:7px!important}}
+
 @media(max-width:800px){
  .right-panel{width:210px}
  .sidebar{width:55px}
@@ -972,13 +988,16 @@ header{
 
 <!-- PRESENTATION -->
 
-<div id="present">
- <div id="present-frame"></div>
+<div id="present" aria-label="VIZORA spatial presentation">
+ <div id="present-stage"><div id="present-world"></div></div>
+ <!-- Off-screen single-frame renderer is retained only for PDF export compatibility. -->
+ <div id="present-frame" aria-hidden="true"></div>
  <div class="present-controls">
-  <button onclick="previousSlide()">←</button>
-  <span id="presentCount" style="padding:10px">1 / 1</span>
-  <button onclick="nextSlide()">→</button>
-  <button onclick="exitPresentation()">✕</button>
+  <button type="button" onclick="previousSlide()" title="Previous focus">←</button>
+  <span id="presentCount" style="padding:10px">Overview</span>
+  <button type="button" onclick="nextSlide()" title="Next focus">→</button>
+  <button type="button" onclick="presentationOverview()" title="Show the complete map">◎ Overview</button>
+  <button type="button" onclick="exitPresentation()" title="Exit presentation">✕</button>
  </div>
 </div>
 
@@ -1719,6 +1738,7 @@ function autoFitPresentationText(){
 window.addEventListener('resize',()=>{
  document.querySelectorAll('.frame').forEach(autoFitFrameText);
  autoFitPresentationText();
+ if($('present')?.style.display==='flex'){if(presentationOverviewMode)presentationOverview();else focusPresentationFrame(presentIndex);}
 });
 
 function renderFrame(f){
@@ -2332,7 +2352,7 @@ async function exportPresentationPDF(){
   const target=$('present-frame');
   for(let i=0;i<frames.length;i++){
    presentIndex=i;
-   showPresentationSlide();
+   renderLegacySlideForExport();
    await new Promise(resolve=>setTimeout(resolve,180));
    const imgs=Array.from(target.querySelectorAll('img'));
    await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;setTimeout(resolve,2500);} )));
@@ -2359,26 +2379,7 @@ async function exportPresentationPDF(){
  }
 }
 
-/* PRESENTATION */
-
-function startPresentation(){
- if(!frames.length){
-  alert('Add a frame first.');
-  return;
- }
-
- presentIndex=0;
- showPresentationSlide();
-
- $('present').style.display='flex';
- $('present').style.pointerEvents='auto';
-
- if($('present').requestFullscreen){
-  $('present').requestFullscreen().catch(()=>{});
- }
-}
-
-function showPresentationSlide(){
+function renderLegacySlideForExport(){
  const f=frames[presentIndex];
  if(!f)return;
 
@@ -2450,26 +2451,126 @@ function showPresentationSlide(){
  $('presentCount').textContent=(presentIndex+1)+' / '+frames.length;
 }
 
-function nextSlide(){
- if(presentIndex<frames.length-1){
-  presentIndex++;
-  showPresentationSlide();
+
+/* PRESENTATION — true Prezi-like camera over one infinite spatial canvas */
+let presentationOverviewMode=true;
+let presentationFocusTimer=null;
+
+function buildPresentationWorld(){
+ const world=$('present-world');
+ world.innerHTML='';
+ // Draw real spatial connectors behind the topic frames, so the overview reads as one idea map.
+ if(frames.length>1){
+  const root=frames[0];
+  const rootX=(Number(root.x)||0)+(Number(root.width)||850)/2;
+  const rootY=(Number(root.y)||0)+(Number(root.height)||478)/2;
+  frames.slice(1).forEach((f,index)=>{
+   const x=(Number(f.x)||0)+(Number(f.width)||850)/2;
+   const y=(Number(f.y)||0)+(Number(f.height)||478)/2;
+   const dx=x-rootX,dy=y-rootY,length=Math.sqrt(dx*dx+dy*dy),angle=Math.atan2(dy,dx)*180/Math.PI;
+   const line=document.createElement('div');
+   line.className='present-connector';
+   line.style.left=rootX+'px';line.style.top=rootY+'px';line.style.width=length+'px';
+   line.style.transform=`rotate(${angle}deg)`;line.style.zIndex='0';
+   world.appendChild(line);
+  });
  }
+ frames.forEach((f,index)=>{
+  const source=$('frame-'+f.id);
+  if(!source)renderFrame(f);
+  const current=$('frame-'+f.id);
+  if(!current)return;
+  const clone=current.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.classList.remove('selected');
+  clone.style.left=(Number(f.x)||0)+'px';
+  clone.style.top=(Number(f.y)||0)+'px';
+  clone.style.width=(Number(f.width)||850)+'px';
+  clone.style.height=(Number(f.height)||478)+'px';
+  clone.style.zIndex=String(index+1);
+  clone.style.pointerEvents='none';
+  clone.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+  clone.querySelectorAll('.element').forEach(node=>node.style.pointerEvents='none');
+  world.appendChild(clone);
+ });
+}
+
+function presentationBounds(){
+ if(!frames.length)return null;
+ const minX=Math.min(...frames.map(f=>Number(f.x)||0));
+ const minY=Math.min(...frames.map(f=>Number(f.y)||0));
+ const maxX=Math.max(...frames.map(f=>(Number(f.x)||0)+(Number(f.width)||850)));
+ const maxY=Math.max(...frames.map(f=>(Number(f.y)||0)+(Number(f.height)||478)));
+ return {minX,minY,maxX,maxY,width:Math.max(1,maxX-minX),height:Math.max(1,maxY-minY)};
+}
+
+function movePresentationCamera(x,y,scale){
+ const stage=$('present-stage');
+ const world=$('present-world');
+ if(!stage||!world)return;
+ const safeScale=Math.max(.035,Math.min(2.2,scale));
+ world.style.transform=`translate3d(${x}px,${y}px,0) scale(${safeScale})`;
+}
+
+function presentationOverview(){
+ const bounds=presentationBounds();
+ if(!bounds)return;
+ presentationOverviewMode=true;
+ const stage=$('present-stage');
+ const pad=Math.max(90,Math.min(stage.clientWidth,stage.clientHeight)*.12);
+ const scale=Math.min((stage.clientWidth-pad*2)/bounds.width,(stage.clientHeight-pad*2)/bounds.height,.72);
+ const x=(stage.clientWidth-bounds.width*scale)/2-bounds.minX*scale;
+ const y=(stage.clientHeight-bounds.height*scale)/2-bounds.minY*scale;
+ movePresentationCamera(x,y,scale);
+ $('presentCount').textContent=`Overview · ${frames.length} topics`;
+}
+
+function focusPresentationFrame(index){
+ if(!frames.length)return;
+ presentIndex=Math.max(0,Math.min(frames.length-1,index));
+ const f=frames[presentIndex];
+ const stage=$('present-stage');
+ const scale=Math.min(stage.clientWidth/(f.width*1.12),stage.clientHeight/(f.height*1.12),1.65);
+ const x=stage.clientWidth/2-(f.x+f.width/2)*scale;
+ const y=stage.clientHeight/2-(f.y+f.height/2)*scale;
+ presentationOverviewMode=false;
+ movePresentationCamera(x,y,scale);
+ $('presentCount').textContent=`${presentIndex+1} / ${frames.length} · ${f.title||'Topic'}`;
+}
+
+function startPresentation(){
+ if(!frames.length){alert('Add a frame first.');return;}
+ if(presentationFocusTimer)clearTimeout(presentationFocusTimer);
+ buildPresentationWorld();
+ $('present').style.display='flex';
+ $('present').style.pointerEvents='auto';
+ presentationOverview();
+ if($('present').requestFullscreen){$('present').requestFullscreen().catch(()=>{});}
+ // Give the audience the complete visual map first, then dive into the opening topic.
+ presentationFocusTimer=setTimeout(()=>focusPresentationFrame(0),850);
+}
+
+function showPresentationSlide(){
+ // Kept as a compatibility alias for existing UI flows that request the active focus.
+ focusPresentationFrame(presentIndex);
+}
+
+function nextSlide(){
+ if(presentationOverviewMode){focusPresentationFrame(0);return;}
+ if(presentIndex<frames.length-1)focusPresentationFrame(presentIndex+1);
+ else presentationOverview();
 }
 
 function previousSlide(){
- if(presentIndex>0){
-  presentIndex--;
-  showPresentationSlide();
- }
+ if(presentationOverviewMode){focusPresentationFrame(frames.length-1);return;}
+ if(presentIndex>0)focusPresentationFrame(presentIndex-1);
+ else presentationOverview();
 }
 
 function exitPresentation(){
+ if(presentationFocusTimer)clearTimeout(presentationFocusTimer);
  $('present').style.display='none';
-
- if(document.fullscreenElement){
-  document.exitFullscreen().catch(()=>{});
- }
+ if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});}
 }
 
 window.addEventListener('keydown',e=>{
