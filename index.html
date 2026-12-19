@@ -182,6 +182,9 @@ header{
  transform-origin:0 0;
 }
 
+.network-background-layer{position:absolute;pointer-events:none;z-index:0;background-position:center;background-size:cover;background-repeat:no-repeat;border-radius:42px;opacity:.72;filter:saturate(1.08);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 100px rgba(0,0,0,.35);overflow:hidden}.network-background-layer.auto-background{background-image:radial-gradient(ellipse at 18% 24%,rgba(32,211,238,.30),transparent 28%),radial-gradient(ellipse at 82% 18%,rgba(117,82,255,.34),transparent 30%),radial-gradient(ellipse at 55% 82%,rgba(24,128,210,.26),transparent 34%),linear-gradient(135deg,rgba(8,18,42,.96),rgba(18,25,61,.92) 48%,rgba(8,17,39,.97));background-size:150% 150%;animation:networkAmbient 22s ease-in-out infinite alternate}.network-background-layer.auto-background::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.42) 1px,transparent 1.8px);background-size:74px 74px;opacity:.18;mask-image:radial-gradient(ellipse at center,#000,transparent 82%)}.network-background-layer.auto-background::after{content:"";position:absolute;width:48%;aspect-ratio:1;border:1px solid rgba(80,220,255,.20);border-radius:50%;left:26%;top:18%;box-shadow:0 0 70px rgba(38,188,255,.12),inset 0 0 70px rgba(91,112,255,.10);animation:networkOrbit 34s linear infinite}@keyframes networkAmbient{from{background-position:0% 0%}to{background-position:100% 100%}}@keyframes networkOrbit{to{transform:rotate(360deg) scale(1.08)}}
+.frame{z-index:1}
+#present-world .network-background-layer{z-index:0;opacity:.82;filter:saturate(1.08)}
 .frame{
  position:absolute;
  width:850px;
@@ -765,6 +768,7 @@ header{
    <span class="zoom-level" id="zoomLevel">100%</span>
    <button onclick="zoom(0.15)">+</button>
    <button onclick="fitCanvas()">Fit</button>
+   <span class="status" title="A cinematic network background is added automatically">✦ AUTO BACKGROUND</span>
    <button onclick="resetCamera()">Reset</button>
   </div>
 
@@ -1007,6 +1011,7 @@ header{
 let frames=[];
 let selected=null;
 let networkLayout='radial';
+let networkBackground=''; // One large image behind the complete spatial network.
 let camera={x:100,y:80,scale:.65};
 let tool='select';
 let frameCounter=0;
@@ -1481,6 +1486,7 @@ function saveProject(){
    id:projectId||uid(),
    name:$('projectName').value,
    networkLayout:networkLayout,
+   networkBackground:networkBackground,
    frames:frames,
    savedAt:new Date().toISOString()
   };
@@ -1511,6 +1517,7 @@ function openProject(id){
 
  frames=data.frames||[];
  networkLayout=data.networkLayout||'radial';
+ networkBackground=data.networkBackground||'';
  projectId=data.id;
  frameCounter=frames.length;
  $('projectName').value=data.name||'Untitled Presentation';
@@ -1571,32 +1578,117 @@ function renderSavedProjects(){
 /* FRAMES */
 
 // Network layout controls the spatial map/camera path. It does NOT change individual slide/frame shapes.
+// Exactly 100 distinct spatial network layouts: 20 layout families × 5 geometry variations.
+const NETWORK_FAMILIES=[
+ {name:'Radial',kind:'radial'},{name:'Orbit',kind:'orbit'},{name:'Staircase',kind:'staircase'},
+ {name:'Journey',kind:'journey'},{name:'Grid',kind:'grid'},{name:'Zigzag',kind:'zigzag'},
+ {name:'Spiral',kind:'spiral'},{name:'Helix',kind:'helix'},{name:'Flower',kind:'flower'},
+ {name:'Wave',kind:'wave'},
+ {name:'Tree Branches',kind:'tree'},{name:'Constellation',kind:'constellation'},
+ {name:'Honeycomb',kind:'honeycomb'},{name:'Infinity Loop',kind:'infinity'},
+ {name:'Fan',kind:'fan'},{name:'Tunnel',kind:'tunnel'},
+ {name:'Pyramid',kind:'pyramid'},{name:'Compass',kind:'compass'},
+ {name:'Galaxy',kind:'galaxy'},{name:'Branching Path',kind:'branching'}
+];
+function populateNetworkLayouts(){
+ const select=$('networkLayoutSelect');if(!select||select.dataset.network100==='1')return;
+ const original=select.innerHTML;
+ select.innerHTML=original+'<optgroup label="100 DIFFERENT PREZI NETWORK ZOOM SHAPES">'+NETWORK_FAMILIES.flatMap((family,fi)=>Array.from({length:5},(_,v)=>{
+  const id='network-'+String(fi*5+v+1).padStart(3,'0');
+  return `<option value="${id}">${String(fi*5+v+1).padStart(3,'0')}. ${family.name} ${v+1}</option>`;
+ })).join('')+'</optgroup>';
+ select.dataset.network100='1';
+}
+function networkLayoutParameters(layout){
+ const match=/^network-(\d{3})$/.exec(layout||'');
+ if(!match)return null;
+ const n=Number(match[1])-1;
+ if(n<0||n>=100)return null;
+ return {family:NETWORK_FAMILIES[Math.floor(n/5)].kind,variant:n%5+1};
+}
 function arrangePreziFrames(){
  const frameShapes=['prezi-rounded','prezi-wide','prezi-hex','prezi-tilt','prezi-circle','prezi-card'];
- const count=frames.length;
+ const count=frames.length,params=networkLayoutParameters(networkLayout);
  frames.forEach((f,i)=>{
   if(i===0){f.x=0;f.y=0;f.width=1050;f.height=590;}
   else{
-   const n=i-1, angle=(n/Math.max(1,count-1))*Math.PI*2;
-   const ring=Math.floor(n/8), radius=1050+ring*650;
-   f.width=i%4===0?760:850; f.height=Math.round(f.width*9/16);
-   if(networkLayout==='radial'){f.x=Math.round(Math.cos(angle)*radius);f.y=Math.round(Math.sin(angle)*radius*.72);}
-   else if(networkLayout==='orbit'){const a=n*1.05;const r=900+n*105;f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.62);}
-   else if(networkLayout==='staircase'){f.x=n*760;f.y=-n*390;}
-   else if(networkLayout==='journey'){f.x=n*850;f.y=Math.round(Math.sin(n*.82)*650+n*35);}
-   else if(networkLayout==='grid'){const col=(n%3),row=Math.floor(n/3);f.x=(col-1)*1120;f.y=(row+1)*700;}
-   else {f.x=n*850;f.y=(n%2===0?1:-1)*(520+Math.floor(n/2)*110);}
+   const n=i-1,variant=params?params.variant:1,family=params?params.family:networkLayout;
+   const spread=1+(variant-1)*.105,angleOffset=(variant-1)*.19;
+   f.width=i%4===0?760:850;f.height=Math.round(f.width*9/16);
+   if(family==='radial'){
+    const angle=(n/Math.max(1,count-1))*Math.PI*2+angleOffset;
+    const ring=Math.floor(n/Math.max(5,9+variant%3));const radius=(950+ring*570)*spread;
+    f.x=Math.round(Math.cos(angle)*radius);f.y=Math.round(Math.sin(angle)*radius*(.55+variant*.025));
+   }else if(family==='orbit'){
+    const a=n*(.72+variant*.045)+angleOffset,r=(760+n*(65+variant*8))*spread;
+    f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*(.48+variant*.035));
+   }else if(family==='staircase'){
+    const step=520+variant*42;f.x=n*step;f.y=-n*(210+variant*27)+(n%3)*variant*22;
+   }else if(family==='journey'){
+    const step=620+variant*31;f.x=n*step;f.y=Math.round(Math.sin(n*(.42+variant*.035)+angleOffset)*(390+variant*34)+n*(variant-5)*12);
+   }else if(family==='grid'){
+    const cols=2+(variant%5),col=n%cols,row=Math.floor(n/cols);f.x=Math.round((col-(cols-1)/2)*(790+variant*65));f.y=Math.round((row+1)*(470+variant*75));
+   }else if(family==='zigzag'){
+    f.x=n*(610+variant*30);f.y=(n%2===0?1:-1)*(300+variant*38+Math.floor(n/2)*(45+variant*5));
+   }else if(family==='spiral'){
+    const a=n*(.48+variant*.035)+angleOffset,r=(330+n*(105+variant*12))*spread;f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.72);
+   }else if(family==='helix'){
+    const a=n*(.82+variant*.025)+angleOffset,r=720+variant*45;f.x=Math.round(n*(210+variant*16));f.y=Math.round(Math.sin(a)*r+(n%2?1:-1)*(120+variant*15));
+   }else if(family==='flower'){
+    const petals=4+variant%7,a=(n%petals)/petals*Math.PI*2+Math.floor(n/petals)*.22,r=(850+Math.floor(n/petals)*430)*spread;f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.72);
+   }else if(family==='wave'){
+    f.x=Math.round(n*(570+variant*35));f.y=Math.round(Math.sin(n*(.32+variant*.025)+angleOffset)*(440+variant*42)+Math.sin(n*.12)*variant*35);
+   }else if(family==='tree'){
+    const level=Math.floor(Math.log2(n+1))+1,first=(1<<level)-1,slot=n-first,total=1<<level;
+    f.x=Math.round((slot-(total-1)/2)*(470+variant*24));f.y=Math.round(level*(390+variant*24));
+   }else if(family==='constellation'){
+    const a=n*2.399963+angleOffset,r=(520+Math.sqrt(n+1)*(390+variant*24))*spread;
+    f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.68);
+   }else if(family==='honeycomb'){
+    const cols=3+(variant%4),row=Math.floor(n/cols),col=n%cols;
+    f.x=Math.round((col-(cols-1)/2)*(690+variant*22)+(row%2)*(345+variant*11));
+    f.y=Math.round(row*(420+variant*24));
+   }else if(family==='infinity'){
+    const t=n/Math.max(1,count-2)*Math.PI*2;
+    const den=1+Math.cos(t)*Math.cos(t);
+    f.x=Math.round(1250*Math.cos(t)/den*(1+variant*.035));
+    f.y=Math.round(780*Math.sin(t)*Math.cos(t)/den*(1+variant*.03));
+   }else if(family==='fan'){
+    const per=Math.max(3,Math.ceil((count-1)/3)),band=Math.floor(n/per),slot=n%per;
+    const a=((slot/(per-1||1))-.5)*(1.05+variant*.055)+(band-1)*.12;
+    const r=850+band*(500+variant*24);f.x=Math.round(Math.sin(a)*r);f.y=Math.round(-Math.cos(a)*r*.72+band*210);
+   }else if(family==='tunnel'){
+    const ring=Math.floor(n/(5+variant%4)),slot=n%(5+variant%4),sides=5+variant%4;
+    const a=slot/sides*Math.PI*2+ring*.22,r=520+ring*(520+variant*30);
+    f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.72);
+   }else if(family==='pyramid'){
+    const row=Math.floor((Math.sqrt(8*n+1)-1)/2),first=row*(row+1)/2,slot=n-first;
+    f.x=Math.round((slot-row/2)*(650+variant*25));f.y=Math.round((row+1)*(410+variant*24));
+   }else if(family==='compass'){
+    const directions=4+(variant%5),ring=Math.floor(n/directions)+1,slot=n%directions;
+    const a=slot/directions*Math.PI*2+angleOffset,r=ring*(780+variant*28);
+    f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.72);
+   }else if(family==='galaxy'){
+    const arm=n%Math.max(2,2+variant%5),turn=Math.floor(n/Math.max(2,2+variant%5));
+    const a=turn*(.58+variant*.025)+arm/Math.max(2,2+variant%5)*Math.PI*2;
+    const r=430+turn*(250+variant*20);f.x=Math.round(Math.cos(a)*r);f.y=Math.round(Math.sin(a)*r*.7);
+   }else if(family==='branching'){
+    const side=n%2===0?-1:1,level=Math.floor(n/2)+1;
+    f.x=Math.round(side*(760+level*(280+variant*15)));f.y=Math.round(level*(340+variant*20)+(n%3)*95);
+   }
   }
   if(!f.preziShape)f.preziShape=frameShapes[i%frameShapes.length];
  });
 }
+
 function setNetworkLayout(layout){
+ populateNetworkLayouts();
  const allowed=['radial','orbit','staircase','journey','grid','zigzag'];
- if(!allowed.includes(layout))return;
+ if(!allowed.includes(layout)&&!networkLayoutParameters(layout))return;
  networkLayout=layout;
  arrangePreziFrames();
  renderAll();
- if(frames.length){const active=frames.find(f=>f.id===selected)||frames[0];centerFrame(active);}
+ fitCanvas();
  saveProject();
 }
 
@@ -2009,6 +2101,26 @@ $('bgUpload').addEventListener('change',async e=>{
  e.target.value='';
 });
 
+function optimizeNetworkBackground(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(reader.error||new Error('Image read failed'));
+  reader.onload=()=>{
+   const image=new Image();
+   image.onerror=()=>reject(new Error('Image decode failed'));
+   image.onload=()=>{
+    const max=2600,ratio=Math.min(1,max/Math.max(image.naturalWidth,image.naturalHeight));
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+    const ctx=canvas.getContext('2d');if(!ctx){resolve(reader.result);return;}
+    ctx.drawImage(image,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/jpeg',.84));
+   };
+   image.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
 function fileToDataURL(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
@@ -2219,7 +2331,7 @@ function fitCanvas(){
   1
  );
 
- camera.scale=Math.max(.15,scale);
+ camera.scale=Math.max(.035,scale);
  camera.x=($('canvas').clientWidth-(maxX-minX)*scale)/2-minX*scale;
  camera.y=($('canvas').clientHeight-(maxY-minY)*scale)/2-minY*scale;
 
@@ -2295,6 +2407,7 @@ window.addEventListener('mousemove',e=>{
 });
 
 window.addEventListener('mouseup',()=>{
+ if(drag&&drag.type==='frame'&&networkBackground){const bg=$('world').querySelector('.network-background-layer');if(bg){const replacement=makeNetworkBackgroundNode();bg.replaceWith(replacement);}}
  drag=null;
  movingCamera=false;
  cameraStart=null;
@@ -2459,6 +2572,7 @@ let presentationFocusTimer=null;
 function buildPresentationWorld(){
  const world=$('present-world');
  world.innerHTML='';
+ const networkBg=makeNetworkBackgroundNode();if(networkBg)world.appendChild(networkBg);
  // Draw real spatial connectors behind the topic frames, so the overview reads as one idea map.
  if(frames.length>1){
   const root=frames[0];
@@ -2489,8 +2603,40 @@ function buildPresentationWorld(){
   clone.style.height=(Number(f.height)||478)+'px';
   clone.style.zIndex=String(index+1);
   clone.style.pointerEvents='none';
+  // Slide objects live in the editor's shared world, not inside the frame DOM.
+  // Therefore cloning the frame alone silently drops every uploaded object.
+  // Rebuild each object from its saved frame data in frame-relative coordinates.
+  f.elements.forEach(el=>{
+   const node=document.createElement('div');
+   node.className='element presentation-element';
+   node.style.cssText=`position:absolute;left:${(Number(el.x)||0)/(Number(f.width)||850)*100}%;top:${(Number(el.y)||0)/(Number(f.height)||478)*100}%;width:${(Number(el.width)||100)/(Number(f.width)||850)*100}%;height:${(Number(el.height)||80)/(Number(f.height)||478)*100}%;box-sizing:border-box;z-index:8;pointer-events:auto;`;
+   if(el.type==='text'){
+    node.textContent=el.text||'';
+    node.style.color=el.color||'#fff';
+    node.style.fontSize=`clamp(10px,${(Number(el.size)||24)/850*100}vw,${Number(el.size)||24}px)`;
+    node.style.fontWeight='700';node.style.overflow='hidden';node.style.overflowWrap='anywhere';
+   }else if(el.type==='shape'){
+    node.style.background=el.color||'#4263ff';node.style.borderRadius='12px';
+   }else if(el.type==='image'){
+    const img=document.createElement('img');img.src=el.src||'';img.alt='';
+    img.style.cssText='display:block;width:100%;height:100%;object-fit:contain;';node.appendChild(img);
+   }else if(el.type==='video'){
+    node.style.cssText+='overflow:hidden;border-radius:10px;background:#000;';
+    const video=document.createElement('video');
+    video.controls=true;video.playsInline=true;video.preload='metadata';
+    video.setAttribute('controls','');
+    video.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:auto;';
+    node.appendChild(video);
+    getVideoURL(el.videoKey).then(url=>{
+     if(video.isConnected){video.src=url;video.load();}
+    }).catch(err=>{
+     if(node.isConnected){node.textContent='Video unavailable: '+err.message;node.style.color='#fff';}
+    });
+   }
+   clone.appendChild(node);
+  });
   clone.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
-  clone.querySelectorAll('.element').forEach(node=>node.style.pointerEvents='none');
+  clone.querySelectorAll('.presentation-element').forEach(node=>{node.style.pointerEvents='auto';});
   world.appendChild(clone);
  });
 }
@@ -2546,8 +2692,7 @@ function startPresentation(){
  $('present').style.pointerEvents='auto';
  presentationOverview();
  if($('present').requestFullscreen){$('present').requestFullscreen().catch(()=>{});}
- // Give the audience the complete visual map first, then dive into the opening topic.
- presentationFocusTimer=setTimeout(()=>focusPresentationFrame(0),850);
+ // Start and remain on the complete spatial overview until the presenter chooses a topic.
 }
 
 function showPresentationSlide(){
@@ -2602,11 +2747,31 @@ window.addEventListener('keydown',e=>{
  }
 });
 
+
+function networkImageBounds(){
+ if(!frames.length)return {minX:-900,minY:-650,width:2700,height:1900};
+ const minX=Math.min(...frames.map(f=>Number(f.x)||0)),minY=Math.min(...frames.map(f=>Number(f.y)||0));
+ const maxX=Math.max(...frames.map(f=>(Number(f.x)||0)+(Number(f.width)||850))),maxY=Math.max(...frames.map(f=>(Number(f.y)||0)+(Number(f.height)||478)));
+ const pad=Math.max(520,Math.min(1300,Math.max(maxX-minX,maxY-minY)*.16));
+ return {minX:minX-pad,minY:minY-pad,width:maxX-minX+pad*2,height:maxY-minY+pad*2};
+}
+function makeNetworkBackgroundNode(){
+ const b=networkImageBounds(),node=document.createElement('div');
+ node.className='network-background-layer'+(networkBackground?' custom-background':' auto-background');
+ node.setAttribute('aria-hidden','true');
+ node.style.left=b.minX+'px';node.style.top=b.minY+'px';node.style.width=b.width+'px';node.style.height=b.height+'px';
+ if(networkBackground)node.style.backgroundImage=`linear-gradient(rgba(5,10,24,.10),rgba(5,10,24,.18)),url("${networkBackground}")`;
+ return node;
+}
+function clearNetworkBackground(){networkBackground='';renderAll();saveProject();}
+
 /* INIT */
 
 function renderAll(){
  $('world').innerHTML='';
+ populateNetworkLayouts();
  if($('networkLayoutSelect'))$('networkLayoutSelect').value=networkLayout;
+ const networkBg=makeNetworkBackgroundNode();if(networkBg)$('world').appendChild(networkBg);
  frames.forEach(renderFrame);
  renderSlideNavigator();
  applyCamera();
